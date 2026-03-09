@@ -3,7 +3,7 @@ import type { Element } from 'domhandler';
 
 const extractScheduleRows = ($: CheerioAPI, tbody: Cheerio<Element>) => {
     const schedule: (string | null)[][] = [];
-    const timeRows = tbody.find('.default-color.hours-tr')
+    const timeRows = tbody.find('.default-color')
 
     timeRows.each((_, row) => {
         const times: (string | null)[] = [];

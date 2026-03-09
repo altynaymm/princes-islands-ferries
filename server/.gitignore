@@ -8,3 +8,4 @@ typings/
 # Node.js dependency directory
 node_modules/
 *.local
+prince-island-schedule-firebase-adminsdk-fbsvc-fe1fc9f4bdservice-account-key.json
