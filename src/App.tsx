@@ -1,16 +1,14 @@
-import { useEffect } from "react";
-import { getStations } from "./src/utils/getStations";
-import { useSchedules } from "./src/hooks/useSchedules";
+
+import Home from "./pages/Home/Home";
 
 function App() {
-  const { schedules } = useSchedules();
+  
 
-  useEffect(() => {
-    const stations = getStations(schedules);
-    console.log(stations);
-  }, [schedules]);
-
-  return <div className="app">salem</div>;
+  return (
+    <div className="app">
+      <Home />
+    </div>
+  );
 }
 
 export default App;

@@ -1,0 +1,46 @@
+.home {
+  background-color: #64c1ff;
+
+  .icons {
+    min-height: 50vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ferryIcon {
+    position: absolute;
+    bottom: 100px;
+    left: 0;
+
+    @include md {
+      left: -100px;
+    }
+    @include sm {
+      left: -200px;
+    }
+
+    @include xs {
+      left: -255px;
+    }
+  }
+
+  .peopleIcon {
+    position: absolute;
+    bottom: 100px;
+    right: 0;
+    @include md {
+      right: -100px;
+    }
+
+    @include sm {
+      right: -200px;
+    }
+  }
+
+  .seaIcon {
+    
+    position: absolute;
+    bottom: 0;
+  }
+}

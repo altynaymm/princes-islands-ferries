@@ -1,0 +1,35 @@
+$xs_screen: 575.98px;
+$sm_screen: 767.98px;
+$md_screen: 991.98px;
+
+
+@mixin xs {
+  @media (max-width: $xs_screen) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: $sm_screen) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (max-width: $md_screen) {
+    @content;
+  }
+}
+
+
+.wrapper {
+  max-width: 1440px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-inline: 15px;
+  margin: auto;
+
+  @include md {
+    padding:  16px;
+  }
+}
