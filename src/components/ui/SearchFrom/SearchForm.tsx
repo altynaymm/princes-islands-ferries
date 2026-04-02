@@ -1,34 +1,28 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SearchForm.module.scss";
-import { useSchedules } from "@/hooks/useSchedules";
-import { getStations } from "@/utils/getStations";
 import DropDownList from "./DropDownList";
 import StationInput from "./StationsInput";
 
-const SearchForm = () => {
-  const [from, setFrom] = useState("Bostancı");
-  const [to, setTo] = useState("Büyükada");
-  const { schedules } = useSchedules();
+type Props = {
+  from: string;
+  to: string;
+  onFromChange: (value: string) => void;
+  onToChange: (value: string) => void;
+  onSwitch: () => void;
+  stations: string[];
+};
 
-  const [openDropdown, setOpenDropdown] = useState<"from" | "to" | false>(
-    false,
-  );
-
-  const stations = useMemo(() => {
-    return getStations(schedules);
-  }, [schedules]);
+const SearchForm = ({ from, to, onFromChange, onToChange, onSwitch, stations }: Props) => {
+  const [openDropdown, setOpenDropdown] = useState<"from" | "to" | false>(false);
 
   const handleDropdown = (station: string, dest: "from" | "to") => {
     if (dest === "from") {
-      setFrom(station);
+      onFromChange(station);
       setOpenDropdown("to");
-    } else setTo(station);
-  };
-
-  const handleSwitch = () => {
-    const temp = from;
-    setFrom(to);
-    setTo(temp);
+    } else {
+      onToChange(station);
+      setOpenDropdown(false);
+    }
   };
 
   const formRef = useRef<HTMLDivElement>(null);
@@ -50,9 +44,9 @@ const SearchForm = () => {
         <label htmlFor="from">Nereden</label>
         <StationInput
           onClick={() => setOpenDropdown("from")}
-          onChange={(e) => setFrom(e.target.value)}
+          onChange={(e) => onFromChange(e.target.value)}
           value={from}
-        ></StationInput>
+        />
 
         {openDropdown === "from" && (
           <div className={styles.formDropdown}>
@@ -61,19 +55,19 @@ const SearchForm = () => {
                 station={e}
                 onClick={() => handleDropdown(e, "from")}
                 key={index}
-              ></DropDownList>
+              />
             ))}
           </div>
         )}
       </div>
-      <button onClick={handleSwitch}> switch </button>
+      <button onClick={onSwitch}> switch </button>
       <div>
         <label htmlFor="to">Nereye</label>
         <StationInput
           onClick={() => setOpenDropdown("to")}
-          onChange={(e) => setFrom(e.target.value)}
+          onChange={(e) => onToChange(e.target.value)}
           value={to}
-        ></StationInput>
+        />
 
         {openDropdown === "to" && (
           <div className={styles.formDropdown}>
@@ -82,7 +76,7 @@ const SearchForm = () => {
                 station={e}
                 onClick={() => handleDropdown(e, "to")}
                 key={index}
-              ></DropDownList>
+              />
             ))}
           </div>
         )}

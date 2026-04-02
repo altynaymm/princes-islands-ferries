@@ -1,0 +1,125 @@
+.results {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.periodLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  padding: 0 4px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #2a2a2a;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  min-width: 90px;
+}
+
+.departure {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.arrival {
+  font-size: 13px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.middle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: #555;
+}
+
+.fullLine {
+  flex: 1;
+  height: 1px;
+  background: #555;
+}
+
+.duration {
+  font-size: 13px;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.stops {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stopsLabel {
+  font-size: 11px;
+  color: #888;
+  text-transform: lowercase;
+}
+
+.stopsCount {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.providerInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 90px;
+}
+
+.provider {
+  font-size: 13px;
+  color: #ccc;
+  text-align: right;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #e8d5a0;
+  color: #333;
+}
