@@ -1,11 +1,20 @@
 .home {
-  background-color: #64c1ff;
-
   .icons {
+    background-color: #64c1ff;
     min-height: 50vh;
     width: 100%;
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, #fff);
+    }
   }
 
   .ferryIcon {
@@ -39,8 +48,16 @@
   }
 
   .seaIcon {
-    
     position: absolute;
     bottom: 0;
+  }
+
+  .hero {
+    background-color: #64c1ff;
+  }
+
+  .results {
+    padding-top: 20px;
+    background-color: #fff;
   }
 }

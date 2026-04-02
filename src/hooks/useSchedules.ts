@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 import { fetchSchedules } from "../services/api";
 import type { NormalizedSchedule } from "../types/schedule";
+import { getStations } from "@/utils/getStations";
 
 export const useSchedules = () => {
 
-    const [schedules, setSchedules] = useState<NormalizedSchedule[]> ([]);
+    const [schedules, setSchedules] = useState<NormalizedSchedule[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -15,6 +16,8 @@ export const useSchedules = () => {
             .finally(() => setLoading(false))
     }, [])
 
-    return { schedules, loading, error }
+    const stations = getStations(schedules);
+
+    return { schedules, loading, error, stations }
 
 }

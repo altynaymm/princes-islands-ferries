@@ -5,3 +5,5 @@ export const fetchSchedules = async () => {
     if (!responce.ok) throw new Error('Failed to fetch schedules');
     return responce.json();
 }
+
+
