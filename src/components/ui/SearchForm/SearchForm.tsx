@@ -86,7 +86,7 @@ const SearchForm = ({ onSearch }: SearchFormProps) => {
 
       <Button
         icon={SearchIcon}
-        title="Search"
+        title="Seferleri göster"
         color="orange"
         onClick={handleSearch}
       />

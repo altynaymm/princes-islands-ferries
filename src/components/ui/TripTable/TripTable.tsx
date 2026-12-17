@@ -14,7 +14,7 @@ const TripTable = ({ table }: TripTableProps) => {
   return (
     <div id="tripList" className={styles.tableWrapper}>
       {table && rows.length === 0 && (
-        <p className={styles.empty}>Рейсы не найдены</p>
+        <p className={styles.empty}>Sefer bulunamadı</p>
       )}
 
       {rows.length > 0 && (
@@ -53,7 +53,7 @@ const TripTable = ({ table }: TripTableProps) => {
                             </>
                           ) : (
                             <span className={styles.noArrival}>
-                              прибытие неизвестно
+                              varış saati belirtilmemiş
                             </span>
                           )}
                         </div>

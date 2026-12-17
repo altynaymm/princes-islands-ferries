@@ -14,7 +14,7 @@ export const useTripSearch = () => {
             const result = await searchTrips(from, to);
             setTable(result);
         } catch (e) {
-            setError(e instanceof Error ? e.message : "Failed to search trips");
+            setError(e instanceof Error ? e.message : "Seferler yüklenemedi");
         } finally {
             setLoading(false);
         }

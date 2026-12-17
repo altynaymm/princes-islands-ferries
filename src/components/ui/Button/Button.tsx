@@ -15,7 +15,7 @@ const Button: FC<ButtonProps> = ({ title, icon, color, onClick }) => {
           width={20}
           height={20}
           src={icon}
-          alt="button-icon"
+          alt=""
         />
       )}
       {title}

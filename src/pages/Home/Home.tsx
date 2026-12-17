@@ -13,7 +13,7 @@ const Home = () => {
     <div className={styles.home}>
       <section className={styles.hero}>
         <div className="wrapper">
-          <h1>Find ferry schedules</h1>
+          <h1>Adalara ilk vapur kaçta?</h1>
           <SearchForm onSearch={search} />
         </div>
       </section>
@@ -24,14 +24,14 @@ const Home = () => {
             src={ferryIcon}
             width={380}
             height={150}
-            alt="ferry-icon"
+            alt=""
             className={styles.ferryIcon}
           ></img>
           <img
             src={peopleIcon}
             width={380}
             height={150}
-            alt="people-icon"
+            alt=""
             className={styles.peopleIcon}
           ></img>
         </div>
@@ -39,7 +39,7 @@ const Home = () => {
           width={2049}
           height={150}
           src={seaIcon}
-          alt="sea-icon"
+          alt=""
           className={styles.seaIcon}
         ></img>
       </div>

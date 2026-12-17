@@ -1,10 +1,10 @@
 import type { RunDay } from "@/types/schedule";
 
 const LABELS: Record<string, string> = {
-    "weekday,saturday": "кроме вс. и праздников",
-    "weekday": "только будни",
-    "saturday,holiday": "только выходные и праздники",
-    "holiday": "только вс. и праздники",
+    "weekday,saturday": "pazar ve tatil hariç",
+    "weekday": "yalnızca hafta içi",
+    "saturday,holiday": "yalnızca hafta sonu ve tatil",
+    "holiday": "yalnızca pazar ve tatil",
 };
 
 // Для ежедневных рейсов возвращает null — их подписывать не нужно.

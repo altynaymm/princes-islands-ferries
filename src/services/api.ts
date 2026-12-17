@@ -4,7 +4,7 @@ const API_URL = "http://localhost:3000";
 
 export const fetchStations = async (): Promise<string[]> => {
     const response = await fetch(`${API_URL}/api/stations`);
-    if (!response.ok) throw new Error("Failed to fetch stations");
+    if (!response.ok) throw new Error("İskeleler yüklenemedi");
     return response.json();
 };
 
@@ -14,6 +14,6 @@ export const searchTrips = async (
 ): Promise<TripTableResponse> => {
     const params = new URLSearchParams({ from, to });
     const response = await fetch(`${API_URL}/api/schedules/search?${params}`);
-    if (!response.ok) throw new Error("Failed to search trips");
+    if (!response.ok) throw new Error("Seferler yüklenemedi");
     return response.json();
 };

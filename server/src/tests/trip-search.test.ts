@@ -80,6 +80,6 @@ test('таблица: Prens Tur виден, длительность через 
     const night = route('sehirhatlari', [[WEEK, [trip(['Kartal', 'Büyükada'], '23:30 00:05')]]]);
     const table = buildTripTable(findTrips([prens, night], 'Kartal', 'Büyükada'), 'Kartal', 'Büyükada');
     assert.deepEqual(table.providers, ['sehirhatlari', 'prens-tur']);
-    assert.equal(table.rows[0].cells['prens-tur']?.[0].duration, '25 мин');
-    assert.equal(table.rows[1].cells['sehirhatlari']?.[0].duration, '35 мин');
+    assert.equal(table.rows[0].cells['prens-tur']?.[0].duration, '25 dk');
+    assert.equal(table.rows[1].cells['sehirhatlari']?.[0].duration, '35 dk');
 });

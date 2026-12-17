@@ -36,8 +36,8 @@ const calcDuration = (fromTime: string, toTime: string): string => {
 
     const hours = Math.floor(diffMinutes / 60);
     const minutes = diffMinutes % 60;
-    if (hours === 0) return `${minutes} мин`;
-    return minutes === 0 ? `${hours} ч` : `${hours} ч ${String(minutes).padStart(2, '0')} мин`;
+    if (hours === 0) return `${minutes} dk`;
+    return minutes === 0 ? `${hours} sa` : `${hours} sa ${minutes} dk`;
 };
 
 export const buildTripTable = (
