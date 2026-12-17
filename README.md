@@ -4,23 +4,13 @@
 
 ## Nasıl çalışır
 
-1. `npm run timetable` taşıyıcıların sitelerini okur ve `public/timetable.json` dosyasını günceller.
-2. Dosya git'e girer. `main`'e birleşince GitHub Actions uygulamayı Cloudflare'de yayınlar. Çalışan bir sunucu ya da veritabanı yoktur.
-3. Telefon dosyayı indirip saklar; arama, geri sayım ve temalar telefonda hesaplanır.
+1. Uygulama Cloudflare'de bir Worker olarak yayınlanır (`worker/`). Sunucu ya da veritabanı yönetmek gerekmez.
+2. Worker günde 4 kez taşıyıcıların sitelerini okur, tarifeyi doğrular ve saklar.
+3. Telefon `/timetable.json` adresinden tarifeyi indirip saklar; arama, geri sayım ve temalar telefonda hesaplanır.
 
-Bir site okunamazsa o hattın eski saatleri kalır. Taşıyıcı siteleri GitHub'ın sunucularına 403 döndürdüğü için tarife GitHub'da değil, geliştiricinin bilgisayarında okunur.
+Bir site okunamazsa o hattın eski saatleri yayında kalır. Son yenilemenin sonucu `/status.json` adresinde görünür.
 
-## Tarifeyi yenilemek
-
-Haftada en az bir kez. Uygulama 7 günden eski tarifede uyarı gösterir.
-
-```bash
-git switch main && git pull
-npm run timetable
-git add public/timetable.json
-git commit -m "chore: refresh timetable"
-git push
-```
+`public/timetable.json` başlangıç tarifesidir: Worker hiçbir siteyi okuyamasa bile uygulama bu saatlerle açılır. `npm run timetable` ile yenilenir.
 
 ## Bilgisayarında çalıştırmak
 
@@ -45,6 +35,7 @@ npm test --prefix server
 
 | Klasör | Görevi |
 |---|---|
+| `worker` | Yayındaki Worker: zamanlama, saklama, adresler |
 | `server/src/services` | Siteleri okumak, doğrulamak, tarifeyi üretmek |
 | `src/domain` | İş kuralları (React yok) |
 | `src/formatters` | Veriyi metne çevirmek |

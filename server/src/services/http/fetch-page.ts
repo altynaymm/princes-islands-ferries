@@ -11,5 +11,4 @@ const request = async (url: string): Promise<Response> => {
 
 export const fetchPage = async (url: string): Promise<string> => (await request(url)).text();
 
-export const fetchFile = async (url: string): Promise<Buffer> =>
-    Buffer.from(await (await request(url)).arrayBuffer());
+export const fetchFile = async (url: string): Promise<ArrayBuffer> => (await request(url)).arrayBuffer();

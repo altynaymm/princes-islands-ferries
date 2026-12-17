@@ -14,3 +14,14 @@ export const mergeTimetable = (
     ...fresh,
     ...previous.filter((route) => failed.some((source) => isFrom(route, source))),
 ];
+
+// Aynı hattın iki kaydından daha yeni okunanı seçer.
+export const pickNewest = (first: TimetableRoute[], second: TimetableRoute[]): TimetableRoute[] => {
+    const newest = new Map<string, TimetableRoute>();
+    [...first, ...second].forEach((route) => {
+        const key = `${route.provider}-${route.routeId}`;
+        const current = newest.get(key);
+        if (!current || route.updatedAt > current.updatedAt) newest.set(key, route);
+    });
+    return [...newest.values()];
+};
