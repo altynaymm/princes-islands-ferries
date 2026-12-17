@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { refreshSchedules } from '../services/refresh-schedules';
 import { getSchedule, getSchedules } from '../services/schedule-repository';
-import { searchTrips } from '../services/search-trips';
 
 const router = Router();
 
@@ -11,22 +10,6 @@ router.get('/', async (_req, res) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Failed to fetch schedules' });
-    }
-});
-
-router.get('/search', async (req, res) => {
-    const { from, to } = req.query;
-
-    if (typeof from !== 'string' || typeof to !== 'string' || !from || !to) {
-        res.status(400).json({ error: 'Query params "from" and "to" are required' });
-        return;
-    }
-
-    try {
-        res.json(searchTrips(await getSchedules(), from, to));
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: 'Failed to search schedules' });
     }
 });
 

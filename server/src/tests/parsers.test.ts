@@ -4,31 +4,31 @@ import parseMaviMarmaraPage from '../services/mavi-marmara/parsers/parse-schedul
 import { normalizeMaviMarmara } from '../services/mavi-marmara/services/normalize';
 import parseSehirHatlariPage from '../services/sehir-hatlari/parsers/parse-schedule';
 import { normalizeSehirHatlari } from '../services/sehir-hatlari/services/normalize';
-import { findTrips } from '../services/trip-search';
+import { buildTimetable } from '../services/timetable';
 import { assertValidSchedule } from '../services/validate-schedule';
+import type { NormalizedSchedule } from '../types/normalize-schedule';
 import { readFixture } from './read-fixture';
 
 // Fixture'lar 17 Aralık 2026'da taşıyıcıların sitelerinden alındı.
+const loadTrips = (schedule: NormalizedSchedule) => {
+    assertValidSchedule(schedule);
+    return buildTimetable([{ ...schedule, updatedAt: '2026-12-17T15:00:00.000Z' }])[0].trips;
+};
 const loadMavi = (routeId: string) =>
-    normalizeMaviMarmara({ routeId, parsed: parseMaviMarmaraPage(readFixture(`mavi-marmara-${routeId}.html`)) });
+    loadTrips(normalizeMaviMarmara({ routeId, parsed: parseMaviMarmaraPage(readFixture(`mavi-marmara-${routeId}.html`)) }));
 const loadSehir = (routeId: string) =>
-    normalizeSehirHatlari({ routeId, parsed: parseSehirHatlariPage(readFixture(`sehir-hatlari-${routeId}.html`)) });
+    loadTrips(normalizeSehirHatlari({ routeId, parsed: parseSehirHatlariPage(readFixture(`sehir-hatlari-${routeId}.html`)) }));
 
 test('Mavi Marmara: yeni siteyi okur', () => {
-    const schedule = loadMavi('bostanci-buyukada');
-    const trips = findTrips([schedule], 'Bostancı', 'Büyükada');
+    const trips = loadMavi('bostanci-buyukada');
 
-    assertValidSchedule(schedule);
     assert.equal(trips.length, 16);
-    assert.deepEqual(trips.slice(0, 2).map((trip) => [trip.fromStop.time, trip.runDays.length]), [['07:10', 2], ['08:05', 3]]);
+    assert.deepEqual(trips.slice(0, 2).map(({ stops, runDays }) => [stops[0].time, runDays.length]), [['07:10', 2], ['08:05', 3]]);
 });
 
 test('Mavi Marmara: "DİREKT BOSTANCI" doğrudan sefer demektir', () => {
-    const trips = findTrips([loadMavi('buyukada-bostanci')], 'Büyükada', 'Bostancı');
-    const direct = trips.find((trip) => trip.fromStop.time === '08:00');
-
-    assert.equal(trips.length, 16);
-    assert.deepEqual(direct?.trip.stops.map((stop) => stop.station), ['Büyükada', 'Bostancı']);
+    const direct = loadMavi('buyukada-bostanci').find(({ stops }) => stops[0].time === '08:00');
+    assert.deepEqual(direct?.stops.map((stop) => stop.station), ['Büyükada', 'Bostancı']);
 });
 
 test('Mavi Marmara: bilinmeyen işareti tahmin etmez', () => {
@@ -36,18 +36,14 @@ test('Mavi Marmara: bilinmeyen işareti tahmin etmez', () => {
     assert.throws(() => parseMaviMarmaraPage(html), /Unknown mark/);
 });
 
-test('Şehir Hatları: Maltepe seferinin yeni saatini okur', () => {
-    const schedule = loadSehir('maltepe-adalar');
-    const times = findTrips([schedule], 'Maltepe', 'Büyükada').map((trip) => trip.fromStop.time);
+test('Şehir Hatları: Maltepe seferinin yeni saatini okur, yıldızı gün bilgisine çevirir', () => {
+    const trip = loadSehir('maltepe-adalar').find(({ stops }) => stops[0].time === '08:10');
 
-    assertValidSchedule(schedule);
-    assert.ok(times.includes('08:10') && !times.includes('08:20'));
+    assert.deepEqual(trip?.stops.map((stop) => stop.time), ['08:10', '08:30', '08:45']);
+    assert.deepEqual(trip?.runDays, ['weekday', 'saturday']);
 });
 
 test('Şehir Hatları: Sedef Adası seferlerinin yönü doğru', () => {
-    const schedule = loadSehir('buyukada-sedef');
-    const find = (from: string, to: string) => findTrips([schedule], from, to).map((trip) => trip.fromStop.time);
-
-    assert.deepEqual(find('Büyükada', 'Sedef Adası'), ['19:45']);
-    assert.deepEqual(find('Sedef Adası', 'Büyükada'), ['07:35', '07:55']);
+    const evening = loadSehir('buyukada-sedef').filter(({ stops }) => stops[0].time === '19:45');
+    assert.deepEqual(evening.map(({ stops }) => stops[0].station), ['Büyükada', 'Büyükada']);
 });

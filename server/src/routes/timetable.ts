@@ -1,15 +1,16 @@
 import { Router } from 'express';
-import { getStations } from '../services/get-stations';
 import { getSchedules } from '../services/schedule-repository';
+import { buildTimetable } from '../services/timetable';
 
 const router = Router();
 
+// Uygulama bütün tarifeyi bir kez indirir ve aramayı telefonda yapar.
 router.get('/', async (_req, res) => {
     try {
-        res.json(getStations(await getSchedules()));
+        res.json(buildTimetable(await getSchedules()));
     } catch (error) {
         console.error(error);
-        res.status(500).json({ error: 'Failed to fetch stations' });
+        res.status(500).json({ error: 'Failed to fetch timetable' });
     }
 });
 

@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSchedules } from '../services/load-schedules';
-import { searchTrips } from '../services/search-trips';
 import type { NormalizedSchedule, Trip } from '../types/normalize-schedule';
 
 const createSchedule = (routeId: string, stops: Trip['stops'] = [
@@ -31,16 +30,4 @@ test('boş ya da hatalı tarifeyi kabul etmez', async () => {
 
     assert.equal(schedules.length, 0);
     assert.deepEqual(failed.map(({ id }) => id), ['empty', 'typo']);
-});
-
-test('arama, sonuçtaki en eski tarifenin tarihini verir', () => {
-    const later = [{ station: 'Bostancı', time: '09:00' }, { station: 'Büyükada', time: '09:35' }];
-    const result = searchTrips([
-        { ...createSchedule('new'), updatedAt: '2026-12-17T10:00:00.000Z' },
-        { ...createSchedule('old', later), updatedAt: '2026-12-10T10:00:00.000Z' },
-        { ...createSchedule('unused', [{ station: 'X', time: '09:00' }, { station: 'Y' }]), updatedAt: '2026-01-01T10:00:00.000Z' },
-    ], 'Bostancı', 'Büyükada');
-
-    assert.equal(result.trips.length, 2);
-    assert.equal(result.updatedAt, '2026-12-10T10:00:00.000Z');
 });
