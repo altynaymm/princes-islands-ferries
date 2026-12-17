@@ -3,7 +3,7 @@ import { Router } from 'express';
 import { getFirestore } from 'firebase-admin/firestore';
 import { NormalizedSchedule } from '../types/normalize-schedule';
 import { findTrips } from '../services/trip-search';
-import { buildTripTable } from '../services/trip-table';
+import { toTripResponse } from '../services/trip-response';
 import { refreshSchedules } from '../services/refresh-schedules';
 
 const router = Router();
@@ -34,10 +34,7 @@ router.get('/search', async (req, res) => {
         const snapshot = await db.collection('ferrySchedules').get();
         const schedules = snapshot.docs.map(doc => doc.data()) as NormalizedSchedule[];
 
-        const trips = findTrips(schedules, from, to);
-        const table = buildTripTable(trips, from, to);
-
-        res.json(table);
+        res.json(findTrips(schedules, from, to).map(toTripResponse));
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Failed to search schedules' });

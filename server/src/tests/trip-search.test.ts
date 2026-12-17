@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findTrips } from '../services/trip-search';
-import { buildTripTable } from '../services/trip-table';
 import type { NormalizedSchedule, Trip } from '../types/normalize-schedule';
 
 const RING = ['Bostancı', 'Kınalıada', 'Burgazada', 'Heybeliada', 'Büyükada', 'Bostancı'];
@@ -73,13 +72,4 @@ test('Mavi Marmara: прибытие неизвестно, но рейс пок�
 test('Mavi Marmara: закончившиеся сезонные рейсы (**) не показываем', () => {
     const mavi = route('mavimarmara', [['Her gün', [{ isSpecial: true, stops: [{ station: 'Bostancı', time: '*22:05' }, { station: 'Kınalıada' }] }]]]);
     assert.deepEqual(findTrips([mavi], 'Bostancı', 'Kınalıada'), []);
-});
-
-test('таблица: Prens Tur виден, длительность через полночь считается', () => {
-    const prens = route('prens-tur', [['Her gün', [trip(['Kartal', 'Büyükada'], '07:15 07:40')]]]);
-    const night = route('sehirhatlari', [[WEEK, [trip(['Kartal', 'Büyükada'], '23:30 00:05')]]]);
-    const table = buildTripTable(findTrips([prens, night], 'Kartal', 'Büyükada'), 'Kartal', 'Büyükada');
-    assert.deepEqual(table.providers, ['sehirhatlari', 'prens-tur']);
-    assert.equal(table.rows[0].cells['prens-tur']?.[0].duration, '25 dk');
-    assert.equal(table.rows[1].cells['sehirhatlari']?.[0].duration, '35 dk');
 });

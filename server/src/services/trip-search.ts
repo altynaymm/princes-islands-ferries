@@ -20,6 +20,8 @@ export type FoundTrip = {
     trip: Trip;
     fromStop: ResolvedStop;
     toStop: ResolvedArrival;
+    fromIndex: number;
+    toIndex: number;
 };
 
 const dedupeKey = (found: FoundTrip): string =>
@@ -28,7 +30,7 @@ const dedupeKey = (found: FoundTrip): string =>
 // Источники иногда дописывают к времени сноски вида "07:35 *" — оставляем только HH:MM.
 // Время, которое НАЧИНАЕТСЯ со звёздочки, намеренно не принимаем: так у Mavi Marmara
 // остаются рейсы с "**", которые выполнялись только до 1 ноября 2025.
-const cleanTime = (time?: string | null): string | undefined =>
+export const cleanTime = (time?: string | null): string | undefined =>
     time?.match(/^\d{1,2}:\d{2}/)?.[0];
 
 // null — в расписании прочерк, паром сюда не заходит.
@@ -42,11 +44,13 @@ const findLeg = (stops: Stop[], from: string, to: string) => {
         const time = cleanTime(stops[i].time);
         if (stops[i].station !== from || !time) continue;
 
-        const arrival = stops.slice(i + 1).find((s) => s.station === to && callsAt(s));
-        if (arrival) {
+        const j = stops.findIndex((s, index) => index > i && s.station === to && callsAt(s));
+        if (j !== -1) {
             return {
                 fromStop: { station: from, time },
-                toStop: { station: to, time: cleanTime(arrival.time) },
+                toStop: { station: to, time: cleanTime(stops[j].time) },
+                fromIndex: i,
+                toIndex: j,
             };
         }
     }
