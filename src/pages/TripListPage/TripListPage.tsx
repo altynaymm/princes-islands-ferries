@@ -37,10 +37,10 @@ const TripListPage = ({ journey, onBack, onSwap }: TripListPageProps) => {
             onRetry={retry}
           />
         )}
-        {state.status === "ready" && state.data.length === 0 && (
+        {state.status === "ready" && state.data.trips.length === 0 && (
           <StatusMessage text="Bu iki iskele arasında doğrudan sefer yok." />
         )}
-        {state.status === "ready" && state.data.length > 0 && <Schedule trips={state.data} />}
+        {state.status === "ready" && state.data.trips.length > 0 && <Schedule {...state.data} />}
       </div>
     </Screen>
   );

@@ -8,6 +8,11 @@ export type TripStop = {
   time?: string;
 };
 
+export type TripSearch = {
+  trips: Trip[];
+  updatedAt: string | null;
+};
+
 export type Trip = {
   id: string;
   provider: Provider;
