@@ -3,7 +3,7 @@
   "type": "commonjs",
   "scripts": {
     "build": "tsc",
-    "test": "tsc --outDir .test-build && node --test .test-build/tests/*.test.js",
+    "test": "rm -rf .test-build && tsc --outDir .test-build && node --test .test-build/tests/*.test.js",
     "build:watch": "tsc --watch",
     "serve": "npm run build && firebase emulators:start --only functions",
     "shell": "npm run build && firebase functions:shell",
