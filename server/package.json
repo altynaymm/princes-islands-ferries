@@ -13,7 +13,7 @@
   "engines": {
     "node": "24"
   },
-  "main": "lib/index.js",
+  "main": "lib/functions.js",
   "dependencies": {
     "cheerio": "^1.1.2",
     "cors": "^2.8.6",

@@ -3,23 +3,11 @@ import peopleIcon from "@/assets/icons/people.svg";
 import seaIcon from "@/assets/icons/sea.svg";
 import styles from "./Home.module.scss";
 import SearchForm from "@/components/ui/SearchForm/SearchForm";
-import TripList from "@/components/ui/TripList/Triplist";
-import { useState } from "react";
-import { useSchedules } from "@/hooks/useSchedules";
-import findTrips, { type FoundTrip } from "@/utils/findTrips";
+import TripTable from "@/components/ui/TripTable/TripTable";
+import { useTripSearch } from "@/hooks/useTripSearch";
 
 const Home = () => {
-  const [trips, setTrips] = useState<FoundTrip[]>([]);
-  const [from, setFrom] = useState<string>("");
-  const [to, setTo] = useState<string>("");
-  const { schedules } = useSchedules();
-
-  const search = (from: string, to: string) => {
-    const result = findTrips(schedules, from, to);
-    setTo(to);
-    setFrom(from);
-    setTrips(result);
-  };
+  const { table, search } = useTripSearch();
 
   return (
     <div className={styles.home}>
@@ -58,7 +46,7 @@ const Home = () => {
 
       <section className={styles.results}>
         <div className="wrapper">
-          <TripList from={from} to={to} trips={trips} />
+          <TripTable table={table} />
         </div>
       </section>
     </div>

@@ -1,21 +1,17 @@
-export type Stop = {
-    station: string;
-    time?: string | null;
+export type TripTableCell = {
+    arrivalTime?: string;
+    duration: string;
+    isSpecial: boolean;
 };
 
-export type Trip = {
-    isSpecial?: boolean;
-    stops: Stop[];
+export type TripTableRow = {
+    time: string;
+    cells: Partial<Record<string, TripTableCell[]>>;
 };
 
-export type DaySchedule = {
-    type: 'everyday' | 'weekday' | 'weekend' | 'custom';
-    label: string;
-    trips: Trip[];
-};
-
-export type NormalizedSchedule = {
-    provider: 'mavimarmara' | 'sehirhatlari' | 'prens-tur';
-    routeId: string;
-    days: DaySchedule[];
+export type TripTableResponse = {
+    from: string;
+    to: string;
+    providers: string[];
+    rows: TripTableRow[];
 };

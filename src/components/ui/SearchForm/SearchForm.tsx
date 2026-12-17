@@ -3,14 +3,14 @@ import styles from "./shared.module.scss";
 import useStationSearch from "@/hooks/useStationSearch";
 import useClickOutside from "@/hooks/useClickOutside";
 import StationField from "./StationField";
-import { useSchedules } from "@/hooks/useSchedules";
+import { useStations } from "@/hooks/useStations";
 import { validateSearch } from "@/utils/validateSearch";
 import Button from "../Button/Button";
 import SearchIcon from "@/assets/icons/search.svg";
 import SwitchIcon from "@/assets/icons/switch.svg";
 
 type SearchFormProps = {
-  onSearch: (from: string, to: string) => void;
+  onSearch: (from: string, to: string) => void | Promise<void>;
 };
 
 const SearchForm = ({ onSearch }: SearchFormProps) => {
@@ -27,7 +27,7 @@ const SearchForm = ({ onSearch }: SearchFormProps) => {
 
   const formRef = useRef<HTMLDivElement>(null);
   const toRef = useRef<HTMLInputElement>(null);
-  const { stations } = useSchedules();
+  const { stations } = useStations();
 
   useClickOutside(formRef, () => {
     setOpenDropdown(null);

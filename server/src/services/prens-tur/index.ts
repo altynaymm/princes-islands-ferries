@@ -48,16 +48,15 @@ export const parseHtml = async () => {
     return url;
 };
 
-const client = new vision.ImageAnnotatorClient();
-
 const getLines = async (imgURL: string): Promise<string[]> => {
-    console.log("imgURL:", imgURL); 
+    console.log("imgURL:", imgURL);
     ensureCacheDir();
 
     if (fs.existsSync(LINES_CACHE)) {
         return JSON.parse(fs.readFileSync(LINES_CACHE, 'utf-8'));
     }
 
+    const client = new vision.ImageAnnotatorClient();
     const [result] = await client.textDetection({
         image: { source: { imageUri: imgURL } }
     });
