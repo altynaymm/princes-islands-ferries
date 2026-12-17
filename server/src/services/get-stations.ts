@@ -1,17 +1,13 @@
 import type { NormalizedSchedule } from '../types/normalize-schedule';
 
 export const getStations = (schedules: NormalizedSchedule[]): string[] => {
-    const stations = new Set<string>();
+    const names = schedules
+        .flatMap((schedule) => schedule.days)
+        .flatMap((day) => day.trips)
+        .flatMap((trip) => trip.stops)
+        .map((stop) => stop.station)
+        // Firestore'daki eski kayıtlarda adı boş iskeleler kalmış olabilir.
+        .filter(Boolean);
 
-    schedules.forEach((schedule) => {
-        schedule.days.forEach((day) => {
-            day.trips.forEach((trip) => {
-                trip.stops.forEach((stop) => {
-                    stations.add(stop.station);
-                });
-            });
-        });
-    });
-
-    return Array.from(stations).sort();
+    return [...new Set(names)].sort();
 };

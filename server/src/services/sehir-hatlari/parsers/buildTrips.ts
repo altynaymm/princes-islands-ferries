@@ -1,15 +1,11 @@
-
-const buildTrips = (timeRows: (string | null)[][], stations: string[]) => {
-    const columnCount = timeRows[0]?.length ?? 0;
-    const departureStations = stations.slice(0, columnCount);
-
-    return timeRows.map(row => {
-        const stops = row.map((time, i) => ({
-            station: departureStations[i] ?? null,
-            time,
-        }));
-        return { stops };
-    });
-};
+const buildTrips = (timeRows: (string | null)[][], stations: string[]) =>
+    timeRows.map((row) => ({
+        stops: row.map((time, index) => {
+            const station = stations[index];
+            // Adsız iskele kaydetmektense hattı hatalı saymak daha güvenli.
+            if (!station) throw new Error(`Station name is missing for column ${index + 1}`);
+            return { station, time };
+        }),
+    }));
 
 export default buildTrips;
