@@ -1,14 +1,12 @@
-import type { CSSProperties } from "react";
 import styles from "./Button.module.scss";
-import type { ButtonProps } from "@/types/button";
 
-const Button = ({ title, color, onClick }: ButtonProps) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className={styles.button}
-    style={{ "--btn-color": color } as CSSProperties}
-  >
+type ButtonProps = {
+  title: string;
+  onClick: () => void;
+};
+
+const Button = ({ title, onClick }: ButtonProps) => (
+  <button type="button" className={styles.button} onClick={onClick}>
     {title}
   </button>
 );

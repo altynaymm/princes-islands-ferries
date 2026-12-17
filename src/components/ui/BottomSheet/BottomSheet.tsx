@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import IconButton from "@/components/ui/IconButton/IconButton";
 import CloseIcon from "@/components/ui/icons/CloseIcon";
 import styles from "./BottomSheet.module.scss";
 
@@ -31,14 +32,11 @@ const BottomSheet = ({ label, onClose, children }: BottomSheetProps) => {
       onClick={closeOnBackdropClick}
     >
       <div className={styles.content}>
-        <button
-          type="button"
-          className={styles.close}
-          aria-label="Kapat"
-          onClick={() => dialogRef.current?.close()}
-        >
-          <CloseIcon />
-        </button>
+        <div className={styles.close}>
+          <IconButton label="Kapat" variant="glass" onClick={() => dialogRef.current?.close()}>
+            <CloseIcon />
+          </IconButton>
+        </div>
         {children}
       </div>
     </dialog>

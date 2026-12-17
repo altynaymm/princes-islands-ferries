@@ -1,24 +1,35 @@
 import Screen from "@/components/layout/Screen/Screen";
+import ScreenHeader from "@/components/layout/ScreenHeader/ScreenHeader";
 import Schedule from "@/components/trips/Schedule/Schedule";
-import StatusMessage from "@/components/trips/StatusMessage/StatusMessage";
-import TripListHeader from "@/components/trips/TripListHeader/TripListHeader";
-import type { Route } from "@/hooks/useRoute";
+import IconButton from "@/components/ui/IconButton/IconButton";
+import StatusMessage from "@/components/ui/StatusMessage/StatusMessage";
+import SwapIcon from "@/components/ui/icons/SwapIcon";
+import type { Journey } from "@/domain/journey";
 import { useTrips } from "@/hooks/useTrips";
 import styles from "./TripListPage.module.scss";
 
 type TripListPageProps = {
-  route: Route;
+  journey: Journey;
   onBack: () => void;
   onSwap: () => void;
 };
 
-const TripListPage = ({ route, onBack, onSwap }: TripListPageProps) => {
-  const { state, retry } = useTrips(route.from, route.to);
+const TripListPage = ({ journey, onBack, onSwap }: TripListPageProps) => {
+  const { state, retry } = useTrips(journey);
 
   return (
     <Screen horizon="middle">
       <div className={styles.page}>
-        <TripListHeader from={route.from} to={route.to} onBack={onBack} onSwap={onSwap} />
+        <ScreenHeader
+          title={`${journey.from} → ${journey.to}`}
+          backLabel="Aramaya dön"
+          onBack={onBack}
+          action={
+            <IconButton label="Yönü değiştir" variant="glass" onClick={onSwap}>
+              <SwapIcon />
+            </IconButton>
+          }
+        />
         {state.status === "loading" && <StatusMessage text="Seferler yükleniyor…" />}
         {state.status === "error" && (
           <StatusMessage
@@ -26,10 +37,10 @@ const TripListPage = ({ route, onBack, onSwap }: TripListPageProps) => {
             onRetry={retry}
           />
         )}
-        {state.status === "ready" && state.trips.length === 0 && (
+        {state.status === "ready" && state.data.length === 0 && (
           <StatusMessage text="Bu iki iskele arasında doğrudan sefer yok." />
         )}
-        {state.status === "ready" && state.trips.length > 0 && <Schedule trips={state.trips} />}
+        {state.status === "ready" && state.data.length > 0 && <Schedule trips={state.data} />}
       </div>
     </Screen>
   );

@@ -1,21 +1,9 @@
 .button {
-  background-color: var(--btn-color);
-  padding: 12px;
-  border: none;
-  border-radius: 18px;
-  justify-content: center;
+  @include button-reset;
   min-height: 56px;
+  padding: 0 20px;
+  border-radius: 18px;
+  background: var(--accent);
   color: var(--accent-ink);
-  cursor: pointer;
   font: 700 17px $font-body;
-  margin: 0;
-  display: flex;
-  flex-direction: row;
-  gap: 4px;
-  align-items: center;
-
-  &:hover {
-    filter: brightness(110%);
-    transition: 0.4s;
-  }
 }

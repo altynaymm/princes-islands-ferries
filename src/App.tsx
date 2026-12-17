@@ -1,20 +1,27 @@
+import { useState } from "react";
+import { DEFAULT_JOURNEY, swapJourney } from "./domain/journey";
 import { useRoute } from "./hooks/useRoute";
 import Home from "./pages/Home/Home";
 import TripListPage from "./pages/TripListPage/TripListPage";
 
 const App = () => {
   const { route, navigate } = useRoute();
+  const [journey, setJourney] = useState(route ?? DEFAULT_JOURNEY);
 
   if (!route) {
-    return <Home onSearch={(from, to) => navigate({ from, to })} />;
+    return (
+      <Home journey={journey} onChange={setJourney} onSearch={() => navigate(journey)} />
+    );
   }
 
+  const swapDirection = () => {
+    const swapped = swapJourney(route);
+    setJourney(swapped);
+    navigate(swapped, { replace: true });
+  };
+
   return (
-    <TripListPage
-      route={route}
-      onBack={() => navigate(null)}
-      onSwap={() => navigate({ from: route.to, to: route.from }, { replace: true })}
-    />
+    <TripListPage journey={route} onBack={() => navigate(null)} onSwap={swapDirection} />
   );
 };
 

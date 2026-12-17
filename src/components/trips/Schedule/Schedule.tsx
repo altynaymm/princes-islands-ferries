@@ -1,4 +1,3 @@
-import { useState } from "react";
 import DayTabs from "@/components/trips/DayTabs/DayTabs";
 import NextTrip from "@/components/trips/NextTrip/NextTrip";
 import ProviderFilter from "@/components/trips/ProviderFilter/ProviderFilter";
@@ -7,6 +6,7 @@ import TripDetail from "@/components/trips/TripDetail/TripDetail";
 import TripList from "@/components/trips/TripList/TripList";
 import type { Trip } from "@/domain/trip";
 import { useNow } from "@/hooks/useNow";
+import { useOverlay } from "@/hooks/useOverlay";
 import { useSchedule } from "@/hooks/useSchedule";
 import styles from "./Schedule.module.scss";
 
@@ -16,7 +16,8 @@ type ScheduleProps = {
 
 const Schedule = ({ trips }: ScheduleProps) => {
   const schedule = useSchedule(trips, useNow());
-  const [selectedTrip, setSelectedTrip] = useState<Trip | null>(null);
+  const detail = useOverlay("trip");
+  const selectedTrip = trips.find((trip) => trip.id === detail.value);
   const { past, next, upcoming, isToday, firstTripTomorrow } = schedule;
 
   return (
@@ -32,7 +33,7 @@ const Schedule = ({ trips }: ScheduleProps) => {
             <NextTrip
               trip={next}
               currentMinutes={schedule.minutes}
-              onSelect={setSelectedTrip}
+              onSelect={(trip) => detail.open(trip.id)}
             />
           )}
           {!next && isToday && (
@@ -58,11 +59,11 @@ const Schedule = ({ trips }: ScheduleProps) => {
             past={past}
             upcoming={upcoming}
             dayGroup={schedule.dayGroup}
-            onSelect={setSelectedTrip}
+            onSelect={(trip) => detail.open(trip.id)}
           />
         )}
       </div>
-      {selectedTrip && <TripDetail trip={selectedTrip} onClose={() => setSelectedTrip(null)} />}
+      {selectedTrip && <TripDetail trip={selectedTrip} onClose={detail.close} />}
     </>
   );
 };

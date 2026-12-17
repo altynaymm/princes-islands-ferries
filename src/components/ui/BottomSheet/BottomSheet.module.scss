@@ -24,17 +24,9 @@
 }
 
 .close {
-  @include button-reset;
   position: absolute;
   top: 20px;
   right: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--divider);
-  border-radius: 22px;
 }
 
 @keyframes slide-up {
