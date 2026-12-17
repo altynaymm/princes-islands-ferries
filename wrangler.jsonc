@@ -1,6 +1,20 @@
 {
   "name": "adalar-vapur",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  // Yalnızca hazır dosyalar: çalışan bir sunucu yok.
-  "assets": { "directory": "./dist" }
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Diğer dosyalar Worker'a uğramadan, sınırsız ve ücretsiz sunulur.
+    "run_worker_first": ["/timetable.json", "/status.json"]
+  },
+  "triggers": {
+    // UTC. İstanbul saatiyle 05:17, 11:17, 17:17 ve 23:17.
+    "crons": ["17 2,8,14,20 * * *"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "TIMETABLE_STORE", "class_name": "TimetableStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TimetableStore"] }],
+  "observability": { "enabled": true }
 }

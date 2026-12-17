@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeTimetable } from '../services/merge-timetable';
+import { mergeTimetable, pickNewest } from '../services/merge-timetable';
 import type { TimetableRoute } from '../types/timetable';
 
 const createRoute = (provider: TimetableRoute['provider'], routeId: string, updatedAt: string): TimetableRoute => ({
@@ -30,4 +30,11 @@ test('okunamayan hattı eski tarihiyle tutar, kaldırılan hattı geri getirmez'
 test('tek kaynaktan gelen bütün hatları tutar', () => {
     const routes = mergeTimetable([], previous, [{ id: 'prens-tur', error: 'görsel yok' }]);
     assert.deepEqual(summarize(routes), ['gidis eski', 'donus eski']);
+});
+
+test('iki tarifeden her hattın daha yeni kaydını seçer', () => {
+    const stored = [createRoute('mavimarmara', 'a', '2026-12-10'), createRoute('mavimarmara', 'b', '2026-12-17')];
+    const bundled = [createRoute('mavimarmara', 'a', '2026-12-15'), createRoute('mavimarmara', 'b', '2026-12-01')];
+
+    assert.deepEqual(summarize(pickNewest(stored, bundled)), ['a 2026-12-15', 'b 2026-12-17']);
 });

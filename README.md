@@ -4,11 +4,13 @@
 
 ## Nasıl çalışır
 
-1. GitHub Actions günde 4 kez taşıyıcıların sitelerini okur ve `timetable.json` dosyasını üretir.
-2. Uygulama bu dosyayla birlikte Cloudflare'de yayınlanır. Çalışan bir sunucu ya da veritabanı yoktur.
-3. Telefon dosyayı indirip saklar; arama, geri sayım ve temalar telefonda hesaplanır.
+1. Uygulama Cloudflare'de bir Worker olarak yayınlanır (`worker/`). Sunucu ya da veritabanı yönetmek gerekmez.
+2. Worker günde 4 kez taşıyıcıların sitelerini okur, tarifeyi doğrular ve saklar.
+3. Telefon `/timetable.json` adresinden tarifeyi indirip saklar; arama, geri sayım ve temalar telefonda hesaplanır.
 
-Bir site okunamazsa o hattın eski saatleri yayında kalır ve görev GitHub'da kırmızı görünür.
+Bir site okunamazsa o hattın eski saatleri yayında kalır. Son yenilemenin sonucu `/status.json` adresinde görünür.
+
+`public/timetable.json` başlangıç tarifesidir: Worker hiçbir siteyi okuyamasa bile uygulama bu saatlerle açılır. `npm run timetable` ile yenilenir.
 
 ## Bilgisayarında çalıştırmak
 
@@ -17,7 +19,6 @@ Node 24 gerekir.
 ```bash
 npm install
 npm install --prefix server
-npm run timetable   # canlı tarifeyi public/timetable.json dosyasına yazar
 npm run dev
 ```
 
@@ -34,6 +35,7 @@ npm test --prefix server
 
 | Klasör | Görevi |
 |---|---|
+| `worker` | Yayındaki Worker: zamanlama, saklama, adresler |
 | `server/src/services` | Siteleri okumak, doğrulamak, tarifeyi üretmek |
 | `src/domain` | İş kuralları (React yok) |
 | `src/formatters` | Veriyi metne çevirmek |
@@ -55,4 +57,3 @@ GitHub'da *Settings → Secrets and variables → Actions*:
 |---|---|---|
 | Secret | `CLOUDFLARE_API_TOKEN` | "Edit Cloudflare Workers" şablonuyla üretilen anahtar |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare hesap kimliği |
-| Variable | `SITE_URL` | Yayındaki adres. İlk yayından sonra eklenir |

@@ -6,6 +6,8 @@ export const pwaOptions: Partial<VitePWAOptions> = {
   includeAssets: ['apple-touch-icon.png'],
   workbox: {
     globPatterns: ['**/*.{js,css,html,svg,webp,png,woff2}'],
+    // /status.json tarayıcıda açılınca uygulama değil, dosyanın kendisi gelsin.
+    navigateFallbackDenylist: [/\.json$/],
   },
   manifest: {
     id: '/',

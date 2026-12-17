@@ -1,37 +1,19 @@
-import { appendFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
-import { loadSchedules, type FailedSource } from '../services/load-schedules';
-import { mergeTimetable } from '../services/merge-timetable';
-import { fetchPreviousTimetable } from '../services/previous-timetable';
+import { refreshTimetable } from '../services/refresh-timetable';
 import { SCHEDULE_SOURCES } from '../services/schedule-sources';
-import { buildTimetable } from '../services/timetable';
-
-const OUTPUT_FILE = path.resolve(process.cwd(), '../public/timetable.json');
-
-// GitHub'da okunamayan kaynakları görünür kılar ve sonraki adıma bildirir.
-const reportFailures = (failed: FailedSource[]): void => {
-    failed.forEach(({ id, error }) => console.error(`::error title=${id}::${error}`));
-
-    const outputFile = process.env.GITHUB_OUTPUT;
-    if (outputFile) appendFileSync(outputFile, `failed=${failed.map(({ id }) => id).join(',')}\n`);
-};
+import { readTimetable, writeTimetable } from '../services/timetable-file';
 
 const main = async (): Promise<void> => {
-    const { schedules, failed } = await loadSchedules(SCHEDULE_SOURCES);
-    const updatedAt = new Date().toISOString();
-    const fresh = buildTimetable(schedules.map((schedule) => ({ ...schedule, updatedAt })));
+    const { routes, report } = await refreshTimetable(SCHEDULE_SOURCES, readTimetable());
+    const { updatedCount, changed, failed } = report;
+    if (updatedCount === 0) throw new Error('Hiçbir site okunamadı, tarife değiştirilmedi.');
 
-    // Eski tarife yalnızca eksik varsa gerekir. O da okunamazsa hatları silmektense yayını durdururuz.
-    const previous = failed.length > 0 ? await fetchPreviousTimetable(process.env.SITE_URL) : [];
-    const routes = mergeTimetable(fresh, previous, failed);
-    if (routes.length === 0) throw new Error('No timetable could be loaded');
-
-    writeFileSync(OUTPUT_FILE, JSON.stringify(routes));
-    reportFailures(failed);
-    console.log(`${fresh.length} routes updated, ${routes.length - fresh.length} kept from before`);
+    writeTimetable(routes);
+    console.log(`${updatedCount} hat okundu, ${routes.length - updatedCount} hat eski haliyle kaldı.`);
+    console.log(changed.length > 0 ? `Saati değişen hatlar: ${changed.join(', ')}` : 'Saatlerde değişiklik yok.');
+    failed.forEach(({ id, error }) => console.error(`Okunamadı: ${id} (${error})`));
 };
 
 main().catch((error) => {
-    console.error(error);
+    console.error(error.message);
     process.exitCode = 1;
 });

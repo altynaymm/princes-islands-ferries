@@ -3,15 +3,16 @@
 export type Transcript = {
     season: string;
     sha256: string;
-    lines: string[];
+    // Satır başındaki yıldız: hafta sonları ve tatil günleri yapılmaz.
+    fromKartal: string[];
+    fromIslands: string[];
 };
 
 export const TRANSCRIPTS: Transcript[] = [
     {
         season: '2026-2027 kış',
         sha256: '0cc7036f468f468ac16e3123447ebb9b13afb40d215f220abb76e34016a4320b',
-        lines: [
-            "KARTAL'dan Kalkış",
+        fromKartal: [
             "*06:20 06:45 06:55",
             "07:15 07:40 07:50",
             "*08:00 08:25 08:35",
@@ -31,7 +32,8 @@ export const TRANSCRIPTS: Transcript[] = [
             "18:30 18:55 19:05",
             "19:30 19:55 20:05",
             "20:30 20:55 21:05",
-            "ADALAR'dan Kalkış",
+        ],
+        fromIslands: [
             "*07:00 07:15 07:40",
             "08:00 08:15 08:40",
             "*08:40 08:55 09:20",

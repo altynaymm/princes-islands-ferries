@@ -1,0 +1,7360 @@
+[
+ {
+  "provider": "sehirhatlari",
+  "routeId": "kabatas-adalar",
+  "lineName": "Kabataş – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "06:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "07:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:15"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:30"
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "08:00"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "08:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "09:00"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "09:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "10:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "10:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "10:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "11:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "11:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "11:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:50"
+     },
+     {
+      "station": "Bostancı",
+      "time": "13:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "12:00"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "12:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "13:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "13:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "14:00"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "14:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "16:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "16:55"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "17:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:15"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "17:35"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "18:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:35"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:50"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "18:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "18:50"
+     },
+     {
+      "station": "Eminönü",
+      "time": "19:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "19:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "19:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "19:40"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "20:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:40"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "21:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "21:40"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "22:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:40"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "23:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "23:30"
+     },
+     {
+      "station": "Bostancı",
+      "time": "00:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "23:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "23:55"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "00:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "00:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "01:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "01:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "07:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "07:55"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:15"
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "08:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "08:55"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "09:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "09:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "10:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "10:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "10:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "11:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "11:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "11:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:50"
+     },
+     {
+      "station": "Bostancı",
+      "time": "13:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "12:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "12:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "13:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "13:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "14:00"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "14:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "16:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "16:55"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "17:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:15"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "17:35"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "18:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:35"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:50"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "18:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "18:50"
+     },
+     {
+      "station": "Eminönü",
+      "time": "19:05"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "19:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "19:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "19:40"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "20:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:40"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "21:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "21:40"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "22:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:40"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "23:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "23:30"
+     },
+     {
+      "station": "Bostancı",
+      "time": "00:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kabataş",
+      "time": "23:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "23:55"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "00:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "00:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "01:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "01:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "05:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "06:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "06:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "06:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "07:05"
+     },
+     {
+      "station": "Eminönü",
+      "time": "07:30"
+     },
+     {
+      "station": "Kabataş",
+      "time": "07:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "06:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "06:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "07:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "07:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "08:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "07:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:25"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "09:00"
+     },
+     {
+      "station": "Kabataş",
+      "time": "09:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "07:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:10"
+     },
+     {
+      "station": "Kabataş",
+      "time": "09:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "09:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "10:20"
+     },
+     {
+      "station": "Kabataş",
+      "time": "10:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "10:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "11:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "11:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "12:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "12:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:20"
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:35"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:50"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "13:25"
+     },
+     {
+      "station": "Kabataş",
+      "time": "13:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "12:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "14:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "14:15"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "14:50"
+     },
+     {
+      "station": "Kabataş",
+      "time": "15:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "15:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "16:20"
+     },
+     {
+      "station": "Kabataş",
+      "time": "16:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "16:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "17:15"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "17:50"
+     },
+     {
+      "station": "Kabataş",
+      "time": "18:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "17:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "18:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "19:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "17:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:15"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "19:50"
+     },
+     {
+      "station": "Kabataş",
+      "time": "20:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "19:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "20:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "21:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "20:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "21:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "21:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "21:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "22:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "21:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "23:05"
+     },
+     {
+      "station": "Kabataş",
+      "time": "23:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "06:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "06:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "06:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:00"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "07:35"
+     },
+     {
+      "station": "Eminönü",
+      "time": "08:00"
+     },
+     {
+      "station": "Kabataş",
+      "time": "08:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "07:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "07:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "08:20"
+     },
+     {
+      "station": "Kabataş",
+      "time": "08:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "07:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "09:00"
+     },
+     {
+      "station": "Kabataş",
+      "time": "09:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "08:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:30"
+     },
+     {
+      "station": "Kabataş",
+      "time": "09:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "09:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "10:20"
+     },
+     {
+      "station": "Kabataş",
+      "time": "10:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "11:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "11:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "12:20"
+     },
+     {
+      "station": "Kabataş",
+      "time": "12:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "12:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:20"
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:35"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:50"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "13:25"
+     },
+     {
+      "station": "Kabataş",
+      "time": "13:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "12:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "14:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "14:15"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "14:50"
+     },
+     {
+      "station": "Kabataş",
+      "time": "15:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "15:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "16:20"
+     },
+     {
+      "station": "Kabataş",
+      "time": "16:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "16:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "17:15"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "17:50"
+     },
+     {
+      "station": "Kabataş",
+      "time": "18:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "17:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "18:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "19:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "17:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:15"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "19:50"
+     },
+     {
+      "station": "Kabataş",
+      "time": "20:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "19:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "20:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "21:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "20:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "21:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "21:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "21:55"
+     },
+     {
+      "station": "Kabataş",
+      "time": "22:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "21:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "23:05"
+     },
+     {
+      "station": "Kabataş",
+      "time": "23:35"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "sehirhatlari",
+  "routeId": "bostanci-adalar-ring",
+  "lineName": "Bostancı – Adalar Ring",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "02:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "02:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "02:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "02:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "03:10"
+     },
+     {
+      "station": "Bostancı",
+      "time": "03:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "04:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "05:10"
+     },
+     {
+      "station": "Burgazada",
+      "time": "05:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "05:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "05:55"
+     },
+     {
+      "station": "Bostancı",
+      "time": "06:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "08:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "08:20"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "15:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:35"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:50"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "16:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "17:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:45"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "21:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:10"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "22:55"
+     },
+     {
+      "station": "Bostancı",
+      "time": "23:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "02:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "02:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "02:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "02:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "03:10"
+     },
+     {
+      "station": "Bostancı",
+      "time": "03:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "04:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "05:10"
+     },
+     {
+      "station": "Burgazada",
+      "time": "05:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "05:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "05:55"
+     },
+     {
+      "station": "Bostancı",
+      "time": "06:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "08:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "08:20"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:45"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "15:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:35"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:50"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "16:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "17:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:45"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "21:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:10"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "22:55"
+     },
+     {
+      "station": "Bostancı",
+      "time": "23:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "06:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "07:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "07:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "09:25"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "10:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:45"
+     },
+     {
+      "station": "Bostancı",
+      "time": "11:10"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "11:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "18:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:55"
+     },
+     {
+      "station": "Bostancı",
+      "time": "20:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "00:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "00:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "00:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "01:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "01:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "01:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "07:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "07:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "07:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "10:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "11:25"
+     },
+     {
+      "station": "Bostancı",
+      "time": "11:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "11:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "18:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:55"
+     },
+     {
+      "station": "Bostancı",
+      "time": "20:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "00:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "00:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "00:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "01:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "01:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "01:45"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "sehirhatlari",
+  "routeId": "adalar-besiktas",
+  "lineName": "Adalar – Beşiktaş",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "07:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "07:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:55"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "08:30"
+     },
+     {
+      "station": "Beşiktaş",
+      "time": "09:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "11:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:30"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "13:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "15:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "17:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "18:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:20"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "19:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "08:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:20"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "10:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "10:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:55"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "11:30"
+     },
+     {
+      "station": "Beşiktaş",
+      "time": "12:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "15:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "16:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "16:25"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "17:00"
+     },
+     {
+      "station": "Beşiktaş",
+      "time": "17:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "18:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:45"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "19:20"
+     },
+     {
+      "station": "Beşiktaş",
+      "time": "19:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "07:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:15"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "13:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "13:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "14:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "15:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "16:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "16:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "18:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "08:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "13:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "13:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "14:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "15:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "16:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "16:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Beşiktaş",
+      "time": "18:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:50"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "sehirhatlari",
+  "routeId": "buyukada-sedef",
+  "lineName": "Büyükada – Sedef Adası",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Sedef Adası",
+      "time": "07:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Sedef Adası",
+      "time": "07:55"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:10"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "19:45"
+     },
+     {
+      "station": "Sedef Adası",
+      "time": "20:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "19:45"
+     },
+     {
+      "station": "Sedef Adası",
+      "time": "20:00"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "sehirhatlari",
+  "routeId": "maltepe-adalar",
+  "lineName": "Maltepe – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "06:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:20"
+     },
+     {
+      "station": "Burgazada",
+      "time": "07:35"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "08:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "09:15"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:50"
+     },
+     {
+      "station": "Burgazada",
+      "time": "10:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "10:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "11:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "12:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "13:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "15:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:10"
+     },
+     {
+      "station": "Burgazada",
+      "time": "16:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "16:40"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "16:50"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:10"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "17:50"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:25"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "18:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:10"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "19:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:40"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "20:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:40"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "20:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "21:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Maltepe",
+      "time": "21:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "22:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:20"
+     },
+     {
+      "station": "Burgazada",
+      "time": "22:35"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "22:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "06:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "07:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:25"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:40"
+     },
+     {
+      "station": "Maltepe",
+      "time": "08:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "08:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:45"
+     },
+     {
+      "station": "Maltepe",
+      "time": "09:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "09:15"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:30"
+     },
+     {
+      "station": "Maltepe",
+      "time": "09:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "10:55"
+     },
+     {
+      "station": "Maltepe",
+      "time": "11:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "10:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "10:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:15"
+     },
+     {
+      "station": "Maltepe",
+      "time": "11:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "12:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:00"
+     },
+     {
+      "station": "Maltepe",
+      "time": "13:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "14:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "14:15"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:45"
+     },
+     {
+      "station": "Maltepe",
+      "time": "15:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "16:25"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:45"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "17:20"
+     },
+     {
+      "station": "Maltepe",
+      "time": "17:40"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "17:10"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:55"
+     },
+     {
+      "station": "Maltepe",
+      "time": "18:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "18:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:40"
+     },
+     {
+      "station": "Maltepe",
+      "time": "19:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "19:15"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:30"
+     },
+     {
+      "station": "Maltepe",
+      "time": "19:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "19:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:00"
+     },
+     {
+      "station": "Maltepe",
+      "time": "20:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "20:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:00"
+     },
+     {
+      "station": "Maltepe",
+      "time": "21:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "21:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:35"
+     },
+     {
+      "station": "Maltepe",
+      "time": "21:55"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "sehirhatlari",
+  "routeId": "tuzla-pendik-adalar",
+  "lineName": "Tuzla – Pendik – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Tuzla",
+      "time": "10:35"
+     },
+     {
+      "station": "Pendik",
+      "time": "11:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:15"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "18:20"
+     },
+     {
+      "station": "Pendik",
+      "time": "19:05"
+     },
+     {
+      "station": "Tuzla",
+      "time": "20:00"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "buyukada-bostanci",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "06:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "06:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "07:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "07:25"
+     },
+     {
+      "station": "Bostancı",
+      "time": "08:00",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "08:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "08:35",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "08:50"
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "09:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:50",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "10:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "11:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "11:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "12:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "12:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "13:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "13:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "14:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "14:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "15:20"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "16:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "16:15"
+     },
+     {
+      "station": "Bostancı",
+      "time": "16:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "17:25"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:00",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "18:15"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "19:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "19:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "20:35"
+     },
+     {
+      "station": "Bostancı",
+      "time": "21:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "21:50"
+     },
+     {
+      "station": "Bostancı",
+      "time": "22:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Büyükada",
+      "time": "22:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:50",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "bostanci-buyukada",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "07:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:40",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:00",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "08:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "09:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "10:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "11:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "12:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "13:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "14:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:35",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "15:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "16:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "17:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "18:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "19:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "21:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "21:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "22:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "22:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "23:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "23:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "23:50",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "heybeliada-bostanci",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "06:35"
+     },
+     {
+      "station": "Bostancı",
+      "time": "07:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "07:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "08:00",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "07:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "08:35",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "08:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:50",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "09:50"
+     },
+     {
+      "station": "Bostancı",
+      "time": "10:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "11:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "11:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "12:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "12:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "13:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "13:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "14:20"
+     },
+     {
+      "station": "Bostancı",
+      "time": "14:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "15:35"
+     },
+     {
+      "station": "Bostancı",
+      "time": "16:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "16:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:15",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "16:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "17:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:00",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "18:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:15",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "19:05"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "19:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "20:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "21:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "21:35"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:50",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "22:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "23:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "23:45",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "bostanci-heybeliada",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "07:10"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:40",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:00",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "08:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "09:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "10:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "11:35"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "12:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "13:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "14:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:20",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:35",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "15:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "16:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "17:30"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "18:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "19:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "21:05"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "21:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "22:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "22:35",
+      "isEstimated": true
+     },
+     {
+      "station": "Heybeliada",
+      "time": "22:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "23:00"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "23:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Büyükada",
+      "time": "23:50",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "burgazada-bostanci",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "07:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "07:15",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "07:40",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "07:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "08:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "08:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "09:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "10:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "11:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "11:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "11:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "12:45"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "13:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "13:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "15:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "15:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "15:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "17:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "17:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "17:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "18:15"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "19:10"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "19:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "19:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Burgazada",
+      "time": "20:25"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:40",
+      "isEstimated": true
+     },
+     {
+      "station": "Bostancı",
+      "time": "21:05",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "bostanci-burgazada",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "08:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "09:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "10:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "12:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:40",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "14:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "14:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "16:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "16:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "17:35"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "18:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "19:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "21:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "21:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "21:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "23:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "23:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "23:40",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "kinaliada-bostanci",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "07:15"
+     },
+     {
+      "station": "Bostancı",
+      "time": "07:40",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "08:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "08:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "09:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "09:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "10:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "10:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "11:30"
+     },
+     {
+      "station": "Bostancı",
+      "time": "11:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "13:00"
+     },
+     {
+      "station": "Bostancı",
+      "time": "13:25",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "15:25"
+     },
+     {
+      "station": "Bostancı",
+      "time": "15:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "17:25"
+     },
+     {
+      "station": "Bostancı",
+      "time": "17:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "18:30"
+     },
+     {
+      "station": "Bostancı",
+      "time": "18:55",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "19:25"
+     },
+     {
+      "station": "Bostancı",
+      "time": "19:50",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "20:40"
+     },
+     {
+      "station": "Bostancı",
+      "time": "21:05",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "21:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "21:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "23:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "23:40",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "bostanci-kinaliada",
+  "lineName": "Bostancı – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "08:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "08:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "09:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "09:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "10:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "10:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "12:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "12:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:40",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "14:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "14:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "16:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "16:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "17:35"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:00",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "18:30"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "18:55",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "19:40"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "20:05",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "21:05"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "21:30",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "21:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Bostancı",
+      "time": "23:00"
+     },
+     {
+      "station": "Kınalıada",
+      "time": "23:25",
+      "isEstimated": true
+     },
+     {
+      "station": "Burgazada",
+      "time": "23:40",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "mavimarmara",
+  "routeId": "kinaliada-burgazada",
+  "lineName": "Kınalıada – Burgazada",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "08:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "08:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "09:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "09:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "10:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "11:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "12:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "12:40",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "14:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "15:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "16:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "17:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "18:00"
+     },
+     {
+      "station": "Burgazada",
+      "time": "18:15",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "18:55"
+     },
+     {
+      "station": "Burgazada",
+      "time": "19:10",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "20:05"
+     },
+     {
+      "station": "Burgazada",
+      "time": "20:20",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "21:30"
+     },
+     {
+      "station": "Burgazada",
+      "time": "21:45",
+      "isEstimated": true
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kınalıada",
+      "time": "23:25"
+     },
+     {
+      "station": "Burgazada",
+      "time": "23:40",
+      "isEstimated": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "prens-tur",
+  "routeId": "kartal-heybeliada",
+  "lineName": "Kartal – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "06:20"
+     },
+     {
+      "station": "Büyükada",
+      "time": "06:45"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "06:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "07:15"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:40"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "07:50"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "08:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "08:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "08:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "09:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "09:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "09:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "10:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "10:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "11:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "11:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "12:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "12:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "13:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "13:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "14:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "14:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "15:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "15:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "16:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "16:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "16:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "17:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:25"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "17:35"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "17:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "18:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "18:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "19:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "19:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "20:05"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Kartal",
+      "time": "20:30"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:55"
+     },
+     {
+      "station": "Heybeliada",
+      "time": "21:05"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "provider": "prens-tur",
+  "routeId": "heybeliada-kartal",
+  "lineName": "Kartal – Adalar",
+  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "trips": [
+   {
+    "runDays": [
+     "weekday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "07:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "07:15"
+     },
+     {
+      "station": "Kartal",
+      "time": "07:40"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "08:00"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:15"
+     },
+     {
+      "station": "Kartal",
+      "time": "08:40"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "08:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "08:55"
+     },
+     {
+      "station": "Kartal",
+      "time": "09:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "09:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "09:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "09:40"
+     },
+     {
+      "station": "Büyükada",
+      "time": "09:55"
+     },
+     {
+      "station": "Kartal",
+      "time": "10:20"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "10:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "10:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "10:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "11:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "11:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "11:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "12:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "12:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "12:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "13:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "13:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "13:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "14:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "14:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "14:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "15:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "15:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "15:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "16:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "16:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "16:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "16:45"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:00"
+     },
+     {
+      "station": "Kartal",
+      "time": "17:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "17:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "17:30"
+     },
+     {
+      "station": "Kartal",
+      "time": "18:00"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "17:50"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:00"
+     },
+     {
+      "station": "Kartal",
+      "time": "18:30"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "18:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "18:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "18:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "19:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "19:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "19:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "20:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "20:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "20:55"
+     }
+    ]
+   },
+   {
+    "runDays": [
+     "weekday",
+     "saturday",
+     "holiday"
+    ],
+    "stops": [
+     {
+      "station": "Heybeliada",
+      "time": "21:10"
+     },
+     {
+      "station": "Büyükada",
+      "time": "21:25"
+     },
+     {
+      "station": "Kartal",
+      "time": "21:55"
+     }
+    ]
+   }
+  ]
+ }
+]

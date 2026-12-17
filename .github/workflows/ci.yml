@@ -26,4 +26,5 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm test --prefix server
+      - run: npm run typecheck:worker
       - run: npm run build
