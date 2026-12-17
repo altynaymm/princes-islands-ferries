@@ -22,7 +22,9 @@ const TripDetail = ({ trip, onClose }: TripDetailProps) => (
       <StopTimeline trip={trip} />
       <p className={styles.note}>
         {formatRunDays(trip.runDays)}
-        {!trip.arrivalTime && " Taşıyıcı yalnızca kalkış saatini yayınlıyor."}
+        {trip.isArrivalEstimated &&
+          " Varış saatleri yaklaşıktır, taşıyıcının yayınladığı sürelerden hesaplandı."}
+        {!trip.arrivalTime && " Taşıyıcı bu sefer için varış saati yayınlamıyor."}
       </p>
     </div>
   </BottomSheet>

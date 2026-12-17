@@ -1,8 +1,8 @@
 import DayTabs from "@/components/trips/DayTabs/DayTabs";
+import FreshnessNotice from "@/components/trips/FreshnessNotice/FreshnessNotice";
 import NextTrip from "@/components/trips/NextTrip/NextTrip";
 import ProviderFilter from "@/components/trips/ProviderFilter/ProviderFilter";
 import ScheduleSummary from "@/components/trips/ScheduleSummary/ScheduleSummary";
-import StaleWarning from "@/components/trips/StaleWarning/StaleWarning";
 import TripDetail from "@/components/trips/TripDetail/TripDetail";
 import TripList from "@/components/trips/TripList/TripList";
 import { getStaleDays } from "@/domain/freshness";
@@ -12,10 +12,14 @@ import { useOverlay } from "@/hooks/useOverlay";
 import { useSchedule } from "@/hooks/useSchedule";
 import styles from "./Schedule.module.scss";
 
-const Schedule = ({ trips, updatedAt }: TripSearch) => {
+type ScheduleProps = TripSearch & {
+  hasSyncFailed: boolean;
+};
+
+const Schedule = ({ trips, updatedAt, hasSyncFailed }: ScheduleProps) => {
   const now = useNow();
   const schedule = useSchedule(trips, now);
-  const staleDays = updatedAt && getStaleDays(new Date(updatedAt), now);
+  const staleDays = updatedAt ? getStaleDays(new Date(updatedAt), now) : null;
   const detail = useOverlay("trip");
   const selectedTrip = trips.find((trip) => trip.id === detail.value);
   const { past, next, upcoming, isToday, firstTripTomorrow } = schedule;
@@ -49,7 +53,7 @@ const Schedule = ({ trips, updatedAt }: TripSearch) => {
             />
           )}
         </div>
-        {staleDays && <StaleWarning days={staleDays} />}
+        <FreshnessNotice staleDays={staleDays} hasSyncFailed={hasSyncFailed} />
         <ProviderFilter
           providers={schedule.providers}
           selected={schedule.provider}

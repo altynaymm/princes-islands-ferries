@@ -1,27 +1,33 @@
+import { useMemo } from "react";
 import Screen from "@/components/layout/Screen/Screen";
 import ScreenHeader from "@/components/layout/ScreenHeader/ScreenHeader";
 import Schedule from "@/components/trips/Schedule/Schedule";
+import TimetableStatus from "@/components/trips/TimetableStatus/TimetableStatus";
 import IconButton from "@/components/ui/IconButton/IconButton";
 import StatusMessage from "@/components/ui/StatusMessage/StatusMessage";
 import SwapIcon from "@/components/ui/icons/SwapIcon";
 import type { Journey } from "@/domain/journey";
-import { useTrips } from "@/hooks/useTrips";
+import { searchTrips } from "@/domain/tripSearch";
+import type { TimetableState } from "@/hooks/useTimetable";
 import styles from "./TripListPage.module.scss";
 
 type TripListPageProps = {
+  timetable: TimetableState;
   journey: Journey;
   onBack: () => void;
   onSwap: () => void;
 };
 
-const TripListPage = ({ journey, onBack, onSwap }: TripListPageProps) => {
-  const { state, retry } = useTrips(journey);
+const TripListPage = ({ timetable, journey, onBack, onSwap }: TripListPageProps) => {
+  const { routes, hasSyncFailed, retry } = timetable;
+  const { from, to } = journey;
+  const result = useMemo(() => routes && searchTrips(routes, { from, to }), [routes, from, to]);
 
   return (
     <Screen horizon="middle">
       <div className={styles.page}>
         <ScreenHeader
-          title={`${journey.from} → ${journey.to}`}
+          title={`${from} → ${to}`}
           backLabel="Aramaya dön"
           onBack={onBack}
           action={
@@ -30,17 +36,13 @@ const TripListPage = ({ journey, onBack, onSwap }: TripListPageProps) => {
             </IconButton>
           }
         />
-        {state.status === "loading" && <StatusMessage text="Seferler yükleniyor…" />}
-        {state.status === "error" && (
-          <StatusMessage
-            text="Seferler yüklenemedi. İnternet bağlantını kontrol et."
-            onRetry={retry}
-          />
-        )}
-        {state.status === "ready" && state.data.trips.length === 0 && (
+        {!result && <TimetableStatus hasSyncFailed={hasSyncFailed} onRetry={retry} />}
+        {result?.trips.length === 0 && (
           <StatusMessage text="Bu iki iskele arasında doğrudan sefer yok." />
         )}
-        {state.status === "ready" && state.data.trips.length > 0 && <Schedule {...state.data} />}
+        {result && result.trips.length > 0 && (
+          <Schedule key={`${from}|${to}`} {...result} hasSyncFailed={hasSyncFailed} />
+        )}
       </div>
     </Screen>
   );

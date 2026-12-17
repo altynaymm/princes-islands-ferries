@@ -1,13 +1,16 @@
 import { useState } from "react";
 import ScreenHeader from "@/components/layout/ScreenHeader/ScreenHeader";
 import StationGroup from "@/components/search/StationGroup/StationGroup";
+import TimetableStatus from "@/components/trips/TimetableStatus/TimetableStatus";
 import StatusMessage from "@/components/ui/StatusMessage/StatusMessage";
 import type { JourneyField } from "@/domain/journey";
 import { groupStations, searchStations } from "@/domain/stations";
-import { useStations } from "@/hooks/useStations";
+import { getStations } from "@/domain/timetable";
+import type { TimetableState } from "@/hooks/useTimetable";
 import styles from "./StationPicker.module.scss";
 
 type StationPickerProps = {
+  timetable: TimetableState;
   field: JourneyField;
   selected: string;
   onSelect: (station: string) => void;
@@ -19,10 +22,10 @@ const TITLES: Record<JourneyField, string> = {
   to: "Nereye gidiyorsun?",
 };
 
-const StationPicker = ({ field, selected, onSelect, onBack }: StationPickerProps) => {
-  const { state, retry } = useStations();
+const StationPicker = ({ timetable, field, selected, onSelect, onBack }: StationPickerProps) => {
+  const { routes, hasSyncFailed, retry } = timetable;
   const [query, setQuery] = useState("");
-  const groups = state.status === "ready" ? groupStations(searchStations(state.data, query)) : [];
+  const groups = routes ? groupStations(searchStations(getStations(routes), query)) : [];
 
   return (
     <div className={styles.picker}>
@@ -39,14 +42,8 @@ const StationPicker = ({ field, selected, onSelect, onBack }: StationPickerProps
         />
       </label>
       <div className={styles.groups}>
-        {state.status === "loading" && <StatusMessage text="İskeleler yükleniyor…" />}
-        {state.status === "error" && (
-          <StatusMessage
-            text="İskeleler yüklenemedi. İnternet bağlantını kontrol et."
-            onRetry={retry}
-          />
-        )}
-        {state.status === "ready" && groups.length === 0 && (
+        {!routes && <TimetableStatus hasSyncFailed={hasSyncFailed} onRetry={retry} />}
+        {routes && groups.length === 0 && (
           <StatusMessage text="Bu adla bir iskele yok. Yazımı kontrol et." />
         )}
         {groups.map(({ region, stations }) => (

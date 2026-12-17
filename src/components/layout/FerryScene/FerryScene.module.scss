@@ -5,7 +5,7 @@
 }
 
 .middle {
-  --horizon: 352px;
+  --horizon: calc(352px + env(safe-area-inset-top));
 }
 
 .low {

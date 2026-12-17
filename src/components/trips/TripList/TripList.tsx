@@ -17,7 +17,7 @@ type TripListProps = {
 const TripList = ({ past, upcoming, dayGroup, updatedAt, onSelect }: TripListProps) => {
   const [isPastVisible, setIsPastVisible] = useState(false);
   const visiblePast = isPastVisible ? past : [];
-  const hasUnknownArrival = [...visiblePast, ...upcoming].some((trip) => !trip.arrivalTime);
+  const hasEstimatedArrival = [...visiblePast, ...upcoming].some((trip) => trip.isArrivalEstimated);
 
   return (
     <section className={styles.list}>
@@ -43,9 +43,7 @@ const TripList = ({ past, upcoming, dayGroup, updatedAt, onSelect }: TripListPro
         ))}
       </ul>
       <div className={styles.footnote}>
-        {hasUnknownArrival && (
-          <p>Mavi Marmara varış saati yayınlamıyor; bu seferlerde süre gösterilmez.</p>
-        )}
+        {hasEstimatedArrival && <p>~ işaretli varış saatleri yaklaşıktır.</p>}
         {updatedAt && <p>Tarife kontrolü: {formatDateTime(new Date(updatedAt))}</p>}
       </div>
     </section>

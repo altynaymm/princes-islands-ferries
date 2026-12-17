@@ -49,6 +49,16 @@ describe("formatTripSummary", () => {
     expect(formatTripSummary(trip)).toBe("Kalkış 21:45 · varış 22:55 · 1 sa 10 dk");
   });
 
+  it("yaklaşık varışı ~ ile belirtir", () => {
+    const trip = createTrip({
+      departureTime: "16:20",
+      arrivalTime: "16:55",
+      durationMinutes: 35,
+      isArrivalEstimated: true,
+    });
+    expect(formatTripSummary(trip)).toBe("Kalkış 16:20 · varış ~16:55 · ~35 dk");
+  });
+
   it("varış bilinmiyorsa yolu yazar", () => {
     expect(formatTripSummary(createTrip({ departureTime: "08:00" }))).toBe("Kalkış 08:00 · Direkt");
   });

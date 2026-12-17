@@ -1,16 +1,23 @@
 import { useState } from "react";
 import { DEFAULT_JOURNEY, swapJourney } from "./domain/journey";
 import { useRoute } from "./hooks/useRoute";
+import { useTimetable } from "./hooks/useTimetable";
 import Home from "./pages/Home/Home";
 import TripListPage from "./pages/TripListPage/TripListPage";
 
 const App = () => {
+  const timetable = useTimetable();
   const { route, navigate } = useRoute();
   const [journey, setJourney] = useState(route ?? DEFAULT_JOURNEY);
 
   if (!route) {
     return (
-      <Home journey={journey} onChange={setJourney} onSearch={() => navigate(journey)} />
+      <Home
+        timetable={timetable}
+        journey={journey}
+        onChange={setJourney}
+        onSearch={() => navigate(journey)}
+      />
     );
   }
 
@@ -21,7 +28,12 @@ const App = () => {
   };
 
   return (
-    <TripListPage journey={route} onBack={() => navigate(null)} onSwap={swapDirection} />
+    <TripListPage
+      timetable={timetable}
+      journey={route}
+      onBack={() => navigate(null)}
+      onSwap={swapDirection}
+    />
   );
 };
 

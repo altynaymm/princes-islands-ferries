@@ -1,0 +1,72 @@
+import type { Journey } from "./journey";
+import { getMinutesBetween } from "./time";
+import type { TimetableRoute, TimetableTrip } from "./timetable";
+import type { RunDay, Trip, TripSearch, TripStop } from "./trip";
+
+const DAY_ORDER: readonly RunDay[] = ["weekday", "saturday", "holiday"];
+
+// Ring hattında aynı iskele iki kez geçer (Bostancı → … → Bostancı);
+// bu yüzden iniş durağını yalnızca biniş durağından sonra ararız.
+const findLeg = (stops: TripStop[], { from, to }: Journey) => {
+  for (const [fromIndex, stop] of stops.entries()) {
+    if (stop.station !== from || !stop.time) continue;
+    const toIndex = stops.findIndex((next, index) => index > fromIndex && next.station === to);
+    if (toIndex !== -1) return { fromIndex, toIndex, departureTime: stop.time };
+  }
+  return null;
+};
+
+const createTrip = (
+  { provider, lineName }: TimetableRoute,
+  { runDays, stops }: TimetableTrip,
+  journey: Journey,
+): Trip | null => {
+  const leg = findLeg(stops, journey);
+  if (!leg) return null;
+
+  const { time: arrivalTime, isEstimated = false } = stops[leg.toIndex];
+
+  return {
+    ...leg,
+    id: [provider, leg.departureTime, arrivalTime].join("|"),
+    provider,
+    lineName,
+    runDays,
+    stops,
+    arrivalTime,
+    isArrivalEstimated: isEstimated,
+    durationMinutes: arrivalTime ? getMinutesBetween(leg.departureTime, arrivalTime) : undefined,
+  };
+};
+
+// Aynı sefer birden çok günün ya da hattın tarifesinde yer alabilir: bir kez, bütün günleriyle gösteririz.
+const mergeDuplicates = (trips: Trip[]): Trip[] => {
+  const unique = new Map<string, Trip>();
+
+  trips.forEach((trip) => {
+    const days = [...(unique.get(trip.id)?.runDays ?? []), ...trip.runDays];
+    unique.set(trip.id, {
+      ...(unique.get(trip.id) ?? trip),
+      runDays: DAY_ORDER.filter((day) => days.includes(day)),
+    });
+  });
+
+  return [...unique.values()];
+};
+
+export const searchTrips = (routes: TimetableRoute[], journey: Journey): TripSearch => {
+  const matches = routes.flatMap((route) =>
+    route.trips.flatMap((timetableTrip) => {
+      const trip = createTrip(route, timetableTrip, journey);
+      return trip ? [{ trip, updatedAt: route.updatedAt }] : [];
+    }),
+  );
+  const trips = mergeDuplicates(matches.map(({ trip }) => trip));
+  const updateDates = matches.map(({ updatedAt }) => updatedAt).sort();
+
+  return {
+    trips: trips.sort((a, b) => a.departureTime.localeCompare(b.departureTime)),
+    // Sonuçtaki en eski tarifenin tarihi: listenin tamamı en az bu kadar günceldir.
+    updatedAt: updateDates[0] ?? null,
+  };
+};

@@ -6,6 +6,7 @@ export type RunDay = "weekday" | "saturday" | "holiday";
 export type TripStop = {
   station: string;
   time?: string;
+  isEstimated?: boolean;
 };
 
 export type TripSearch = {
@@ -20,6 +21,7 @@ export type Trip = {
   runDays: RunDay[];
   departureTime: string;
   arrivalTime?: string;
+  isArrivalEstimated: boolean;
   durationMinutes?: number;
   stops: TripStop[];
   fromIndex: number;

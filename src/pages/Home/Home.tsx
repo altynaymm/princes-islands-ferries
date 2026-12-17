@@ -1,17 +1,20 @@
+import InstallHint from "@/components/install/InstallHint/InstallHint";
 import Screen from "@/components/layout/Screen/Screen";
 import SearchForm from "@/components/search/SearchForm/SearchForm";
 import StationPicker from "@/components/search/StationPicker/StationPicker";
 import { selectStation, swapJourney, type Journey } from "@/domain/journey";
 import { useOverlay } from "@/hooks/useOverlay";
+import type { TimetableState } from "@/hooks/useTimetable";
 import styles from "./Home.module.scss";
 
 type HomeProps = {
+  timetable: TimetableState;
   journey: Journey;
   onChange: (journey: Journey) => void;
   onSearch: () => void;
 };
 
-const Home = ({ journey, onChange, onSearch }: HomeProps) => {
+const Home = ({ timetable, journey, onChange, onSearch }: HomeProps) => {
   const picker = useOverlay("picker");
 
   if (picker.value === "from" || picker.value === "to") {
@@ -20,6 +23,7 @@ const Home = ({ journey, onChange, onSearch }: HomeProps) => {
     return (
       <Screen horizon="low">
         <StationPicker
+          timetable={timetable}
           field={field}
           selected={journey[field]}
           onSelect={(station) => {
@@ -42,6 +46,7 @@ const Home = ({ journey, onChange, onSearch }: HomeProps) => {
           onSwap={() => onChange(swapJourney(journey))}
           onSearch={onSearch}
         />
+        <InstallHint />
       </div>
     </Screen>
   );

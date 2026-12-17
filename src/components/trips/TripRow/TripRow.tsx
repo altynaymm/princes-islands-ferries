@@ -1,6 +1,6 @@
 import ProviderLogo from "@/components/trips/ProviderLogo/ProviderLogo";
 import type { Trip } from "@/domain/trip";
-import { formatDuration } from "@/formatters/formatDuration";
+import { formatArrivalTime, formatTripDuration } from "@/formatters/formatArrival";
 import { formatVia } from "@/formatters/formatVia";
 import styles from "./TripRow.module.scss";
 
@@ -27,9 +27,9 @@ const TripRow = ({ trip, note, isPast = false, onSelect }: TripRowProps) => (
       </span>
       <span className={styles.arrival}>
         <span className={styles.duration}>
-          {trip.durationMinutes === undefined ? "—" : formatDuration(trip.durationMinutes)}
+          {formatTripDuration(trip) ?? "—"}
         </span>
-        {trip.arrivalTime && <span className={styles.via}>varış {trip.arrivalTime}</span>}
+        {trip.arrivalTime && <span className={styles.via}>{formatArrivalTime(trip)}</span>}
       </span>
     </button>
   </li>
