@@ -1,0 +1,27 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+// Sağda kapatma düğmesine yer bırakır.
+.header {
+  padding-right: 56px;
+}
+
+.title {
+  font: 700 28px / 1.1 $font-heading;
+}
+
+.summary {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}

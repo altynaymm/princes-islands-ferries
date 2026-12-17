@@ -9,9 +9,10 @@ type TripListProps = {
   past: Trip[];
   upcoming: Trip[];
   dayGroup: DayGroup;
+  onSelect: (trip: Trip) => void;
 };
 
-const TripList = ({ past, upcoming, dayGroup }: TripListProps) => {
+const TripList = ({ past, upcoming, dayGroup, onSelect }: TripListProps) => {
   const [isPastVisible, setIsPastVisible] = useState(false);
   const visiblePast = isPastVisible ? past : [];
   const hasUnknownArrival = [...visiblePast, ...upcoming].some((trip) => !trip.arrivalTime);
@@ -29,11 +30,14 @@ const TripList = ({ past, upcoming, dayGroup }: TripListProps) => {
         </button>
       )}
       <ul className={styles.rows}>
-        {visiblePast.map((trip) => (
-          <TripRow key={trip.id} trip={trip} note={formatRunDayNote(trip, dayGroup)} isPast />
-        ))}
-        {upcoming.map((trip) => (
-          <TripRow key={trip.id} trip={trip} note={formatRunDayNote(trip, dayGroup)} />
+        {[...visiblePast, ...upcoming].map((trip, index) => (
+          <TripRow
+            key={trip.id}
+            trip={trip}
+            note={formatRunDayNote(trip, dayGroup)}
+            isPast={index < visiblePast.length}
+            onSelect={onSelect}
+          />
         ))}
       </ul>
       {hasUnknownArrival && (

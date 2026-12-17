@@ -1,0 +1,86 @@
+$stop-height: 42px;
+
+.timeline {
+  list-style: none;
+}
+
+.stop {
+  --rail-above: var(--rail-muted);
+  --rail-below: var(--rail-muted);
+  --dot-size: 12px;
+  --dot-color: var(--surface);
+  --dot-border: var(--rail-muted);
+
+  display: grid;
+  grid-template-columns: 62px 20px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  height: $stop-height;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 500;
+
+  &:first-child {
+    --rail-above: transparent;
+  }
+
+  &:last-child {
+    --rail-below: transparent;
+  }
+}
+
+.boarding,
+.onboard,
+.alighting {
+  --dot-border: var(--ink);
+
+  color: var(--ink);
+}
+
+.boarding,
+.alighting {
+  --dot-size: 18px;
+  --dot-color: var(--accent);
+
+  font-weight: 700;
+}
+
+.boarding,
+.onboard {
+  --rail-below: var(--ink);
+}
+
+.onboard,
+.alighting {
+  --rail-above: var(--ink);
+}
+
+.time {
+  font: 700 22px $font-heading;
+  text-align: right;
+}
+
+// Çizginin üst ve alt yarısı ayrı renk alabilir: yolculuk burada başlar ya da biter.
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: linear-gradient(var(--rail-above) 50%, var(--rail-below) 50%) center / 4px 100% no-repeat;
+
+  &::before {
+    content: "";
+    box-sizing: border-box;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border: 3px solid var(--dot-border);
+    border-radius: 50%;
+    background: var(--dot-color);
+  }
+}
+
+.role {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}

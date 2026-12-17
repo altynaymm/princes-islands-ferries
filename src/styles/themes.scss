@@ -14,6 +14,8 @@
   --accent: #ffc44d;
   --accent-ink: #0e3b44;
   --surface: #f2faf8;
+  --sheet: rgba(255, 255, 255, 0.84);
+  --rail-muted: #8db5b3;
 }
 
 [data-theme="sunset"] {
@@ -32,6 +34,8 @@
   --accent: #ff8a66;
   --accent-ink: #2a1a4f;
   --surface: #f8f1fb;
+  --sheet: rgba(255, 255, 255, 0.82);
+  --rail-muted: #a79bc9;
 }
 
 [data-theme="night"] {
@@ -50,4 +54,6 @@
   --accent: #ffb25e;
   --accent-ink: #141a4a;
   --surface: #1b2054;
+  --sheet: rgba(18, 21, 66, 0.86);
+  --rail-muted: #6670b0;
 }

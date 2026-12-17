@@ -1,10 +1,13 @@
 .row {
+  @include button-reset;
   display: grid;
+  width: 100%;
   grid-template-columns: 66px minmax(0, 1fr) auto;
   column-gap: 10px;
   align-items: center;
   padding: 12px 16px;
   border-bottom: 1px solid var(--divider);
+  text-align: left;
 }
 
 .past {

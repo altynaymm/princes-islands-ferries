@@ -9,9 +9,10 @@ import styles from "./NextTrip.module.scss";
 type NextTripProps = {
   trip: Trip;
   currentMinutes: number;
+  onSelect: (trip: Trip) => void;
 };
 
-const NextTrip = ({ trip, currentMinutes }: NextTripProps) => {
+const NextTrip = ({ trip, currentMinutes, onSelect }: NextTripProps) => {
   const details = [
     formatVia(trip),
     trip.arrivalTime && `varış ${trip.arrivalTime}`,
@@ -19,20 +20,20 @@ const NextTrip = ({ trip, currentMinutes }: NextTripProps) => {
   ].filter(Boolean);
 
   return (
-    <section className={styles.nextTrip}>
-      <p className={styles.heading}>
+    <button type="button" className={styles.nextTrip} onClick={() => onSelect(trip)}>
+      <span className={styles.heading}>
         <span className={styles.wait}>
           {formatWait(toMinutes(trip.departureTime) - currentMinutes)}
         </span>
         Sıradaki sefer
-      </p>
-      <div className={styles.main}>
+      </span>
+      <span className={styles.main}>
         <span className={styles.time}>{trip.departureTime}</span>
         <ProviderLogo provider={trip.provider} />
-      </div>
-      <p className={styles.line}>{trip.lineName}</p>
-      <p className={styles.details}>{details.join(" · ")}</p>
-    </section>
+      </span>
+      <span className={styles.line}>{trip.lineName}</span>
+      <span className={styles.details}>{details.join(" · ")}</span>
+    </button>
   );
 };
 
