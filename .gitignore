@@ -25,6 +25,4 @@ dist-ssr
 service-account-key.json
 server/service-account-key.json
 
-# npm run timetable üretir
-public/timetable.json
 .wrangler

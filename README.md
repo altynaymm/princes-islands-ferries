@@ -4,11 +4,23 @@
 
 ## Nasıl çalışır
 
-1. GitHub Actions günde 4 kez taşıyıcıların sitelerini okur ve `timetable.json` dosyasını üretir.
-2. Uygulama bu dosyayla birlikte Cloudflare'de yayınlanır. Çalışan bir sunucu ya da veritabanı yoktur.
+1. `npm run timetable` taşıyıcıların sitelerini okur ve `public/timetable.json` dosyasını günceller.
+2. Dosya git'e girer. `main`'e birleşince GitHub Actions uygulamayı Cloudflare'de yayınlar. Çalışan bir sunucu ya da veritabanı yoktur.
 3. Telefon dosyayı indirip saklar; arama, geri sayım ve temalar telefonda hesaplanır.
 
-Bir site okunamazsa o hattın eski saatleri yayında kalır ve görev GitHub'da kırmızı görünür.
+Bir site okunamazsa o hattın eski saatleri kalır. Taşıyıcı siteleri GitHub'ın sunucularına 403 döndürdüğü için tarife GitHub'da değil, geliştiricinin bilgisayarında okunur.
+
+## Tarifeyi yenilemek
+
+Haftada en az bir kez. Uygulama 7 günden eski tarifede uyarı gösterir.
+
+```bash
+git switch main && git pull
+npm run timetable
+git add public/timetable.json
+git commit -m "chore: refresh timetable"
+git push
+```
 
 ## Bilgisayarında çalıştırmak
 
@@ -17,7 +29,6 @@ Node 24 gerekir.
 ```bash
 npm install
 npm install --prefix server
-npm run timetable   # canlı tarifeyi public/timetable.json dosyasına yazar
 npm run dev
 ```
 
@@ -55,4 +66,3 @@ GitHub'da *Settings → Secrets and variables → Actions*:
 |---|---|---|
 | Secret | `CLOUDFLARE_API_TOKEN` | "Edit Cloudflare Workers" şablonuyla üretilen anahtar |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare hesap kimliği |
-| Variable | `SITE_URL` | Yayındaki adres. İlk yayından sonra eklenir |
