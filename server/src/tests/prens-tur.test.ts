@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePrensTurLines } from '../services/prens-tur/parse-lines';
+import { assertCompleteTrips, parsePrensTurLines } from '../services/prens-tur/parse-lines';
+import { TRANSCRIPTS } from '../services/prens-tur/transcripts';
 
 const LINES = [
     "KARTAL'dan Kalkış", 'KARTAL BÜYÜKADA HEYBELİADA', '*06:20 06:45 06:55', '07:15 07:40 07:50',
@@ -23,4 +24,17 @@ test('склеивает строки, разорванные OCR', () => {
 
 test('падает с понятной ошибкой, если заголовки не распознаны', () => {
     assert.throws(() => parsePrensTurLines(['07:00 07:15']), /headers not found/);
+});
+
+test('2026-2027 kış tarifesi eksiksiz', () => {
+    const schedules = parsePrensTurLines(TRANSCRIPTS[0].lines);
+    const trips = schedules.map(({ days }) => days[0].trips);
+
+    assertCompleteTrips(schedules);
+    assert.deepEqual(trips.map((list) => list.length), [19, 19]);
+    assert.deepEqual(trips.map((list) => list.filter((trip) => trip.isSpecial).length), [3, 3]);
+});
+
+test('eksik saatli OCR sonucunu kabul etmez', () => {
+    assert.throws(() => assertCompleteTrips(parsePrensTurLines(LINES)), /missing times/);
 });

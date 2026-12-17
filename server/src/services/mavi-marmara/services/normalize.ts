@@ -1,9 +1,9 @@
 
 import { NormalizedSchedule } from "../../../types/normalize-schedule";
-import parseMaviFerriesSchedule from "../parsers/parse-schedule";
+import parseMaviMarmaraPage from "../parsers/parse-schedule";
 
 
-type ParsedMaviMarmara = Awaited<ReturnType<typeof parseMaviFerriesSchedule>>
+type ParsedMaviMarmara = ReturnType<typeof parseMaviMarmaraPage>
 
 type NormalizeMaviInput = {
     routeId: string;
@@ -41,9 +41,11 @@ const STATION_ALIASES: Record<string, string> = {
 
 const parseWaypoints = (routeLabel: string): string[] =>
     routeLabel
+        // Site "DİREKT - BOSTANCI" ve "DİREKT BOSTANCI" yazımlarını birlikte kullanıyor.
+        .replace('DİREKT', '')
         .split('-')
         .map((token) => token.trim())
-        .filter((token) => token && token !== 'DİREKT')
+        .filter(Boolean)
         .map((token) => STATION_ALIASES[token] ?? token);
 
 const buildStops = (

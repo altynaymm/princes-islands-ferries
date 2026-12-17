@@ -8,6 +8,9 @@ export type NormalizedSchedule = {
   }[];
 };
 
+// Firestore'da duran tarife; updatedAt: taşıyıcının sitesinden son okunduğu an (ISO).
+export type StoredSchedule = NormalizedSchedule & { updatedAt: string };
+
 export type Trip = {
   isSpecial?: boolean;
   // time: null — паром здесь не останавливается; нет time — останавливается, но время не опубликовано

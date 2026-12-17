@@ -1,20 +1,13 @@
-// server/src/routes/schedules.ts
 import { Router } from 'express';
-import { getFirestore } from 'firebase-admin/firestore';
-import { NormalizedSchedule } from '../types/normalize-schedule';
-import { findTrips } from '../services/trip-search';
-import { toTripResponse } from '../services/trip-response';
 import { refreshSchedules } from '../services/refresh-schedules';
+import { getSchedule, getSchedules } from '../services/schedule-repository';
+import { searchTrips } from '../services/search-trips';
 
 const router = Router();
 
-
-router.get('/', async (req, res) => {
+router.get('/', async (_req, res) => {
     try {
-        const db = getFirestore();
-        const snapshot = await db.collection('ferrySchedules').get();
-        const schedules = snapshot.docs.map(doc => doc.data());
-        res.json(schedules);
+        res.json(await getSchedules());
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Failed to fetch schedules' });
@@ -22,19 +15,15 @@ router.get('/', async (req, res) => {
 });
 
 router.get('/search', async (req, res) => {
+    const { from, to } = req.query;
+
+    if (typeof from !== 'string' || typeof to !== 'string' || !from || !to) {
+        res.status(400).json({ error: 'Query params "from" and "to" are required' });
+        return;
+    }
+
     try {
-        const { from, to } = req.query;
-
-        if (typeof from !== 'string' || typeof to !== 'string' || !from || !to) {
-            res.status(400).json({ error: 'Query params "from" and "to" are required' });
-            return;
-        }
-
-        const db = getFirestore();
-        const snapshot = await db.collection('ferrySchedules').get();
-        const schedules = snapshot.docs.map(doc => doc.data()) as NormalizedSchedule[];
-
-        res.json(findTrips(schedules, from, to).map(toTripResponse));
+        res.json(searchTrips(await getSchedules(), from, to));
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Failed to search schedules' });
@@ -43,25 +32,25 @@ router.get('/search', async (req, res) => {
 
 router.get('/:routeId', async (req, res) => {
     try {
-        const db = getFirestore();
-        const doc = await db.collection('ferrySchedules').doc(req.params.routeId).get();
-        if (!doc.exists) {
+        const schedule = await getSchedule(req.params.routeId);
+        if (!schedule) {
             res.status(404).json({ error: 'Route not found' });
             return;
         }
-        res.json(doc.data());
+        res.json(schedule);
     } catch (error) {
+        console.error(error);
         res.status(500).json({ error: 'Failed to fetch schedule' });
     }
 });
 
-router.post('/refresh', async (req, res) => {
+router.post('/refresh', async (_req, res) => {
     try {
-        const schedules = await refreshSchedules();
-        res.json({ success: true, count: schedules.length });
+        const report = await refreshSchedules();
+        res.status(report.updated > 0 ? 200 : 502).json(report);
     } catch (error) {
         console.error(error);
-        res.status(500).json({ error: 'Failed to refresh schedules' });
+        res.status(500).json({ error: 'Failed to save schedules' });
     }
 });
 

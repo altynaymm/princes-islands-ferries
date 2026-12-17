@@ -1,17 +1,12 @@
 import { Router } from 'express';
-import { getFirestore } from 'firebase-admin/firestore';
-import type { NormalizedSchedule } from '../types/normalize-schedule';
 import { getStations } from '../services/get-stations';
+import { getSchedules } from '../services/schedule-repository';
 
 const router = Router();
 
-router.get('/', async (req, res) => {
+router.get('/', async (_req, res) => {
     try {
-        const db = getFirestore();
-        const snapshot = await db.collection('ferrySchedules').get();
-        const schedules = snapshot.docs.map((doc) => doc.data()) as NormalizedSchedule[];
-
-        res.json(getStations(schedules));
+        res.json(getStations(await getSchedules()));
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Failed to fetch stations' });

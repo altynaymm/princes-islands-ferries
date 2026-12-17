@@ -65,3 +65,10 @@ export const parsePrensTurLines = (lines: string[]): NormalizedSchedule[] => {
         extractSchedule(lines.slice(adalarIndex), ['Heybeliada', 'Büyükada', 'Kartal']),
     ];
 };
+
+// OCR bir sütunu kaçırdıysa yarım tarife yayınlamaktansa eskisini tutarız.
+export const assertCompleteTrips = (schedules: NormalizedSchedule[]): void => {
+    const trips = schedules.flatMap(({ days }) => days).flatMap((day) => day.trips);
+    const incomplete = trips.filter((trip) => trip.stops.some((stop) => !stop.time));
+    if (incomplete.length > 0) throw new Error(`${incomplete.length} trips have missing times`);
+};

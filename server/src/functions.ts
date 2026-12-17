@@ -7,6 +7,7 @@ if (!admin.apps.length) {
 }
 
 export const scheduledRefresh = onSchedule('every 24 hours', async () => {
-    const schedules = await refreshSchedules();
-    console.log(`Scheduled refresh: updated ${schedules.length} route schedules`);
+    const { updated, failed } = await refreshSchedules();
+    console.log(`Scheduled refresh: ${updated} schedules updated`);
+    failed.forEach(({ id, error }) => console.error(`Scheduled refresh: ${id} failed: ${error}`));
 });
