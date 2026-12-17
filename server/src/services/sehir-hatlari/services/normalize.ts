@@ -1,8 +1,8 @@
 
 import { NormalizedSchedule, Trip } from "../../../types/normalize-schedule";
-import parseFerriesSchedule from "../parsers/parse-schedule";
+import parseSehirHatlariPage from "../parsers/parse-schedule";
 
-type ParsedSehirHatlari = Awaited<ReturnType<typeof parseFerriesSchedule>>
+type ParsedSehirHatlari = ReturnType<typeof parseSehirHatlariPage>
 
 type NormalizeSehirHatlariInput = {
   routeId: string;

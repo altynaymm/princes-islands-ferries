@@ -1,0 +1,24 @@
+.field {
+  @include button-reset;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-height: 74px;
+  padding: 12px 76px 12px 20px;
+  text-align: left;
+
+  & + & {
+    border-top: 1px solid var(--divider);
+  }
+}
+
+.label {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.station {
+  font-size: 19px;
+  font-weight: 600;
+}

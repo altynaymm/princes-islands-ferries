@@ -1,0 +1,42 @@
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  border: 0;
+  border-top: 1px solid var(--glass-edge);
+  border-radius: 26px 26px 0 0;
+  background: var(--sheet);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  animation: slide-up 0.25s ease-out;
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.content {
+  position: relative;
+  min-height: 452px;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}

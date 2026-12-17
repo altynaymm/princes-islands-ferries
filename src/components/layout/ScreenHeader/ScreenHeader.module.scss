@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: 0 0 12px -10px;
+}
+
+.title {
+  flex: 1;
+  font: 700 clamp(22px, 7vw, 28px) / 1.1 $font-heading;
+}

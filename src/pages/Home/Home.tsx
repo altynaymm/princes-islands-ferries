@@ -1,67 +1,54 @@
-import ferryIcon from "@/assets/icons/ferry.svg";
-import peopleIcon from "@/assets/icons/people.svg";
-import seaIcon from "@/assets/icons/sea.svg";
+import InstallHint from "@/components/install/InstallHint/InstallHint";
+import Screen from "@/components/layout/Screen/Screen";
+import SearchForm from "@/components/search/SearchForm/SearchForm";
+import StationPicker from "@/components/search/StationPicker/StationPicker";
+import { selectStation, swapJourney, type Journey } from "@/domain/journey";
+import { useOverlay } from "@/hooks/useOverlay";
+import type { TimetableState } from "@/hooks/useTimetable";
 import styles from "./Home.module.scss";
-import SearchForm from "@/components/ui/SearchForm/SearchForm";
-import TripList from "@/components/ui/TripList/Triplist";
-import { useState } from "react";
-import { useSchedules } from "@/hooks/useSchedules";
-import findTrips, { type FoundTrip } from "@/utils/findTrips";
 
-const Home = () => {
-  const [trips, setTrips] = useState<FoundTrip[]>([]);
-  const [from, setFrom] = useState<string>("");
-  const [to, setTo] = useState<string>("");
-  const { schedules } = useSchedules();
+type HomeProps = {
+  timetable: TimetableState;
+  journey: Journey;
+  onChange: (journey: Journey) => void;
+  onSearch: () => void;
+};
 
-  const search = (from: string, to: string) => {
-    const result = findTrips(schedules, from, to);
-    setTo(to);
-    setFrom(from);
-    setTrips(result);
-  };
+const Home = ({ timetable, journey, onChange, onSearch }: HomeProps) => {
+  const picker = useOverlay("picker");
+
+  if (picker.value === "from" || picker.value === "to") {
+    const field = picker.value;
+
+    return (
+      <Screen horizon="low">
+        <StationPicker
+          timetable={timetable}
+          field={field}
+          selected={journey[field]}
+          onSelect={(station) => {
+            onChange(selectStation(journey, field, station));
+            picker.close();
+          }}
+          onBack={picker.close}
+        />
+      </Screen>
+    );
+  }
 
   return (
-    <div className={styles.home}>
-      <section className={styles.hero}>
-        <div className="wrapper">
-          <h1>Find ferry schedules</h1>
-          <SearchForm onSearch={search} />
-        </div>
-      </section>
-
-      <div className={styles.icons}>
-        <div className={styles.iconsTop}>
-          <img
-            src={ferryIcon}
-            width={380}
-            height={150}
-            alt="ferry-icon"
-            className={styles.ferryIcon}
-          ></img>
-          <img
-            src={peopleIcon}
-            width={380}
-            height={150}
-            alt="people-icon"
-            className={styles.peopleIcon}
-          ></img>
-        </div>
-        <img
-          width={2049}
-          height={150}
-          src={seaIcon}
-          alt="sea-icon"
-          className={styles.seaIcon}
-        ></img>
+    <Screen horizon="low">
+      <div className={styles.home}>
+        <h1 className={styles.title}>Adalara ilk vapur kaçta?</h1>
+        <SearchForm
+          journey={journey}
+          onPick={picker.open}
+          onSwap={() => onChange(swapJourney(journey))}
+          onSearch={onSearch}
+        />
+        <InstallHint />
       </div>
-
-      <section className={styles.results}>
-        <div className="wrapper">
-          <TripList from={from} to={to} trips={trips} />
-        </div>
-      </section>
-    </div>
+    </Screen>
   );
 };
 

@@ -1,9 +1,9 @@
 
 import { NormalizedSchedule } from "../../../types/normalize-schedule";
-import parseMaviFerriesSchedule from "../parsers/parse-schedule";
+import parseMaviMarmaraPage from "../parsers/parse-schedule";
 
 
-type ParsedMaviMarmara = Awaited<ReturnType<typeof parseMaviFerriesSchedule>>
+type ParsedMaviMarmara = ReturnType<typeof parseMaviMarmaraPage>
 
 type NormalizeMaviInput = {
     routeId: string;
@@ -28,21 +28,44 @@ const parseDestination = (destination: string) => {
     return { from, to };
 };
 
+// Паром ходит по кольцевой линии и за один рейс заходит на несколько
+// островов — реальный порядок захода дан в колонке маршрута строки
+// (например "HEYBELİADA - BÜYÜKADA"), а не парой из заголовка страницы.
+const STATION_ALIASES: Record<string, string> = {
+    BOSTANCI: 'Bostancı',
+    BÜYÜKADA: 'Büyükada',
+    HEYBELİADA: 'Heybeliada',
+    BURGAZADA: 'Burgazada',
+    KINALIADA: 'Kınalıada',
+};
+
+const parseWaypoints = (routeLabel: string): string[] =>
+    routeLabel
+        // Site "DİREKT - BOSTANCI" ve "DİREKT BOSTANCI" yazımlarını birlikte kullanıyor.
+        .replace('DİREKT', '')
+        .split('-')
+        .map((token) => token.trim())
+        .filter(Boolean)
+        .map((token) => STATION_ALIASES[token] ?? token);
+
 const buildStops = (
     from: string,
     to: string,
     routeLabel: string,
     rowTime: string
 ) => {
-    if (routeLabel.toUpperCase().includes('DİREKT')) {
+    const waypoints = parseWaypoints(routeLabel);
+
+    if (waypoints.length === 0) {
         return [
             { station: from, time: rowTime },
             { station: to }
         ];
     }
+
     return [
         { station: from, time: rowTime },
-        { station: to }
+        ...waypoints.map((station) => ({ station })),
     ];
 };
 

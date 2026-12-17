@@ -1,26 +1,9 @@
 .button {
-  background-color: var(--btn-color);
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 500;
-  margin: 0;
-  display: flex;
-  flex-direction: row;
-  gap: 4px;
-  align-items: center;
-
-  &:hover {
-    filter: brightness(110%);
-    transition: 0.4s;
-  }
-}
-
-.swithButton {
-  @include md {
-    transform: rotate(90deg);
-  }
+  @include button-reset;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 700 17px $font-body;
 }

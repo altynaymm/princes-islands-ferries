@@ -1,19 +1,22 @@
 import * as cheerio from 'cheerio';
 
-const parseHtml = ($: cheerio.CheerioAPI) => {
-    const rows = $('.tf-tabcontent-inner table tbody tr').slice(1);
+const parseMark = (mark: string): boolean => {
+    if (mark === '') return false;
+    if (mark === '*') return true;
+    // "**" geçmişte "şu tarihe kadar yapılır" demekti; anlamını bilmediğimiz işareti tahmin etmeyiz.
+    throw new Error(`Unknown mark next to departure time: ${mark}`);
+};
 
-    const schedule = rows.map((_, row) => {
-        const cells = $(row).find('td');
-        const rawTime = $(cells[0]).text().trim();
-        const isSpecial = rawTime.startsWith('*');
-        const time = rawTime.replace('*', '').trim();
-        const route = $(cells[1]).text().replace(/\s+/g, ' ').trim().toUpperCase();
+const parseHtml = ($: cheerio.CheerioAPI) =>
+    $('table[data-timetable] tbody tr')
+        .map((_, row) => {
+            const cells = $(row).find('td');
+            return {
+                time: $(row).attr('data-t') ?? '',
+                isSpecial: parseMark(cells.eq(0).find('sup').text().trim()),
+                route: cells.eq(1).text().replace(/\s+/g, ' ').trim(),
+            };
+        })
+        .get();
 
-        return { time, route, isSpecial }
-    }).get()
-
-    return schedule;
-}
-
-export default parseHtml
+export default parseHtml;

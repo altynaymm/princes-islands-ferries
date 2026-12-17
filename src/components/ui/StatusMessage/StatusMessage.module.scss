@@ -1,0 +1,22 @@
+.message {
+  @include glass;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.retry {
+  @include button-reset;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+}

@@ -1,0 +1,33 @@
+.tabs {
+  @include glass;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+}
+
+.tab {
+  @include button-reset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 50px;
+  border-radius: 12px;
+
+  &[aria-pressed="true"] {
+    background: var(--selected);
+    color: var(--selected-ink);
+  }
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.count {
+  font-size: 12px;
+}

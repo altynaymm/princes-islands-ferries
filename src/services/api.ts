@@ -1,9 +1,11 @@
-const API_URL = 'http://localhost:3000';
+import type { TimetableRoute } from "@/domain/timetable";
 
-export const fetchSchedules = async () => {
-    const responce = await fetch(`${API_URL}/api/schedules`);
-    if (!responce.ok) throw new Error('Failed to fetch schedules');
-    return responce.json();
-}
+// Dosyayı günde birkaç kez GitHub Actions üretir: server/src/scripts/build-timetable.ts
+export const fetchTimetable = async (): Promise<TimetableRoute[]> => {
+  const response = await fetch("/timetable.json", { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Timetable request failed: ${response.status}`);
 
-
+  const routes: TimetableRoute[] = await response.json();
+  if (routes.length === 0) throw new Error("Timetable is empty");
+  return routes;
+};

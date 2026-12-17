@@ -1,0 +1,42 @@
+.picker {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 20px 16px 0;
+}
+
+.search {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input {
+  @include glass;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 16px;
+  color: var(--ink);
+  font: 500 16px $font-body;
+
+  &::placeholder {
+    color: inherit;
+    opacity: 0.8;
+  }
+}
+
+.groups {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  margin-top: 14px;
+  padding-bottom: 24px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}

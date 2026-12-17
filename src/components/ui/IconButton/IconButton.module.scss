@@ -1,0 +1,23 @@
+.button {
+  @include button-reset;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.plain {
+  background: none;
+}
+
+.glass {
+  @include glass;
+}
+
+.solid {
+  background: var(--selected);
+  color: var(--selected-ink);
+}

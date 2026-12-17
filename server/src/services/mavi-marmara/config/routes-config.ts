@@ -6,48 +6,48 @@ type FerryRouteConfig = {
 
 export const MAVI_MARMARA_ROUTES: FerryRouteConfig[] = [
   {
-    id: "büyükada-bostancı",
-    slug: "büyükada-bostancı",
+    id: "buyukada-bostanci",
+    slug: "buyukada-bostanci",
     active: true,
   },
   {
-    id: "bostancı-büyükada",
-    slug: "bostancı-büyükada",
+    id: "bostanci-buyukada",
+    slug: "bostanci-buyukada",
     active: true,
   },
   {
-    id: "heybeliada-bostancı",
-    slug: "heybeliada-bostancı",
+    id: "heybeliada-bostanci",
+    slug: "heybeliada-bostanci",
     active: true,
   },
   {
-    id: "bostancı-heybeliada",
-    slug: "bostancı-heybeliada",
+    id: "bostanci-heybeliada",
+    slug: "bostanci-heybeliada",
     active: true,
   },
   {
-    id: "burgazada-bostancı",
-    slug: "burgazada-bostancı",
+    id: "burgazada-bostanci",
+    slug: "burgazada-bostanci",
     active: true,
   },
   {
-    id: "bostancı-burgazada",
-    slug: "bostancı-burgazada",
+    id: "bostanci-burgazada",
+    slug: "bostanci-burgazada",
     active: true,
   },
   {
-    id: "kınalıada-bostancı",
-    slug: "kınalıada-bostancı",
+    id: "kinaliada-bostanci",
+    slug: "kinaliada-bostanci",
     active: true,
   },
   {
-    id: "bostancı-kınalıada",
-    slug: "bostancı-kınalıada",
+    id: "bostanci-kinaliada",
+    slug: "bostanci-kinaliada",
     active: true,
   },
   {
-    id: "kınalıada-burgazada",
-    slug: "kınalıada-burgazada",
+    id: "kinaliada-burgazada",
+    slug: "kinaliada-burgazada",
     active: false,
   },
 ];
