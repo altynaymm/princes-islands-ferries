@@ -1,0 +1,16 @@
+.screen {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  margin: 0 auto;
+}

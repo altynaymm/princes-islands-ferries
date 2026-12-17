@@ -6,11 +6,10 @@ import StationField from "./StationField";
 import { useStations } from "@/hooks/useStations";
 import { validateSearch } from "@/utils/validateSearch";
 import Button from "../Button/Button";
-import SearchIcon from "@/assets/icons/search.svg";
-import SwitchIcon from "@/assets/icons/switch.svg";
+import SwapIcon from "../icons/SwapIcon";
 
 type SearchFormProps = {
-  onSearch: (from: string, to: string) => void | Promise<void>;
+  onSearch: (from: string, to: string) => void;
 };
 
 const SearchForm = ({ onSearch }: SearchFormProps) => {
@@ -49,7 +48,6 @@ const SearchForm = ({ onSearch }: SearchFormProps) => {
     }
     setErrorMessage(null);
     onSearch(from, to);
-    window.location.href = "#tripList";
   };
 
   return (
@@ -66,11 +64,15 @@ const SearchForm = ({ onSearch }: SearchFormProps) => {
           stations={stations}
         />
 
-        <button className={styles.switchButton} onClick={handleSwitch}>
-          <img width={20} height={20} src={SwitchIcon} />
+        <button
+          type="button"
+          className={styles.switchButton}
+          onClick={handleSwitch}
+          aria-label="Yönü değiştir"
+        >
+          <SwapIcon />
         </button>
 
-        {error && <p>{error}</p>}
         <StationField
           ref={toRef}
           value={to}
@@ -84,10 +86,10 @@ const SearchForm = ({ onSearch }: SearchFormProps) => {
         />
       </div>
 
+      {error && <p role="alert">{error}</p>}
       <Button
-        icon={SearchIcon}
         title="Seferleri göster"
-        color="orange"
+        color="var(--accent)"
         onClick={handleSearch}
       />
     </div>

@@ -1,0 +1,14 @@
+// Logolar koyu yazılı olduğu için her temada açık zemin üzerinde durur.
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.logo {
+  max-width: 100px;
+  max-height: 24px;
+}

@@ -1,0 +1,30 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.title {
+  flex: 1;
+  font: 700 clamp(22px, 7vw, 28px) / 1.1 $font-heading;
+}
+
+.back,
+.swap {
+  @include button-reset;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+}
+
+.back {
+  margin-left: -10px;
+}
+
+.swap {
+  @include glass;
+}

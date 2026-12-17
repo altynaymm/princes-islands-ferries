@@ -1,0 +1,64 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.middle {
+  --horizon: 352px;
+}
+
+.low {
+  --horizon: calc(100% - 104px);
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--horizon) + 40px);
+  background: linear-gradient(var(--sky-top), var(--sky-middle) 64%, var(--sky-bottom));
+}
+
+.people {
+  position: absolute;
+  top: calc(var(--horizon) - 84px);
+  right: -126px;
+  width: 320px;
+  height: 116px;
+}
+
+.ferry {
+  position: absolute;
+  top: calc(var(--horizon) - 54px);
+  left: -14px;
+  width: 184px;
+  height: 72px;
+}
+
+.water {
+  position: absolute;
+  inset: calc(var(--horizon) + 14px) 0 0;
+  background: linear-gradient(var(--water-top) 34px, var(--water-bottom));
+}
+
+.waves {
+  position: absolute;
+  top: var(--horizon);
+  left: 0;
+  right: 0;
+  height: 44px;
+  background-position: -100px 0;
+  background-repeat: repeat-x;
+  background-size: 601px 44px;
+}
+
+// Geniş ekranda vapur ve iskele ortadaki sütunun iki yanında durur.
+@media (min-width: 768px) {
+  .ferry {
+    left: calc(50% - 360px);
+  }
+
+  .people {
+    right: calc(50% - 420px);
+  }
+}

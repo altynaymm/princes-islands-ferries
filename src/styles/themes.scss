@@ -1,0 +1,53 @@
+[data-theme="day"] {
+  --sky-top: #bfe6ee;
+  --sky-middle: #e3f3ea;
+  --sky-bottom: #fff1cf;
+  --water-top: #2fa096;
+  --water-bottom: #1d7a78;
+  --ink: #0e3b44;
+  --ink-soft: #2f5a60;
+  --glass: rgba(255, 255, 255, 0.68);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --divider: rgba(14, 59, 68, 0.14);
+  --selected: #0e3b44;
+  --selected-ink: #fff;
+  --accent: #ffc44d;
+  --accent-ink: #0e3b44;
+  --surface: #f2faf8;
+}
+
+[data-theme="sunset"] {
+  --sky-top: #a99be0;
+  --sky-middle: #f2afc4;
+  --sky-bottom: #ffd2a6;
+  --water-top: #7a69c2;
+  --water-bottom: #5a4a9f;
+  --ink: #2a1a4f;
+  --ink-soft: #4a3a73;
+  --glass: rgba(255, 255, 255, 0.64);
+  --glass-edge: rgba(255, 255, 255, 0.6);
+  --divider: rgba(42, 26, 79, 0.14);
+  --selected: #2a1a4f;
+  --selected-ink: #fff;
+  --accent: #ff8a66;
+  --accent-ink: #2a1a4f;
+  --surface: #f8f1fb;
+}
+
+[data-theme="night"] {
+  --sky-top: #0c1238;
+  --sky-middle: #2b2566;
+  --sky-bottom: #6b4c9a;
+  --water-top: #28316f;
+  --water-bottom: #11173f;
+  --ink: #fff;
+  --ink-soft: #d3d6f5;
+  --glass: rgba(18, 21, 66, 0.66);
+  --glass-edge: rgba(255, 255, 255, 0.18);
+  --divider: rgba(255, 255, 255, 0.16);
+  --selected: #fff;
+  --selected-ink: #141a4a;
+  --accent: #ffb25e;
+  --accent-ink: #141a4a;
+  --surface: #1b2054;
+}

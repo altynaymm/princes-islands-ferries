@@ -1,14 +1,15 @@
-import sehirhatlari from "@/assets/icons/sehir_logo.webp";
-import mavimarmara from "@/assets/icons/mavi-marmara.webp";
-import prensTur from "@/assets/icons/prenstur.webp";
+import sehirHatlariLogo from "@/assets/icons/sehir_logo.webp";
+import maviMarmaraLogo from "@/assets/icons/mavi-marmara.webp";
+import prensTurLogo from "@/assets/icons/prenstur.webp";
+import type { Provider } from "@/domain/trip";
 
-export type ProviderMeta = {
-    name: string;
-    icon: string;
+type ProviderInfo = {
+  name: string;
+  logo: string;
 };
 
-export const PROVIDER_META: Record<string, ProviderMeta> = {
-    sehirhatlari: { name: "Şehir Hatları", icon: sehirhatlari },
-    mavimarmara: { name: "Mavi Marmara", icon: mavimarmara },
-    "prens-tur": { name: "Prens Tur", icon: prensTur },
+export const PROVIDERS: Record<Provider, ProviderInfo> = {
+  sehirhatlari: { name: "Şehir Hatları", logo: sehirHatlariLogo },
+  mavimarmara: { name: "Mavi Marmara", logo: maviMarmaraLogo },
+  "prens-tur": { name: "Prens Tur", logo: prensTurLogo },
 };

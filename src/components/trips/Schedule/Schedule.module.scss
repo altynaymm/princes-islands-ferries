@@ -1,0 +1,18 @@
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  margin: 12px -16px 0;
+  padding: 0 16px 24px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+// Vapur ve yolcular bu boşluğun altında görünür.
+.highlight {
+  flex: none;
+  height: 246px;
+  padding-top: 4px;
+}

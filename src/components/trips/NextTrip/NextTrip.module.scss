@@ -1,0 +1,43 @@
+.nextTrip {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wait {
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.time {
+  font: 700 64px / 0.95 $font-heading;
+}
+
+.line {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.details {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+}

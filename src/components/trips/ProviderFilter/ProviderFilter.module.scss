@@ -1,0 +1,22 @@
+.filter {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  @include button-reset;
+  @include glass;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &[aria-pressed="true"] {
+    background: var(--selected);
+    color: var(--selected-ink);
+  }
+}

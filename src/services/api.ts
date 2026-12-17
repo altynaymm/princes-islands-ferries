@@ -1,19 +1,18 @@
-import type { TripTableResponse } from "@/types/schedule";
+import type { Trip } from "@/domain/trip";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
-export const fetchStations = async (): Promise<string[]> => {
-    const response = await fetch(`${API_URL}/api/stations`);
-    if (!response.ok) throw new Error("İskeleler yüklenemedi");
-    return response.json();
+const getJson = async <T>(path: string, errorMessage: string): Promise<T> => {
+  const response = await fetch(`${API_URL}${path}`);
+  if (!response.ok) throw new Error(errorMessage);
+  return response.json();
 };
 
-export const searchTrips = async (
-    from: string,
-    to: string,
-): Promise<TripTableResponse> => {
-    const params = new URLSearchParams({ from, to });
-    const response = await fetch(`${API_URL}/api/schedules/search?${params}`);
-    if (!response.ok) throw new Error("Seferler yüklenemedi");
-    return response.json();
-};
+export const fetchStations = (): Promise<string[]> =>
+  getJson("/api/stations", "İskeleler yüklenemedi");
+
+export const searchTrips = (from: string, to: string): Promise<Trip[]> =>
+  getJson(
+    `/api/schedules/search?${new URLSearchParams({ from, to })}`,
+    "Seferler yüklenemedi",
+  );

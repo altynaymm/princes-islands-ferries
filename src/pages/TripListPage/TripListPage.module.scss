@@ -1,0 +1,11 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 20px 16px 0;
+
+  > header {
+    margin-bottom: 12px;
+  }
+}
