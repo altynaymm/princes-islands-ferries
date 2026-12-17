@@ -10,6 +10,8 @@
 
 Bir site okunamazsa o hattın eski saatleri yayında kalır. Son yenilemenin sonucu `/status.json` adresinde görünür.
 
+GitHub her sabah 08:41'de yayındaki tarifeye bakar. Bir hat 24 saatten uzun süredir yenilenemiyorsa **Tarife kontrolü** görevi başarısız olur ve GitHub e-posta gönderir. Nedeni görevin sayfasında yazar.
+
 `public/timetable.json` başlangıç tarifesidir: Worker hiçbir siteyi okuyamasa bile uygulama bu saatlerle açılır. `npm run timetable` ile yenilenir.
 
 ## Bilgisayarında çalıştırmak
