@@ -2,6 +2,7 @@ import * as cheerio from 'cheerio';
 import * as vision from '@google-cloud/vision';
 import fs from 'fs';
 import path from 'path';
+import { parsePrensTurLines } from './parse-lines';
 
 
 const CACHE_DIR = path.join(__dirname, '../cache');
@@ -78,46 +79,8 @@ export const readTextFromImage = async () => {
     return lines;
 };
 
-const extractSchedule = (kalkis: string[] = [], stations: string[]) => {
-    const kartalSchedule = kalkis.filter(e => /\d{2}:\d{2}/.test(e));
-
-    const stops = kartalSchedule.map(e => e.split(' '));
-
-    const schedule = stops.map(e => e.map((time, index) => ({
-        station: stations[index],
-        time
-    })));
-
-    const result = schedule.map(e => ({
-        isSpecial: e[0].time.includes("*"),
-        stops: e
-    }));
-
-    return {
-        provider: 'prens-tur',
-        routeId: `${stations[0]}-${stations[2]}`.toLowerCase(),
-        days: [{
-            type: 'everyday',
-            trips: result
-        }]
-    };
-};
-
 export const normalizeTextFromImage = async () => {
     const lines = await readTextFromImage();
 
-      console.log("lines:", lines); 
-
-    const kartalKalkisIndex = lines.indexOf("KARTAL'dan Kalkış");
-    const adalarKalkisIndex = lines.indexOf("ADALAR'dan Kalkış");
-
-    const kartalKalkis = lines.slice(kartalKalkisIndex, adalarKalkisIndex);
-    const adalarKalkis = lines.slice(adalarKalkisIndex);
-
-    const kartalSchedule = extractSchedule(kartalKalkis, ['Kartal', 'Büyükada', 'Heybeliada']);
-    const adalarSchedule = extractSchedule(adalarKalkis, ['Heybeliada', 'Büyükada', 'Kartal']);
-
-    return [kartalSchedule, adalarSchedule];
+    return parsePrensTurLines(lines);
 };
-
-
