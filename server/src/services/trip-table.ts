@@ -1,11 +1,18 @@
+import type { NormalizedSchedule } from '../types/normalize-schedule';
+import type { RunDay } from './run-days';
 import type { FoundTrip } from './trip-search';
 
-const PROVIDER_ORDER = ['sehirhatlari', 'mavimarmara', 'prenstur'] as const;
+// Record, а не массив: если появится новый перевозчик, TypeScript не даст о нём забыть.
+const PROVIDER_ORDER: Record<NormalizedSchedule['provider'], number> = {
+    sehirhatlari: 0,
+    mavimarmara: 1,
+    'prens-tur': 2,
+};
 
 export type TripTableCell = {
     arrivalTime?: string;
     duration: string;
-    isSpecial: boolean;
+    runDays: RunDay[];
 };
 
 export type TripTableRow = {
@@ -23,8 +30,9 @@ export type TripTableResponse = {
 const calcDuration = (fromTime: string, toTime: string): string => {
     const [fh, fm] = fromTime.split(':').map(Number);
     const [th, tm] = toTime.split(':').map(Number);
-    const diffMinutes = th * 60 + tm - (fh * 60 + fm);
-    if (diffMinutes <= 0) return '';
+    // Рейс может прибыть уже после полуночи: 23:30 → 00:05.
+    const diffMinutes = (th * 60 + tm - (fh * 60 + fm) + 24 * 60) % (24 * 60);
+    if (diffMinutes === 0) return '';
 
     const hours = Math.floor(diffMinutes / 60);
     const minutes = diffMinutes % 60;
@@ -37,17 +45,17 @@ export const buildTripTable = (
     from: string,
     to: string,
 ): TripTableResponse => {
-    const providers = PROVIDER_ORDER.filter((provider) =>
-        trips.some((foundTrip) => foundTrip.provider === provider),
+    const providers = [...new Set(trips.map((t) => t.provider))].sort(
+        (a, b) => PROVIDER_ORDER[a] - PROVIDER_ORDER[b],
     );
 
     const rowsByTime = new Map<string, TripTableRow>();
 
-    trips.forEach(({ provider, trip, fromStop, toStop }) => {
+    trips.forEach(({ provider, runDays, fromStop, toStop }) => {
         const cell: TripTableCell = {
             arrivalTime: toStop.time,
             duration: toStop.time ? calcDuration(fromStop.time, toStop.time) : '',
-            isSpecial: trip.isSpecial ?? false,
+            runDays,
         };
 
         const row = rowsByTime.get(fromStop.time) ?? { time: fromStop.time, cells: {} };

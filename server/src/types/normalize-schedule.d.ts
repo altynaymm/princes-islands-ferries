@@ -10,5 +10,6 @@ export type NormalizedSchedule = {
 
 export type Trip = {
   isSpecial?: boolean;
+  // time: null — паром здесь не останавливается; нет time — останавливается, но время не опубликовано
   stops: { station: string; time?: string | null }[]
 };

@@ -1,4 +1,5 @@
 import type { TripTableResponse } from "@/types/schedule";
+import { formatRunDays } from "@/utils/formatRunDays";
 import { PROVIDER_META } from "@/constants/providers";
 import styles from "./triptable.module.scss";
 
@@ -61,11 +62,11 @@ const TripTable = ({ table }: TripTableProps) => {
                             {cell.duration}
                           </span>
                         )}
-                        {cell.isSpecial && (
+                        {formatRunDays(cell.runDays) && (
                           <span
                             className={`${styles.badge} ${styles.badgeSpecial}`}
                           >
-                            особый
+                            {formatRunDays(cell.runDays)}
                           </span>
                         )}
                       </div>

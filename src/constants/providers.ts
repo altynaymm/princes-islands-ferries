@@ -10,5 +10,5 @@ export type ProviderMeta = {
 export const PROVIDER_META: Record<string, ProviderMeta> = {
     sehirhatlari: { name: "Şehir Hatları", icon: sehirhatlari },
     mavimarmara: { name: "Mavi Marmara", icon: mavimarmara },
-    prenstur: { name: "Prens Tur", icon: prensTur },
+    "prens-tur": { name: "Prens Tur", icon: prensTur },
 };

@@ -1,7 +1,9 @@
+export type RunDay = "weekday" | "saturday" | "holiday";
+
 export type TripTableCell = {
     arrivalTime?: string;
     duration: string;
-    isSpecial: boolean;
+    runDays: RunDay[];
 };
 
 export type TripTableRow = {

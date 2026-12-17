@@ -1,4 +1,7 @@
 import type { NormalizedSchedule, Trip } from '../types/normalize-schedule';
+import { getRunDays, RUN_DAYS, type RunDay } from './run-days';
+
+type Stop = Trip['stops'][number];
 
 export type ResolvedStop = {
     station: string;
@@ -12,63 +15,90 @@ export type ResolvedArrival = {
 
 export type FoundTrip = {
     routeId: string;
-    provider: string;
-    dayLabel: string;
+    provider: NormalizedSchedule['provider'];
+    runDays: RunDay[];
     trip: Trip;
     fromStop: ResolvedStop;
     toStop: ResolvedArrival;
 };
 
 const dedupeKey = (found: FoundTrip): string =>
-    `${found.provider}|${found.fromStop.time}|${found.toStop.time ?? ''}|${found.trip.isSpecial ?? false}`;
+    `${found.provider}|${found.fromStop.time}|${found.toStop.time ?? ''}`;
 
 // Источники иногда дописывают к времени сноски вида "07:35 *" — оставляем только HH:MM.
+// Время, которое НАЧИНАЕТСЯ со звёздочки, намеренно не принимаем: так у Mavi Marmara
+// остаются рейсы с "**", которые выполнялись только до 1 ноября 2025.
 const cleanTime = (time?: string | null): string | undefined =>
     time?.match(/^\d{1,2}:\d{2}/)?.[0];
+
+// null — в расписании прочерк, паром сюда не заходит.
+// undefined — заходит, но перевозчик не публикует время (Mavi Marmara).
+const callsAt = (stop: Stop): boolean => stop.time !== null;
+
+// На кольцевой линии станция встречается дважды (Bostancı → … → Bostancı),
+// поэтому ищем прибытие только ПОСЛЕ отправления.
+const findLeg = (stops: Stop[], from: string, to: string) => {
+    for (let i = 0; i < stops.length; i++) {
+        const time = cleanTime(stops[i].time);
+        if (stops[i].station !== from || !time) continue;
+
+        const arrival = stops.slice(i + 1).find((s) => s.station === to && callsAt(s));
+        if (arrival) {
+            return {
+                fromStop: { station: from, time },
+                toStop: { station: to, time: cleanTime(arrival.time) },
+            };
+        }
+    }
+    return null;
+};
+
+const hasStar = (trip: Trip): boolean =>
+    Boolean(trip.isSpecial) || trip.stops.some((s) => s.time?.includes('*'));
 
 export const findTrips = (
     schedules: NormalizedSchedule[],
     from: string,
     to: string,
 ): FoundTrip[] => {
-    const result: FoundTrip[] = [];
+    // Один и тот же рейс может встречаться в нескольких day-расписаниях
+    // (будни/воскресенье) или под разными routeId одного перевозчика —
+    // показываем его один раз, но со всеми днями, когда он выполняется.
+    const found = new Map<string, FoundTrip>();
 
     schedules.forEach((route) => {
         route.days.forEach((day) => {
             day.trips.forEach((trip) => {
-                const fromIndex = trip.stops.findIndex((s) => s.station === from);
-                const toIndex = trip.stops.findIndex((s) => s.station === to);
+                const leg = findLeg(trip.stops, from, to);
+                if (!leg) return;
 
-                if (fromIndex === -1 || toIndex === -1 || fromIndex >= toIndex) return;
-
-                const fromStop = trip.stops[fromIndex];
-                const toStop = trip.stops[toIndex];
-
-                const fromTime = cleanTime(fromStop.time);
-                if (!fromTime) return;
-
-                result.push({
-                    routeId: route.routeId,
+                const runDays = getRunDays({
                     provider: route.provider,
                     dayLabel: day.label,
-                    trip,
-                    fromStop: { station: fromStop.station, time: fromTime },
-                    toStop: { station: toStop.station, time: cleanTime(toStop.time) },
+                    isSpecial: hasStar(trip),
                 });
+                if (runDays.length === 0) return;
+
+                const candidate: FoundTrip = {
+                    routeId: route.routeId,
+                    provider: route.provider,
+                    runDays,
+                    trip,
+                    ...leg,
+                };
+
+                const key = dedupeKey(candidate);
+                const existing = found.get(key);
+                if (!existing) {
+                    found.set(key, candidate);
+                    return;
+                }
+                existing.runDays = RUN_DAYS.filter(
+                    (d) => existing.runDays.includes(d) || runDays.includes(d),
+                );
             });
         });
     });
 
-    // Одна и та же физическая отправка может встречаться в нескольких
-    // day-расписаниях (будни/выходные) или под разными routeId одного
-    // перевозчика — показываем такой рейс только один раз.
-    const seen = new Set<string>();
-    const deduped = result.filter((found) => {
-        const key = dedupeKey(found);
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-    });
-
-    return deduped.sort((a, b) => a.fromStop.time.localeCompare(b.fromStop.time));
+    return [...found.values()].sort((a, b) => a.fromStop.time.localeCompare(b.fromStop.time));
 };
