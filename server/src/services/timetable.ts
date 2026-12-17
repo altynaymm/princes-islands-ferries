@@ -1,4 +1,4 @@
-import type { StoredSchedule, Trip } from '../types/normalize-schedule';
+import type { LoadedSchedule, Trip } from '../types/normalize-schedule';
 import type { TimetableRoute, TimetableStop, TimetableTrip } from '../types/timetable';
 import { getLineName } from './line-names';
 import { estimateArrivals } from './mavi-marmara/services/estimate-arrivals';
@@ -20,7 +20,7 @@ const getServedStops = (stops: Stop[]): TimetableStop[] =>
         .filter((stop) => stop.station && stop.time !== null)
         .map(({ station, time }) => (time ? { station, time: cleanTime(time) } : { station }));
 
-const toRoute = ({ provider, routeId, updatedAt, days }: StoredSchedule): TimetableRoute => {
+const toRoute = ({ provider, routeId, updatedAt, days }: LoadedSchedule): TimetableRoute => {
     const trips = days.flatMap(({ label, trips }) =>
         trips
             .filter((trip) => trip.stops.every(isReadable))
@@ -33,5 +33,5 @@ const toRoute = ({ provider, routeId, updatedAt, days }: StoredSchedule): Timeta
     return { provider, routeId, lineName: getLineName(provider, routeId), updatedAt, trips };
 };
 
-export const buildTimetable = (schedules: StoredSchedule[]): TimetableRoute[] =>
+export const buildTimetable = (schedules: LoadedSchedule[]): TimetableRoute[] =>
     estimateArrivals(schedules.map(toRoute));

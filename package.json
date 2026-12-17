@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "timetable": "npm --prefix server run timetable",
     "lint": "eslint .",
     "test": "vitest run --dir src",
     "preview": "vite preview"

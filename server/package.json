@@ -1,34 +1,22 @@
 {
-  "name": "functions",
+  "name": "timetable-builder",
   "type": "commonjs",
   "scripts": {
-    "build": "tsc",
-    "test": "rm -rf .test-build && tsc --outDir .test-build && node --test .test-build/tests/*.test.js",
-    "build:watch": "tsc --watch",
-    "serve": "npm run build && firebase emulators:start --only functions",
-    "shell": "npm run build && firebase functions:shell",
-    "start": "npx ts-node src/index.ts",
-    "deploy": "firebase deploy --only functions",
-    "logs": "firebase functions:log"
+    "build": "rm -rf lib && tsc",
+    "timetable": "npm run build && node lib/scripts/build-timetable.js",
+    "test": "rm -rf .test-build && tsc --outDir .test-build && node --test .test-build/tests/*.test.js"
   },
   "engines": {
     "node": "24"
   },
-  "main": "lib/functions.js",
   "dependencies": {
     "cheerio": "^1.1.2",
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "firebase-admin": "^13.6.0",
-    "firebase-functions": "^7.0.0",
     "playwright": "^1.58.2",
     "playwright-extra": "^4.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "firebase-functions-test": "^3.4.1",
+    "@types/node": "^24.19.5",
     "typescript": "^5.7.3"
   },
   "private": true

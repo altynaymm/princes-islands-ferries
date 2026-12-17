@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildTimetable } from '../services/timetable';
-import type { NormalizedSchedule, StoredSchedule, Trip } from '../types/normalize-schedule';
+import type { NormalizedSchedule, LoadedSchedule, Trip } from '../types/normalize-schedule';
 
 const createSchedule = (
     provider: NormalizedSchedule['provider'],
     routeId: string,
     trips: Trip[],
     label = 'Her gün',
-): StoredSchedule => ({
+): LoadedSchedule => ({
     provider,
     routeId,
     updatedAt: '2026-12-17T15:00:00.000Z',
@@ -17,7 +17,7 @@ const createSchedule = (
 const sail = (time: string, ...stations: string[]): Trip => ({
     stops: stations.map((station, index) => (index === 0 ? { station, time } : { station })),
 });
-const getTimes = (...schedules: StoredSchedule[]) =>
+const getTimes = (...schedules: LoadedSchedule[]) =>
     buildTimetable(schedules)[0].trips.map(({ stops }) => stops.map((stop) => stop.time));
 
 test('vapurun uğramadığı iskeleyi çıkarır, hat adını ekler', () => {

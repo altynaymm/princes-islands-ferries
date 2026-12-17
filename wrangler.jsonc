@@ -1,0 +1,6 @@
+{
+  "name": "adalar-vapur",
+  "compatibility_date": "2026-12-01",
+  // Yalnızca hazır dosyalar: çalışan bir sunucu yok.
+  "assets": { "directory": "./dist" }
+}

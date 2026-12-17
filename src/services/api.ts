@@ -1,9 +1,8 @@
 import type { TimetableRoute } from "@/domain/timetable";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
-
+// Dosyayı günde birkaç kez GitHub Actions üretir: server/src/scripts/build-timetable.ts
 export const fetchTimetable = async (): Promise<TimetableRoute[]> => {
-  const response = await fetch(`${API_URL}/api/timetable`);
+  const response = await fetch("/timetable.json", { cache: "no-cache" });
   if (!response.ok) throw new Error(`Timetable request failed: ${response.status}`);
 
   const routes: TimetableRoute[] = await response.json();

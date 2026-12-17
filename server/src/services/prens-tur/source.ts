@@ -17,7 +17,13 @@ export const findImageUrl = (html: string): string => {
 const readLines = async (image: Buffer): Promise<string[]> => {
     const sha256 = createHash('sha256').update(image).digest('hex');
     const transcript = TRANSCRIPTS.find((item) => item.sha256 === sha256);
-    return transcript ? transcript.lines : readWithOcr(image);
+    if (transcript) return transcript.lines;
+
+    try {
+        return await readWithOcr(image);
+    } catch (error) {
+        throw new Error('Tarife görseli değişmiş. Saatleri prens-tur/transcripts.ts dosyasına ekle.', { cause: error });
+    }
 };
 
 export const prensTurSource: ScheduleSource = {
