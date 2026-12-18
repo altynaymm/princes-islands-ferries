@@ -5,11 +5,13 @@
 }
 
 .middle {
-  --horizon: calc(352px + env(safe-area-inset-top));
+  --horizon: calc(374px + env(safe-area-inset-top));
+  --ferry-width: 156px;
 }
 
 .low {
   --horizon: calc(100% - 104px);
+  --ferry-width: 216px;
 }
 
 .sky {
@@ -22,17 +24,17 @@
 .people {
   position: absolute;
   top: calc(var(--horizon) - 84px);
-  right: -126px;
+  right: -156px;
   width: 320px;
   height: 116px;
 }
 
+// Vapurun kıçı ekranın dışında kalır, %70'i görünür: iskeleyle arasında deniz kalsın.
 .ferry {
   position: absolute;
-  top: calc(var(--horizon) - 54px);
-  left: -14px;
-  width: 184px;
-  height: 72px;
+  top: calc(var(--horizon) - 0.46 * var(--ferry-width));
+  left: calc(-0.3 * var(--ferry-width));
+  width: var(--ferry-width);
 }
 
 .water {
@@ -55,7 +57,7 @@
 // Geniş ekranda vapur ve iskele ortadaki sütunun iki yanında durur.
 @media (min-width: 768px) {
   .ferry {
-    left: calc(50% - 360px);
+    left: calc(50% - 120px - var(--ferry-width));
   }
 
   .people {

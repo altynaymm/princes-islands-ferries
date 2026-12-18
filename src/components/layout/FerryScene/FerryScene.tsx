@@ -1,4 +1,4 @@
-import ferryImage from "@/assets/icons/ferry.svg";
+import ferryImage from "@/assets/icons/ferry.webp";
 import peopleImage from "@/assets/icons/people.svg";
 import seaDayImage from "@/assets/icons/sea-day.svg";
 import seaNightImage from "@/assets/icons/sea-night.svg";
