@@ -1,6 +1,6 @@
 import type { RunDay, Trip } from "./trip";
 
-// Listedeki iki sekme: "hafta içi + cumartesi" ve "pazar + tatil".
+// Tarifenin iki günü: "hafta içi + cumartesi" ve "pazar + tatil".
 export type DayGroup = "weekdays" | "holidays";
 
 export const DAY_GROUPS: readonly DayGroup[] = ["weekdays", "holidays"];

@@ -1,4 +1,4 @@
-const MINUTES_IN_DAY = 24 * 60;
+export const MINUTES_IN_DAY = 24 * 60;
 
 export const toMinutes = (time: string): number => {
   const [hours, minutes] = time.split(":").map(Number);

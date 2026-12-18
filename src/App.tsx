@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DEFAULT_JOURNEY, swapJourney } from "./domain/journey";
+import { EMPTY_JOURNEY, swapJourney, type Journey, type JourneyDraft } from "./domain/journey";
 import { useRoute } from "./hooks/useRoute";
 import { useTimetable } from "./hooks/useTimetable";
 import Home from "./pages/Home/Home";
@@ -8,31 +8,24 @@ import TripListPage from "./pages/TripListPage/TripListPage";
 const App = () => {
   const timetable = useTimetable();
   const { route, navigate } = useRoute();
-  const [journey, setJourney] = useState(route ?? DEFAULT_JOURNEY);
+  const [draft, setDraft] = useState<JourneyDraft>(route ?? EMPTY_JOURNEY);
+
+  // Aramaya dönünce alanlarda en son bakılan yolculuk durur.
+  const openJourney = (journey: Journey, options?: { replace: boolean }) => {
+    setDraft(journey);
+    navigate(journey, options);
+  };
 
   if (!route) {
-    return (
-      <Home
-        timetable={timetable}
-        journey={journey}
-        onChange={setJourney}
-        onSearch={() => navigate(journey)}
-      />
-    );
+    return <Home timetable={timetable} draft={draft} onChange={setDraft} onSearch={openJourney} />;
   }
-
-  const swapDirection = () => {
-    const swapped = swapJourney(route);
-    setJourney(swapped);
-    navigate(swapped, { replace: true });
-  };
 
   return (
     <TripListPage
       timetable={timetable}
       journey={route}
       onBack={() => navigate(null)}
-      onSwap={swapDirection}
+      onSwap={() => openJourney(swapJourney(route), { replace: true })}
     />
   );
 };

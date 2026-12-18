@@ -10,12 +10,9 @@
   text-align: left;
 }
 
-.past {
-  color: var(--ink-soft);
-}
-
 .departure {
-  font: 700 32px / 1 $font-heading;
+  font: 800 24px / 1 $font-heading;
+  letter-spacing: -0.03em;
 }
 
 .info {

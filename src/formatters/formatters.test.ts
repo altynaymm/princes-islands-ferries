@@ -8,11 +8,17 @@ import { formatVia } from "./formatVia";
 import { formatWait } from "./formatWait";
 
 it("süreyi yazar", () => {
-  expect([35, 60, 70].map(formatDuration)).toEqual(["35 dk", "1 sa", "1 sa 10 dk"]);
+  expect([35, 60, 70, 2880, 7170].map(formatDuration)).toEqual([
+    "35 dk",
+    "1 sa",
+    "1 sa 10 dk",
+    "2 gün",
+    "4 gün 23 sa",
+  ]);
 });
 
 it("bekleme süresini yazar", () => {
-  expect([0, 31].map(formatWait)).toEqual(["Şimdi", "31 dk sonra"]);
+  expect([0, 31, 465].map(formatWait)).toEqual(["Şimdi", "31 dk sonra", "7 sa 45 dk sonra"]);
 });
 
 describe("formatVia", () => {

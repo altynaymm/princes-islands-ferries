@@ -2,28 +2,32 @@ import StationField from "@/components/search/StationField/StationField";
 import Button from "@/components/ui/Button/Button";
 import IconButton from "@/components/ui/IconButton/IconButton";
 import SwapIcon from "@/components/ui/icons/SwapIcon";
-import type { Journey, JourneyField } from "@/domain/journey";
+import { isComplete, type Journey, type JourneyDraft, type JourneyField } from "@/domain/journey";
 import styles from "./SearchForm.module.scss";
 
 type SearchFormProps = {
-  journey: Journey;
+  draft: JourneyDraft;
   onPick: (field: JourneyField) => void;
   onSwap: () => void;
-  onSearch: () => void;
+  onSearch: (journey: Journey) => void;
 };
 
-const SearchForm = ({ journey, onPick, onSwap, onSearch }: SearchFormProps) => (
+const SearchForm = ({ draft, onPick, onSwap, onSearch }: SearchFormProps) => (
   <div className={styles.form}>
     <div className={styles.fields}>
-      <StationField label="Nereden" station={journey.from} onClick={() => onPick("from")} />
-      <StationField label="Nereye" station={journey.to} onClick={() => onPick("to")} />
+      <StationField label="Nereden" station={draft.from} onClick={() => onPick("from")} />
+      <StationField label="Nereye" station={draft.to} onClick={() => onPick("to")} />
       <div className={styles.swap}>
         <IconButton label="Yönü değiştir" variant="solid" onClick={onSwap}>
           <SwapIcon />
         </IconButton>
       </div>
     </div>
-    <Button title="Seferleri göster" onClick={onSearch} />
+    <Button
+      title="Seferleri göster"
+      isDisabled={!isComplete(draft)}
+      onClick={() => isComplete(draft) && onSearch(draft)}
+    />
   </div>
 );
 

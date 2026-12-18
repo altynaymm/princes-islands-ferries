@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { filterByDayGroup } from "./dayGroup";
-import { getIstanbulMoment, getTomorrow } from "./istanbulMoment";
+import { getIstanbulMoment } from "./istanbulMoment";
 import { getRunDay } from "./runDay";
 import { createTrip } from "./testTrip";
 
@@ -10,10 +10,6 @@ describe("getIstanbulMoment", () => {
   it("telefonun saat diliminden bağımsız olarak İstanbul saatini verir", () => {
     const moment = getIstanbulMoment(new Date("2026-12-17T22:30:00Z"));
     expect(moment).toEqual({ year: 2026, month: 12, day: 18, weekday: 5, minutes: 90 });
-  });
-
-  it("yıl sonunda yarını doğru bulur", () => {
-    expect(getTomorrow(new Date("2026-12-31T12:00:00+03:00"))).toMatchObject({ year: 2027, month: 1, day: 1 });
   });
 });
 

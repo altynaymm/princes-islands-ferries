@@ -14,7 +14,7 @@ export const useOverlay = (key: string) => {
 
   const open = useCallback(
     (next: string) => {
-      window.history.pushState({ [key]: next }, "");
+      window.history.pushState({ ...window.history.state, [key]: next }, "");
       setValue(next);
     },
     [key],

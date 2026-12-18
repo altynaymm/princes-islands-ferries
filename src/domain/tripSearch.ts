@@ -1,4 +1,5 @@
 import type { Journey } from "./journey";
+import { toServiceMinutes } from "./serviceDay";
 import { getMinutesBetween } from "./time";
 import type { TimetableRoute, TimetableTrip } from "./timetable";
 import type { RunDay, Trip, TripSearch, TripStop } from "./trip";
@@ -54,6 +55,9 @@ const mergeDuplicates = (trips: Trip[]): Trip[] => {
   return [...unique.values()];
 };
 
+const byDeparture = (a: Trip, b: Trip): number =>
+  toServiceMinutes(a.departureTime) - toServiceMinutes(b.departureTime);
+
 export const searchTrips = (routes: TimetableRoute[], journey: Journey): TripSearch => {
   const matches = routes.flatMap((route) =>
     route.trips.flatMap((timetableTrip) => {
@@ -65,7 +69,7 @@ export const searchTrips = (routes: TimetableRoute[], journey: Journey): TripSea
   const updateDates = matches.map(({ updatedAt }) => updatedAt).sort();
 
   return {
-    trips: trips.sort((a, b) => a.departureTime.localeCompare(b.departureTime)),
+    trips: trips.sort(byDeparture),
     // Sonuçtaki en eski tarifenin tarihi: listenin tamamı en az bu kadar günceldir.
     updatedAt: updateDates[0] ?? null,
   };

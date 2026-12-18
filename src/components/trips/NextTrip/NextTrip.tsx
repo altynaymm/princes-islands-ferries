@@ -1,5 +1,4 @@
 import ProviderLogo from "@/components/trips/ProviderLogo/ProviderLogo";
-import { toMinutes } from "@/domain/time";
 import type { Trip } from "@/domain/trip";
 import { formatArrivalTime, formatTripDuration } from "@/formatters/formatArrival";
 import { formatVia } from "@/formatters/formatVia";
@@ -8,11 +7,11 @@ import styles from "./NextTrip.module.scss";
 
 type NextTripProps = {
   trip: Trip;
-  currentMinutes: number;
+  waitMinutes: number;
   onSelect: (trip: Trip) => void;
 };
 
-const NextTrip = ({ trip, currentMinutes, onSelect }: NextTripProps) => {
+const NextTrip = ({ trip, waitMinutes, onSelect }: NextTripProps) => {
   const details = [formatVia(trip), formatArrivalTime(trip), formatTripDuration(trip)].filter(
     Boolean,
   );
@@ -20,9 +19,7 @@ const NextTrip = ({ trip, currentMinutes, onSelect }: NextTripProps) => {
   return (
     <button type="button" className={styles.nextTrip} onClick={() => onSelect(trip)}>
       <span className={styles.heading}>
-        <span className={styles.wait}>
-          {formatWait(toMinutes(trip.departureTime) - currentMinutes)}
-        </span>
+        <span className={styles.wait}>{formatWait(waitMinutes)}</span>
         Sıradaki sefer
       </span>
       <span className={styles.main}>
