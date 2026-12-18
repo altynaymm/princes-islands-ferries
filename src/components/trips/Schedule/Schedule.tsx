@@ -10,6 +10,7 @@ import styles from "./Schedule.module.scss";
 type ScheduleProps = TripSearch & {
   hasSyncFailed: boolean;
   onSelect: (trip: Trip) => void;
+  onReport: () => void;
   onShowTimetable: () => void;
 };
 
@@ -18,6 +19,7 @@ const Schedule = ({
   updatedAt,
   hasSyncFailed,
   onSelect,
+  onReport,
   onShowTimetable,
 }: ScheduleProps) => {
   const now = useNow();
@@ -37,6 +39,7 @@ const Schedule = ({
           trips={following.map(({ trip }) => trip)}
           updatedAt={updatedAt}
           onSelect={onSelect}
+          onReport={onReport}
         />
       )}
     </div>

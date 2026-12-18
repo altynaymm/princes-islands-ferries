@@ -26,3 +26,13 @@
   font-size: 13px;
   line-height: 1.5;
 }
+
+.report {
+  @include button-reset;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.reportAction {
+  font-weight: 700;
+}

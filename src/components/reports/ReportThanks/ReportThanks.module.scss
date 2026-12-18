@@ -1,0 +1,18 @@
+.thanks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// Sağda kapatma düğmesine yer bırakır.
+.title {
+  padding-right: 56px;
+  font: 800 22px / 1.2 $font-heading;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  padding-right: 56px;
+  font-size: 15px;
+  line-height: 1.5;
+}

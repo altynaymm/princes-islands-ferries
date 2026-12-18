@@ -12,6 +12,8 @@ Bir site okunamazsa o hattın eski saatleri yayında kalır. Son yenilemenin son
 
 GitHub her sabah 08:41'de yayındaki tarifeye bakar. Bir hat 24 saatten uzun süredir yenilenemiyorsa **Tarife kontrolü** görevi başarısız olur ve GitHub e-posta gönderir. Nedeni görevin sayfasında yazar.
 
+Yolcular yanlış saati uygulamadan bildirebilir ("Saat yanlış mı?"). Bildirim tarifeyi değiştirmez: Worker saklar, **Yolcu bildirimleri** görevi her saat yenilerini bir GitHub kaydında toplayıp depo sahibine atar, GitHub da ona e-posta gönderir. Düzeltme bitince kaydı kapat ama silme: görev kaldığı yeri son kayıttan bulur. Bildirimlerde ad, adres ya da serbest metin yoktur; liste `/reports.json` adresinde görünür.
+
 `public/timetable.json` başlangıç tarifesidir: Worker hiçbir siteyi okuyamasa bile uygulama bu saatlerle açılır. `npm run timetable` ile yenilenir.
 
 ## Bilgisayarında çalıştırmak
