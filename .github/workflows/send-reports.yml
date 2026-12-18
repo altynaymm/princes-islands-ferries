@@ -1,0 +1,33 @@
+name: Yolcu bildirimleri
+
+# "Saat yanlış mı?" bildirimlerini GitHub kaydına çevirir. Kayıt depo sahibine atanır, GitHub ona e-posta gönderir.
+on:
+  schedule:
+    # Her saat.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Aynı bildirim için iki kayıt açılmasın.
+concurrency:
+  group: send-reports
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci --prefix server
+      - run: npm run reports --prefix server
+        env:
+          SITE_URL: https://adalar-vapur.altynaymm0.workers.dev
+          GITHUB_TOKEN: ${{ github.token }}

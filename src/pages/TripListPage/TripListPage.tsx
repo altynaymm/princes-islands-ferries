@@ -1,10 +1,12 @@
 import { useMemo } from "react";
 import Screen from "@/components/layout/Screen/Screen";
 import ScreenHeader from "@/components/layout/ScreenHeader/ScreenHeader";
+import ReportPanel from "@/components/reports/ReportPanel/ReportPanel";
 import FullTimetable from "@/components/trips/FullTimetable/FullTimetable";
 import Schedule from "@/components/trips/Schedule/Schedule";
 import TimetableStatus from "@/components/trips/TimetableStatus/TimetableStatus";
 import TripDetail from "@/components/trips/TripDetail/TripDetail";
+import BottomSheet from "@/components/ui/BottomSheet/BottomSheet";
 import IconButton from "@/components/ui/IconButton/IconButton";
 import StatusMessage from "@/components/ui/StatusMessage/StatusMessage";
 import SwapIcon from "@/components/ui/icons/SwapIcon";
@@ -33,7 +35,19 @@ const TripListPage = ({ timetable, journey, onBack, onSwap }: TripListPageProps)
   const detail = useOverlay("trip");
   const openTrip = (trip: Trip) => detail.open(trip.id);
   const selectedTrip = result?.trips.find((trip) => trip.id === detail.value);
-  const tripDetail = selectedTrip && <TripDetail trip={selectedTrip} onClose={detail.close} />;
+  const report = useOverlay("report");
+  const openReport = () => report.open("open");
+
+  const panels = (
+    <>
+      {selectedTrip && <TripDetail trip={selectedTrip} onClose={detail.close} />}
+      {report.value && (
+        <BottomSheet label="Yanlış bildir" onClose={report.close}>
+          <ReportPanel subject={{ from, to }} onClose={report.close} />
+        </BottomSheet>
+      )}
+    </>
+  );
 
   if (result && fullTimetable.value) {
     return (
@@ -45,8 +59,8 @@ const TripListPage = ({ timetable, journey, onBack, onSwap }: TripListPageProps)
             backLabel="Sıradaki seferlere dön"
             onBack={fullTimetable.close}
           />
-          <FullTimetable {...result} onSelect={openTrip} />
-          {tripDetail}
+          <FullTimetable {...result} onSelect={openTrip} onReport={openReport} />
+          {panels}
         </div>
       </Screen>
     );
@@ -75,10 +89,11 @@ const TripListPage = ({ timetable, journey, onBack, onSwap }: TripListPageProps)
             {...result}
             hasSyncFailed={hasSyncFailed}
             onSelect={openTrip}
+            onReport={openReport}
             onShowTimetable={() => fullTimetable.open("open")}
           />
         )}
-        {tripDetail}
+        {panels}
       </div>
     </Screen>
   );

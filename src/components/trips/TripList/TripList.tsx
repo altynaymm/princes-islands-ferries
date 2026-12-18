@@ -10,9 +10,10 @@ type TripListProps = {
   dayGroup?: DayGroup;
   updatedAt: string | null;
   onSelect: (trip: Trip) => void;
+  onReport: () => void;
 };
 
-const TripList = ({ trips, dayGroup, updatedAt, onSelect }: TripListProps) => (
+const TripList = ({ trips, dayGroup, updatedAt, onSelect, onReport }: TripListProps) => (
   <section className={styles.list}>
     <ul className={styles.rows}>
       {trips.map((trip) => (
@@ -24,11 +25,16 @@ const TripList = ({ trips, dayGroup, updatedAt, onSelect }: TripListProps) => (
         />
       ))}
     </ul>
-    <div className={styles.footnote}>
-      {trips.some((trip) => trip.isArrivalEstimated) && (
-        <p>~ işaretli varış saatleri yaklaşıktır.</p>
-      )}
-      {updatedAt && <p>Tarife kontrolü: {formatDateTime(new Date(updatedAt))}</p>}
+    <div className={styles.footer}>
+      <div className={styles.footnote}>
+        {trips.some((trip) => trip.isArrivalEstimated) && (
+          <p>~ işaretli varış saatleri yaklaşıktır.</p>
+        )}
+        {updatedAt && <p>Tarife kontrolü: {formatDateTime(new Date(updatedAt))}</p>}
+      </div>
+      <button type="button" className={styles.report} onClick={onReport}>
+        Yanlış mı var? ›
+      </button>
     </div>
   </section>
 );

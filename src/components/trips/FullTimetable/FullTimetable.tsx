@@ -8,10 +8,11 @@ import styles from "./FullTimetable.module.scss";
 
 type FullTimetableProps = TripSearch & {
   onSelect: (trip: Trip) => void;
+  onReport: () => void;
 };
 
 // Saatten bağımsız, günün bütün seferleri. İçinde bulunduğumuz günün tarifesiyle açılır.
-const FullTimetable = ({ trips, updatedAt, onSelect }: FullTimetableProps) => {
+const FullTimetable = ({ trips, updatedAt, onSelect, onReport }: FullTimetableProps) => {
   const [dayGroup, setDayGroup] = useState(() => getDayGroup(getServiceTime(new Date()).runDay));
 
   return (
@@ -23,6 +24,7 @@ const FullTimetable = ({ trips, updatedAt, onSelect }: FullTimetableProps) => {
           dayGroup={dayGroup}
           updatedAt={updatedAt}
           onSelect={onSelect}
+          onReport={onReport}
         />
       </div>
     </>

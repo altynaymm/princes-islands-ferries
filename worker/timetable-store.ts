@@ -22,6 +22,12 @@ export class TimetableStore extends DurableObject<Env> {
     return (await this.ctx.storage.get<RefreshReport>('report')) ?? null;
   }
 
+  async getStations(): Promise<string[]> {
+    const routes = await this.loadLatest();
+    const stops = routes.flatMap(({ trips }) => trips.flatMap((trip) => trip.stops));
+    return [...new Set(stops.map(({ station }) => station))];
+  }
+
   // Aynı anda iki istek gelirse siteler iki kez okunmaz.
   refresh(): Promise<RefreshReport> {
     this.running ??= this.runRefresh().finally(() => {
@@ -31,13 +37,13 @@ export class TimetableStore extends DurableObject<Env> {
   }
 
   private async runRefresh(): Promise<RefreshReport> {
-    const { routes, report } = await refreshTimetable(SCHEDULE_SOURCES, await this.loadPrevious());
+    const { routes, report } = await refreshTimetable(SCHEDULE_SOURCES, await this.loadLatest());
     await this.ctx.storage.put({ [TIMETABLE_KEY]: JSON.stringify(routes), report });
     return report;
   }
 
   // Son okunan tarife ile uygulamayla yayınlanan tarifeden hangisi yeniyse.
-  private async loadPrevious(): Promise<TimetableRoute[]> {
+  private async loadLatest(): Promise<TimetableRoute[]> {
     const stored = await this.getTimetable();
     const bundled = await this.env.ASSETS.fetch('https://assets.local/timetable.json');
     return pickNewest(
