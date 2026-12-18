@@ -7,17 +7,12 @@ import styles from "./TripRow.module.scss";
 type TripRowProps = {
   trip: Trip;
   note: string | null;
-  isPast?: boolean;
   onSelect: (trip: Trip) => void;
 };
 
-const TripRow = ({ trip, note, isPast = false, onSelect }: TripRowProps) => (
+const TripRow = ({ trip, note, onSelect }: TripRowProps) => (
   <li>
-    <button
-      type="button"
-      className={`${styles.row} ${isPast ? styles.past : ""}`}
-      onClick={() => onSelect(trip)}
-    >
+    <button type="button" className={styles.row} onClick={() => onSelect(trip)}>
       <span className={styles.departure}>{trip.departureTime}</span>
       <span className={styles.info}>
         <span className={styles.line}>{trip.lineName}</span>
@@ -26,9 +21,7 @@ const TripRow = ({ trip, note, isPast = false, onSelect }: TripRowProps) => (
         <ProviderLogo provider={trip.provider} />
       </span>
       <span className={styles.arrival}>
-        <span className={styles.duration}>
-          {formatTripDuration(trip) ?? "—"}
-        </span>
+        <span className={styles.duration}>{formatTripDuration(trip) ?? "—"}</span>
         {trip.arrivalTime && <span className={styles.via}>{formatArrivalTime(trip)}</span>}
       </span>
     </button>

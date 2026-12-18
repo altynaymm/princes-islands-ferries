@@ -4,7 +4,7 @@ import styles from "./StationGroup.module.scss";
 type StationGroupProps = {
   region: Region;
   stations: string[];
-  selected: string;
+  selected: string | null;
   onSelect: (station: string) => void;
 };
 

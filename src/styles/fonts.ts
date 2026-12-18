@@ -1,6 +1,6 @@
 // Yazı tipleri internetsizken de gelsin diye uygulamanın içinde. latin-ext: ğ, ı, ş, İ.
-import "@fontsource/barlow-condensed/latin-700.css";
-import "@fontsource/barlow-condensed/latin-ext-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/plus-jakarta-sans/latin-ext-800.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";

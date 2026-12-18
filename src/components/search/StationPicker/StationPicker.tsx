@@ -12,7 +12,7 @@ import styles from "./StationPicker.module.scss";
 type StationPickerProps = {
   timetable: TimetableState;
   field: JourneyField;
-  selected: string;
+  selected: string | null;
   onSelect: (station: string) => void;
   onBack: () => void;
 };

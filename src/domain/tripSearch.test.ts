@@ -36,7 +36,7 @@ describe("searchTrips", () => {
     expect(searchTrips([route], TO_BUYUKADA).trips).toEqual([]);
   });
 
-  it("tekrar eden seferi bütün günleriyle bir kez gösterir, saate göre sıralar", () => {
+  it("tekrar eden seferi bütün günleriyle bir kez gösterir, gece seferini günün sonuna koyar", () => {
     const route = createRoute([
       createTrip("Bostancı 09:25, Büyükada 10:00"),
       createTrip("Bostancı 02:00, Büyükada 03:10", ["holiday"]),
@@ -44,8 +44,8 @@ describe("searchTrips", () => {
     ]);
 
     expect(searchTrips([route], TO_BUYUKADA).trips.map((trip) => [trip.departureTime, trip.runDays])).toEqual([
-      ["02:00", ["weekday", "saturday", "holiday"]],
       ["09:25", ["weekday"]],
+      ["02:00", ["weekday", "saturday", "holiday"]],
     ]);
   });
 

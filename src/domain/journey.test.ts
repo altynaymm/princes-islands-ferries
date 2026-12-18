@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { selectStation, swapJourney } from "./journey";
+import { EMPTY_JOURNEY, isComplete, selectStation, swapJourney } from "./journey";
 
 const journey = { from: "Bostancı", to: "Büyükada" };
 
@@ -14,6 +14,12 @@ describe("selectStation", () => {
 
   it("diğer uçtaki iskele seçilirse yönü değiştirir", () => {
     expect(selectStation(journey, "from", "Büyükada")).toEqual(swapJourney(journey));
+  });
+
+  it("boş aramayı adım adım doldurur", () => {
+    const halfway = selectStation(EMPTY_JOURNEY, "from", "Bostancı");
+    expect(isComplete(halfway)).toBe(false);
+    expect(isComplete(selectStation(halfway, "to", "Büyükada"))).toBe(true);
   });
 
   it("aynı iskele yeniden seçilirse bir şey değişmez", () => {

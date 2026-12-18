@@ -6,4 +6,10 @@
   background: var(--accent);
   color: var(--accent-ink);
   font: 700 17px $font-body;
+
+  &:disabled {
+    background: var(--pill);
+    color: var(--ink-soft);
+    cursor: default;
+  }
 }

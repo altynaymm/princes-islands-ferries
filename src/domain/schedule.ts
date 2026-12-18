@@ -1,37 +1,33 @@
-import { toMinutes } from "./time";
-import type { Provider, RunDay, Trip } from "./trip";
+import { getServiceTime, toServiceMinutes } from "./serviceDay";
+import { MINUTES_IN_DAY } from "./time";
+import type { Trip } from "./trip";
 
-export type DaySchedule = {
-  past: Trip[];
-  next: Trip | null;
-  upcoming: Trip[];
+export type UpcomingTrip = {
+  trip: Trip;
+  waitMinutes: number;
 };
 
-type CurrentTime = {
-  runDay: RunDay;
-  minutes: number;
-};
-
-const runsOn = (trip: Trip, runDay: RunDay): boolean => trip.runDays.includes(runDay);
-
-export const filterByProvider = (trips: Trip[], provider: Provider | null): Trip[] =>
-  provider === null ? trips : trips.filter((trip) => trip.provider === provider);
-
-export const getProviders = (trips: Trip[]): Provider[] => [
-  ...new Set(trips.map((trip) => trip.provider)),
-];
-
-export const getFirstTrip = (trips: Trip[], runDay: RunDay): Trip | null =>
-  trips.find((trip) => runsOn(trip, runDay)) ?? null;
+// Bazı hatlar her gün çalışmaz; bayram tatiliyle birlikte ara bir haftayı geçebilir.
+const DAYS_TO_SEARCH = 14;
 
 // Seferler kalkış saatine göre sıralı gelir.
-export const splitByTime = (trips: Trip[], { runDay, minutes }: CurrentTime): DaySchedule => {
-  const hasDeparted = (trip: Trip) =>
-    runsOn(trip, runDay) && toMinutes(trip.departureTime) < minutes;
+const getTripsOfDay = (trips: Trip[], date: Date, daysAhead: number): UpcomingTrip[] => {
+  const { runDay, minutes } = getServiceTime(date, daysAhead);
 
-  const past = trips.filter(hasDeparted);
-  const remaining = trips.filter((trip) => !hasDeparted(trip));
-  const next = getFirstTrip(remaining, runDay);
+  return trips
+    .filter((trip) => trip.runDays.includes(runDay))
+    .map((trip) => ({ trip, waitMinutes: toServiceMinutes(trip.departureTime) - minutes }))
+    .filter(({ waitMinutes }) => waitMinutes >= 0);
+};
 
-  return { past, next, upcoming: remaining.filter((trip) => trip !== next) };
+// Sıradaki seferden başlayıp ertesi gün aynı saate kadar bir tur döner.
+// Her gün kendi tarifesiyle eklenir: cumartesi gecesinden sonra pazar seferleri gelir.
+export const getUpcomingTrips = (trips: Trip[], date: Date): UpcomingTrip[] => {
+  const upcoming = Array.from({ length: DAYS_TO_SEARCH }, (_, day) =>
+    getTripsOfDay(trips, date, day),
+  ).flat();
+
+  return upcoming.filter(
+    ({ waitMinutes }) => waitMinutes < upcoming[0].waitMinutes + MINUTES_IN_DAY,
+  );
 };

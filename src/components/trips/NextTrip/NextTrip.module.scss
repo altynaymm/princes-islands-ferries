@@ -1,9 +1,14 @@
 .nextTrip {
   @include button-reset;
-  width: 100%;
-  text-align: left;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--highlight);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 14%);
+  text-align: left;
 }
 
 .heading {
@@ -31,7 +36,8 @@
 }
 
 .time {
-  font: 700 64px / 0.95 $font-heading;
+  font: 800 54px / 1.1 $font-heading;
+  letter-spacing: -0.03em;
 }
 
 .line {

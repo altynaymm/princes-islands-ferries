@@ -1,14 +1,7 @@
-import type { DayGroup } from "@/domain/dayGroup";
+import { DAY_GROUPS, type DayGroup } from "@/domain/dayGroup";
 import styles from "./DayTabs.module.scss";
 
-type DayOption = {
-  group: DayGroup;
-  isToday: boolean;
-  tripCount: number;
-};
-
 type DayTabsProps = {
-  options: DayOption[];
   selected: DayGroup;
   onSelect: (group: DayGroup) => void;
 };
@@ -18,9 +11,9 @@ const LABELS: Record<DayGroup, string> = {
   holidays: "Pazar + tatil",
 };
 
-const DayTabs = ({ options, selected, onSelect }: DayTabsProps) => (
+const DayTabs = ({ selected, onSelect }: DayTabsProps) => (
   <div className={styles.tabs}>
-    {options.map(({ group, isToday, tripCount }) => (
+    {DAY_GROUPS.map((group) => (
       <button
         key={group}
         type="button"
@@ -28,11 +21,7 @@ const DayTabs = ({ options, selected, onSelect }: DayTabsProps) => (
         aria-pressed={group === selected}
         onClick={() => onSelect(group)}
       >
-        <span className={styles.label}>{LABELS[group]}</span>
-        <span className={styles.count}>
-          {isToday && "Bugün · "}
-          {tripCount} sefer
-        </span>
+        {LABELS[group]}
       </button>
     ))}
   </div>
