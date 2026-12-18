@@ -3,6 +3,7 @@ import Screen from "@/components/layout/Screen/Screen";
 import RecentJourneys from "@/components/search/RecentJourneys/RecentJourneys";
 import SearchForm from "@/components/search/SearchForm/SearchForm";
 import StationPicker from "@/components/search/StationPicker/StationPicker";
+import { clearUnreachable } from "@/domain/destinations";
 import { selectStation, swapJourney, type Journey, type JourneyDraft } from "@/domain/journey";
 import { useOverlay } from "@/hooks/useOverlay";
 import type { TimetableState } from "@/hooks/useTimetable";
@@ -16,7 +17,10 @@ type HomeProps = {
 };
 
 const Home = ({ timetable, draft, onChange, onSearch }: HomeProps) => {
+  const { routes } = timetable;
   const picker = useOverlay("picker");
+  const changeDraft = (next: JourneyDraft) =>
+    onChange(routes ? clearUnreachable(next, routes) : next);
 
   if (picker.value === "from" || picker.value === "to") {
     const field = picker.value;
@@ -26,9 +30,9 @@ const Home = ({ timetable, draft, onChange, onSearch }: HomeProps) => {
         <StationPicker
           timetable={timetable}
           field={field}
-          selected={draft[field]}
+          draft={draft}
           onSelect={(station) => {
-            onChange(selectStation(draft, field, station));
+            changeDraft(selectStation(draft, field, station));
             picker.close();
           }}
           onBack={picker.close}
@@ -45,10 +49,10 @@ const Home = ({ timetable, draft, onChange, onSearch }: HomeProps) => {
           <SearchForm
             draft={draft}
             onPick={picker.open}
-            onSwap={() => onChange(swapJourney(draft))}
+            onSwap={() => changeDraft(swapJourney(draft))}
             onSearch={onSearch}
           />
-          <RecentJourneys routes={timetable.routes} onSelect={onSearch} />
+          <RecentJourneys routes={routes} onSelect={onSearch} />
           <InstallHint />
         </div>
       </div>

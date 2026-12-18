@@ -67,7 +67,7 @@ const TripListPage = ({ timetable, journey, onBack, onSwap }: TripListPageProps)
         />
         {!result && <TimetableStatus hasSyncFailed={hasSyncFailed} onRetry={retry} />}
         {result?.trips.length === 0 && (
-          <StatusMessage text="Bu iki iskele arasında doğrudan sefer yok." />
+          <StatusMessage text="Bu iki iskele arasında sefer yok." />
         )}
         {result && result.trips.length > 0 && (
           <Schedule
