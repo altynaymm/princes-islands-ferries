@@ -2592,7 +2592,7 @@
   "provider": "sehirhatlari",
   "routeId": "adalar-besiktas",
   "lineName": "Adalar – Beşiktaş",
-  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "updatedAt": "2026-12-17T17:38:00.000Z",
   "trips": [
    {
     "runDays": [
@@ -2646,10 +2646,14 @@
      },
      {
       "station": "Kınalıada",
-      "time": "12:30"
+      "time": "11:55"
      },
      {
       "station": "Kadıköy",
+      "time": "12:30"
+     },
+     {
+      "station": "Beşiktaş",
       "time": "13:00"
      }
     ]
@@ -2670,10 +2674,18 @@
      },
      {
       "station": "Burgazada",
-      "time": "17:00"
+      "time": "16:10"
      },
      {
       "station": "Kınalıada",
+      "time": "16:25"
+     },
+     {
+      "station": "Kadıköy",
+      "time": "17:00"
+     },
+     {
+      "station": "Beşiktaş",
       "time": "17:30"
      }
     ]
@@ -2690,18 +2702,22 @@
      },
      {
       "station": "Heybeliada",
-      "time": "18:30"
+      "time": "18:15"
      },
      {
       "station": "Burgazada",
-      "time": "18:45"
+      "time": "18:30"
      },
      {
       "station": "Kınalıada",
-      "time": "19:20"
+      "time": "18:45"
      },
      {
       "station": "Kadıköy",
+      "time": "19:20"
+     },
+     {
+      "station": "Beşiktaş",
       "time": "19:50"
      }
     ]
@@ -2721,11 +2737,19 @@
      },
      {
       "station": "Burgazada",
-      "time": "09:20"
+      "time": "09:05"
      },
      {
       "station": "Kınalıada",
+      "time": "09:20"
+     },
+     {
+      "station": "Kadıköy",
       "time": "09:55"
+     },
+     {
+      "station": "Beşiktaş",
+      "time": "10:25"
      }
     ]
    },
@@ -2825,8 +2849,7 @@
    {
     "runDays": [
      "weekday",
-     "saturday",
-     "holiday"
+     "saturday"
     ],
     "stops": [
      {
@@ -2854,8 +2877,7 @@
    {
     "runDays": [
      "weekday",
-     "saturday",
-     "holiday"
+     "saturday"
     ],
     "stops": [
      {
@@ -2883,8 +2905,7 @@
    {
     "runDays": [
      "weekday",
-     "saturday",
-     "holiday"
+     "saturday"
     ],
     "stops": [
      {
@@ -2912,8 +2933,7 @@
    {
     "runDays": [
      "weekday",
-     "saturday",
-     "holiday"
+     "saturday"
     ],
     "stops": [
      {
@@ -2940,8 +2960,6 @@
    },
    {
     "runDays": [
-     "weekday",
-     "saturday",
      "holiday"
     ],
     "stops": [
@@ -2969,8 +2987,6 @@
    },
    {
     "runDays": [
-     "weekday",
-     "saturday",
      "holiday"
     ],
     "stops": [
@@ -2998,8 +3014,6 @@
    },
    {
     "runDays": [
-     "weekday",
-     "saturday",
      "holiday"
     ],
     "stops": [
@@ -3027,8 +3041,6 @@
    },
    {
     "runDays": [
-     "weekday",
-     "saturday",
      "holiday"
     ],
     "stops": [
@@ -3130,7 +3142,7 @@
   "provider": "sehirhatlari",
   "routeId": "maltepe-adalar",
   "lineName": "Maltepe – Adalar",
-  "updatedAt": "2026-12-17T16:17:00.835Z",
+  "updatedAt": "2026-12-17T17:38:00.000Z",
   "trips": [
    {
     "runDays": [
@@ -3659,10 +3671,14 @@
     "stops": [
      {
       "station": "Heybeliada",
-      "time": "16:25"
+      "time": "16:10"
      },
      {
       "station": "Büyükada",
+      "time": "16:25"
+     },
+     {
+      "station": "Maltepe",
       "time": "16:45"
      }
     ]

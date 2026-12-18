@@ -1,17 +1,17 @@
-import { CheerioAPI } from "cheerio";
+import type { CheerioAPI } from 'cheerio';
 import type { AnyNode } from 'domhandler';
+import extractDays from './extract-days';
+import extractScheduleRows from './extract-schedule-rows';
+import extractStationNames from './extract-station-names';
 
-import extractStationNames from "./extract-station-names";
-import extractScheduleRows from "./extract-schedule-rows";
+const getTableMeta = ($: CheerioAPI, table: AnyNode) => {
+    const tbody = $(table).find('tbody');
 
-const getTableMeta = ($: CheerioAPI, tableName: AnyNode) => {
-
-    const tbody = $(tableName).find('tbody')
-    const stations= extractStationNames($, tbody)
-    const timeRows = extractScheduleRows($, tbody)
-    const days = tbody.find('.table-head span b').first().text().trim();
-
-    return { days, timeRows, stations }
-}
+    return {
+        days: extractDays(tbody),
+        stations: extractStationNames($, tbody),
+        timeRows: extractScheduleRows($, tbody),
+    };
+};
 
 export default getTableMeta;
