@@ -47,3 +47,22 @@ test('Şehir Hatları: Sedef Adası seferlerinin yönü doğru', () => {
     const evening = loadSehir('buyukada-sedef').filter(({ stops }) => stops[0].time === '19:45');
     assert.deepEqual(evening.map(({ stops }) => stops[0].station), ['Büyükada', 'Büyükada']);
 });
+
+test('Şehir Hatları: <span> olmadan yazılmış saatleri atlamaz', () => {
+    const trip = loadSehir('adalar-besiktas').find(({ stops }) => stops[0].time === '08:35');
+
+    assert.deepEqual(trip?.runDays, ['holiday']);
+    assert.deepEqual(
+        trip?.stops.map(({ station, time }) => `${station} ${time}`),
+        ['Büyükada 08:35', 'Heybeliada 08:50', 'Burgazada 09:05', 'Kınalıada 09:20', 'Kadıköy 09:55', 'Beşiktaş 10:25'],
+    );
+});
+
+test('Şehir Hatları: <span> olmadan yazılmış gün başlığını okur', () => {
+    const fromBesiktas = loadSehir('adalar-besiktas').filter(({ stops }) => stops[0].station === 'Beşiktaş');
+
+    assert.deepEqual(
+        fromBesiktas.filter(({ runDays }) => runDays.includes('holiday')).map(({ stops }) => stops[0].time),
+        ['08:10', '13:00', '15:15', '18:15'],
+    );
+});
