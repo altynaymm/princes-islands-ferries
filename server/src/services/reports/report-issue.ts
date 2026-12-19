@@ -1,10 +1,6 @@
+import type { IssueDraft } from '../../types/issue';
 import type { StoredReport } from '../../types/report';
 import { describeReport } from './describe-report';
-
-export type ReportIssue = {
-    title: string;
-    body: string;
-};
 
 const LAST_REPORT = /<!-- son-bildirim: (\d+) -->/;
 
@@ -16,7 +12,7 @@ const summarize = (reports: StoredReport[]): string[] => {
 };
 
 // Son bildirimin numarası kaydın içinde görünmeden durur; sonraki çalışma kaldığı yeri oradan bulur.
-export const createReportIssue = (reports: StoredReport[]): ReportIssue => {
+export const createReportIssue = (reports: StoredReport[]): IssueDraft => {
     const problems = summarize(reports);
     const lastId = Math.max(...reports.map(({ id }) => id));
 

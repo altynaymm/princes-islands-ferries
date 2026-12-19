@@ -1,30 +1,25 @@
 name: Tarife kontrolü
 
-# Yayındaki tarifeye bakar. Görev başarısız olunca GitHub e-posta gönderir.
+# Yayındaki tarifeye bakar. Yenilenemeyen taşıyıcı için GitHub'da kayıt açar, düzelince kapatır.
 on:
   schedule:
     # UTC. İstanbul saatiyle her gün 08:41.
     - cron: '41 5 * * *'
   workflow_dispatch:
-    inputs:
-      send_test:
-        description: Deneme e-postası gönder (görev bilerek başarısız olur)
-        type: boolean
-        default: false
 
 permissions:
   contents: read
+  issues: write
+
+# Aynı sorun için iki kayıt açılmasın.
+concurrency:
+  group: check-timetable
 
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Deneme bildirimi
-        if: inputs.send_test
-        run: |
-          echo "::error::Bu bir deneme. Tarifede sorun yok."
-          exit 1
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -35,3 +30,4 @@ jobs:
       - run: npm run check --prefix server
         env:
           SITE_URL: https://adalar-vapur.altynaymm0.workers.dev
+          GITHUB_TOKEN: ${{ github.token }}
