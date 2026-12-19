@@ -1,13 +1,16 @@
 import { fetchSiteJson } from '../services/fetch-site-json';
-import { fetchLastIssueBody, openIssue } from '../services/reports/github-issues';
+import { fetchIssues, openIssue } from '../services/github/issues';
 import { createReportIssue, readLastReportId } from '../services/reports/report-issue';
 import type { StoredReport } from '../types/report';
 
+const LABEL = 'tarife-bildirimi';
+
 // Yolcuların yeni bildirimlerini tek bir GitHub kaydında toplar.
 const main = async (): Promise<void> => {
-    const lastId = readLastReportId(await fetchLastIssueBody());
+    const [lastIssue] = await fetchIssues(LABEL, 'all');
+    const lastId = readLastReportId(lastIssue?.body);
     const reports = await fetchSiteJson<StoredReport[]>(`/reports.json?after=${lastId}`);
-    if (reports.length > 0) await openIssue(createReportIssue(reports));
+    if (reports.length > 0) await openIssue(LABEL, createReportIssue(reports));
     console.log(`Yeni bildirim: ${reports.length}`);
 };
 

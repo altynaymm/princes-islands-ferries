@@ -10,7 +10,7 @@
 
 Bir site okunamazsa o hattın eski saatleri yayında kalır. Son yenilemenin sonucu `/status.json` adresinde görünür.
 
-GitHub her sabah 08:41'de yayındaki tarifeye bakar. Bir hat 24 saatten uzun süredir yenilenemiyorsa **Tarife kontrolü** görevi başarısız olur ve GitHub e-posta gönderir. Nedeni görevin sayfasında yazar.
+GitHub her sabah 08:41'de yayındaki tarifeye bakar (**Tarife kontrolü**). Bir taşıyıcı 24 saatten uzun süredir okunamıyorsa tek bir kayıt açıp depo sahibine atar, GitHub da ona e-posta gönderir. Kayıt açıkken aynı taşıyıcı için yeni e-posta gelmez; tarife yeniden okununca kayıt kendiliğinden kapanır.
 
 Yolcular yanlış saati uygulamadan bildirebilir ("Saat yanlış mı?"). Bildirim tarifeyi değiştirmez: Worker saklar, **Yolcu bildirimleri** görevi her saat yenilerini bir GitHub kaydında toplayıp depo sahibine atar, GitHub da ona e-posta gönderir. Düzeltme bitince kaydı kapat ama silme: görev kaldığı yeri son kayıttan bulur. Bildirimlerde ad, adres ya da serbest metin yoktur; liste `/reports.json` adresinde görünür.
 
