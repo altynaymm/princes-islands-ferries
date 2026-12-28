@@ -18,28 +18,28 @@ Yolcular yanlış saati uygulamadan bildirebilir ("Saat yanlış mı?"). Bildiri
 
 ## Şehir Hatları tarifesi Raspberry Pi'den
 
-Şehir Hatları'nın sitesi Cloudflare'in arkasında ve Türkiye dışından gelen istekleri reddediyor (403). Worker yurt dışında çalıştığı için bu siteyi okuyamıyor. Şehir Hatları'nı bu yüzden evdeki Raspberry Pi okuyor: her gece 04:30'da 6 sayfayı sırayla, aynı okuyucu ve kontrollerle okur, tarifeyi `POST /ingest/sehirhatlari` adresine gizli bir anahtarla gönderir. Site reddederse okumayı hemen bırakır ve tekrar denemez. Worker veriyi yeniden kontrol eder ve yalnızca bilinen hatları kabul eder. Pi kapalıysa eski saatler kalır; bir gece okunamazsa ertesi sabah Tarife kontrolü kayıt açar. Son gönderim `/status.json` içinde `ingest` altında görünür.
+Şehir Hatları'nın sitesi Cloudflare'in arkasında ve Türkiye dışından gelen istekleri reddediyor (403). Worker yurt dışında çalıştığı için bu siteyi okuyamıyor. Şehir Hatları'nı bu yüzden evdeki Raspberry Pi okuyor: her gece (Pi saatiyle 01:30, İstanbul'da 04:30 ya da yazın 05:30) 6 sayfayı sırayla, aynı okuyucu ve kontrollerle okur, tarifeyi `POST /ingest/sehirhatlari` adresine gizli bir anahtarla gönderir. Site reddederse okumayı hemen bırakır ve tekrar denemez. Worker veriyi yeniden kontrol eder ve yalnızca bilinen hatları kabul eder. Pi kapalıysa eski saatler kalır; bir gece okunamazsa ertesi sabah Tarife kontrolü kayıt açar. Son gönderim `/status.json` içinde `ingest` altında görünür.
 
 Kurulum (bir kez, Raspberry Pi 4, Raspberry Pi OS):
 
 1. Anahtar üret ve Worker'a ekle (Mac'te, depo klasöründe): `openssl rand -hex 32` çıktısını kopyala, sonra `npx wrangler secret put INGEST_TOKEN` ile yapıştır.
 2. Pi'ye bağlan: `ssh altynay@raspberrypi.local`
-3. Saat dilimini ayarla: `sudo timedatectl set-timezone Europe/Istanbul`
-4. Node 22 kur ve depoyu indir:
+3. Node 22'yi `sudo` gerektirmeden kur ve depoyu indir:
    ```bash
-   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-   sudo apt-get install -y nodejs git
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+   source ~/.bashrc
+   nvm install 22
    git clone https://github.com/altynaymm/princes-islands-ferries.git
    cd princes-islands-ferries && npm ci --prefix server
    ```
-5. Anahtarı Pi'de depo dışındaki bir dosyaya yaz:
+4. Anahtarı Pi'de depo dışındaki bir dosyaya yaz:
    ```bash
    mkdir -p ~/.config
    printf 'SITE_URL=https://adalar-vapur.altynaymm0.workers.dev\nINGEST_TOKEN=<anahtar>\n' > ~/.config/adalar-vapur.env
    chmod 600 ~/.config/adalar-vapur.env
    ```
-6. Elle bir kez dene: `npm run push:sehir-hatlari --prefix server`
-7. Zamanlanmış görevi kur: `server/raspberry/install.sh`. Kaldırmak için `server/raspberry/uninstall.sh`. Kayıtlar `~/adalar-vapur.log` dosyasında.
+5. Elle bir kez dene: `npm run push:sehir-hatlari --prefix server`
+6. Zamanlanmış görevi kur: `server/raspberry/install.sh`. Kaldırmak için `server/raspberry/uninstall.sh`. Kayıtlar `~/adalar-vapur.log` dosyasında.
 
 Kod güncellenince Pi'de: `cd ~/princes-islands-ferries && git pull && npm ci --prefix server`.
 
