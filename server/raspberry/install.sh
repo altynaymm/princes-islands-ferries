@@ -13,17 +13,12 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
-# cron saatleri cihazın saat dilimine göre çalışır.
-if [[ "$(timedatectl show -p Timezone --value)" != "Europe/Istanbul" ]]; then
-  echo "Saat dilimi İstanbul değil. Önce: sudo timedatectl set-timezone Europe/Istanbul" >&2
-  exit 1
-fi
-
 NPM="$(command -v npm)"
 NODE_DIR="$(dirname "$(command -v node)")"
 
-# Gece, sitede az kişi varken: her gün 04:30.
-JOB="30 4 * * * cd '$SERVER_DIR' && PATH='$NODE_DIR:/usr/bin:/bin' '$NPM' run --silent push:sehir-hatlari >> '$LOG' 2>&1 $TAG"
+# Gece, sitede az kişi varken. Saat Pi'nin saat dilimine göre: Europe/London'da 01:30,
+# yani İstanbul'da kışın 04:30, yazın 05:30. Tam saat önemli değil, sabahki kontrolden (08:41) önce olsun yeter.
+JOB="30 1 * * * cd '$SERVER_DIR' && PATH='$NODE_DIR:/usr/bin:/bin' '$NPM' run --silent push:sehir-hatlari >> '$LOG' 2>&1 $TAG"
 
 { crontab -l 2>/dev/null | grep -v "$TAG" || true; echo "$JOB"; } | crontab -
-echo "Kuruldu: her gün 04:30. Kayıtlar: $LOG"
+echo "Kuruldu: her gün 01:30 (Pi saatiyle). Kayıtlar: $LOG"
