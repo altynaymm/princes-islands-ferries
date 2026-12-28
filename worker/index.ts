@@ -1,4 +1,5 @@
 import type { Env } from './env';
+import { handleIngest } from './ingest-api';
 import { handleReports } from './reports-api';
 import { respondWithJson } from './respond-with-json';
 import { getTimetableStore } from './stores';
@@ -16,10 +17,11 @@ const getTimetable = async (request: Request, env: Env, ctx: ExecutionContext): 
   return env.ASSETS.fetch(request);
 };
 
-// Son yenilemenin sonucu: hangi hatlar değişti, hangi siteler okunamadı.
+// Son yenilemenin sonucu: hangi hatlar değişti, hangi siteler okunamadı; ingest: Türkiye'den son gönderim.
 const getStatus = async (env: Env): Promise<Response> => {
-  const report = await getTimetableStore(env).getReport();
-  return respondWithJson(JSON.stringify(report ?? { status: 'Henüz yenilenmedi.' }, null, 2));
+  const store = getTimetableStore(env);
+  const [report, ingest] = await Promise.all([store.getReport(), store.getIngestReport()]);
+  return respondWithJson(JSON.stringify({ ...(report ?? { status: 'Henüz yenilenmedi.' }), ingest }, null, 2));
 };
 
 export default {
@@ -28,6 +30,7 @@ export default {
     if (pathname === '/timetable.json') return getTimetable(request, env, ctx);
     if (pathname === '/status.json') return getStatus(env);
     if (pathname === '/reports.json') return handleReports(request, env);
+    if (pathname === '/ingest/sehirhatlari') return handleIngest(request, env);
     return env.ASSETS.fetch(request);
   },
 

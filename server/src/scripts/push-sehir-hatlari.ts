@@ -1,0 +1,55 @@
+import type { ScheduleSource } from '../types/schedule-source';
+import type { NormalizedSchedule } from '../types/normalize-schedule';
+import { HttpError } from '../services/http/fetch-page';
+import { sehirHatlariSources } from '../services/sehir-hatlari/source';
+import { assertValidSchedule } from '../services/validate-schedule';
+
+type Failure = { id: string; error: string };
+
+// Site reddettiyse ya da yanıt vermediyse üst üste istek göndermeyiz.
+const isRefusal = (error: unknown): boolean =>
+    error instanceof HttpError || (error instanceof Error && error.name === 'TimeoutError');
+
+// Sayfaları sırayla okur. Sayfası bozuk hat atlanır, site reddederse okuma durur.
+const loadPages = async (sources: ScheduleSource[]) => {
+    const schedules: NormalizedSchedule[] = [];
+    const failed: Failure[] = [];
+
+    for (const { id, load } of sources) {
+        try {
+            const loaded = await load();
+            loaded.forEach(assertValidSchedule);
+            schedules.push(...loaded);
+        } catch (error) {
+            failed.push({ id, error: error instanceof Error ? error.message : String(error) });
+            if (isRefusal(error)) break;
+        }
+    }
+    return { schedules, failed };
+};
+
+const send = async (schedules: NormalizedSchedule[]): Promise<void> => {
+    const response = await fetch(new URL('/ingest/sehirhatlari', process.env.SITE_URL), {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.INGEST_TOKEN}` },
+        body: JSON.stringify({ schedules }),
+    });
+    if (!response.ok) throw new Error(`Worker ${response.status} döndürdü: ${await response.text()}`);
+};
+
+// Şehir Hatları yurt dışından gelen istekleri reddediyor, Cloudflare'deki Worker okuyamıyor.
+// Bu betik evdeki Raspberry Pi'de günde bir kez çalışır, sayfaları okur ve tarifeyi Worker'a gönderir.
+const main = async (): Promise<void> => {
+    const { schedules, failed } = await loadPages(sehirHatlariSources);
+    failed.forEach(({ id, error }) => console.error(`Okunamadı: ${id} (${error})`));
+    if (schedules.length > 0) await send(schedules);
+
+    const sent = schedules.map(({ routeId }) => routeId).join(', ') || 'yok';
+    console.log(`${new Date().toISOString()} gönderilen: ${sent}`);
+    if (failed.length > 0) process.exitCode = 1;
+};
+
+main().catch((error) => {
+    console.error(`${new Date().toISOString()} ${error.message}`);
+    process.exitCode = 1;
+});
