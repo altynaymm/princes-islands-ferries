@@ -5,7 +5,7 @@ import { parseIngest } from '../services/ingest/parse-ingest';
 const createSchedule = (changes: object = {}) => ({
     provider: 'sehirhatlari',
     routeId: 'maltepe-adalar',
-    days: [{ type: 'weekday', label: 'Hafta içi', trips: [{ stops: [{ station: 'Maltepe', time: '09:15' }, { station: 'Büyükada', time: '09:35' }] }] }],
+    days: [{ label: 'Hafta içi', trips: [{ stops: [{ station: 'Maltepe', time: '09:15' }, { station: 'Büyükada', time: '09:35' }] }] }],
     ...changes,
 });
 
@@ -21,7 +21,7 @@ test('başka taşıyıcıyı, bilinmeyen hattı, boş ya da bozuk tarifeyi redde
         { schedules: [createSchedule({ provider: 'mavimarmara' })] },
         { schedules: [createSchedule({ routeId: 'baska-hat' })] },
         { schedules: [createSchedule({ days: [] })] },
-        { schedules: [createSchedule({ days: [{ type: 'weekday', label: 'x', trips: [{ stops: [{ station: 'A', time: '25:00' }, { station: 'B', time: '09:00' }] }] }] })] },
+        { schedules: [createSchedule({ days: [{ label: 'x', trips: [{ stops: [{ station: 'A', time: '25:00' }, { station: 'B', time: '09:00' }] }] }] })] },
         { schedules: [createSchedule(), createSchedule()] },
     ];
     invalid.forEach((input) => assert.throws(() => parseIngest(input)));

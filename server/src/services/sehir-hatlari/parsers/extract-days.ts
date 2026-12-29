@@ -1,13 +1,13 @@
 import type { Cheerio } from 'cheerio';
 import type { Element } from 'domhandler';
+import { readDayLabel } from '../../run-days';
+import readText from './read-text';
 
-const KNOWN_DAYS = /her gün|hafta içi|hafta sonu|cumartesi|pazar/;
-
-// Gün başlığı okunamazsa seferler yanlışlıkla her güne yazılır; hattı hatalı saymak daha güvenli.
+// If the day header can't be read, the trips would end up on every day; failing the line is safer.
 const extractDays = (tbody: Cheerio<Element>): string => {
-    const days = tbody.find('.table-head').first().text().replace(/\s+/g, ' ').trim();
-    if (!KNOWN_DAYS.test(days.toLocaleLowerCase('tr'))) throw new Error(`Unknown days: "${days}"`);
-    return days;
+    const label = readText(tbody.find('.table-head').first());
+    if (readDayLabel(label).length === 0) throw new Error(`Unknown days: "${label}"`);
+    return label;
 };
 
 export default extractDays;

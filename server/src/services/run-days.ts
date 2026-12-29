@@ -1,5 +1,4 @@
-// 'holiday' = воскресенье и официальные праздники: перевозчики всегда
-// публикуют для них одно и то же расписание.
+// 'holiday' = Sundays and official holidays: carriers always publish one timetable for both.
 export type RunDay = 'weekday' | 'saturday' | 'holiday';
 
 export const RUN_DAYS: readonly RunDay[] = ['weekday', 'saturday', 'holiday'];
@@ -10,31 +9,31 @@ type RunDaysInput = {
     isSpecial: boolean;
 };
 
-const daysFromLabel = (label = ''): RunDay[] => {
+const DAY_WORDS: [word: string, days: readonly RunDay[]][] = [
+    ['her gün', RUN_DAYS],
+    ['hafta içi', ['weekday']],
+    ['hafta sonu', ['saturday', 'holiday']],
+    ['cumartesi', ['saturday']],
+    ['pazar', ['holiday']],
+    ['tatil', ['holiday']],
+];
+
+// "Hafta içi ve Cumartesi günleri" → ['weekday', 'saturday']. An unknown label gives [].
+export const readDayLabel = (label: string): RunDay[] => {
     const l = label.toLocaleLowerCase('tr');
-
-    if (l.includes('her gün')) return [...RUN_DAYS];
-
-    const days = new Set<RunDay>();
-    if (l.includes('hafta içi')) days.add('weekday');
-    if (l.includes('cumartesi')) days.add('saturday');
-    if (l.includes('pazar') || l.includes('tatil')) days.add('holiday');
-    if (l.includes('hafta sonu')) {
-        days.add('saturday');
-        days.add('holiday');
-    }
-
-    return days.size > 0 ? RUN_DAYS.filter((day) => days.has(day)) : [...RUN_DAYS];
+    const days = new Set(DAY_WORDS.filter(([word]) => l.includes(word)).flatMap(([, days]) => days));
+    return RUN_DAYS.filter((day) => days.has(day));
 };
 
-// Звёздочка в расписании значит "рейс НЕ выполняется":
-// Şehir Hatları и Mavi Marmara — по воскресеньям и праздникам,
-// Prens Tur — ещё и по субботам ("hafta sonları ve tatil günleri yapılmaz").
+// A star means the trip does NOT run on some days:
+// Şehir Hatları and Mavi Marmara on Sundays and holidays,
+// Prens Tur on Saturdays too ("hafta sonları ve tatil günleri yapılmaz").
 const excludedByStar = (provider: string): RunDay[] =>
     provider === 'prens-tur' ? ['saturday', 'holiday'] : ['holiday'];
 
-export const getRunDays = ({ provider, dayLabel, isSpecial }: RunDaysInput): RunDay[] => {
-    const days = daysFromLabel(dayLabel);
+export const getRunDays = ({ provider, dayLabel = '', isSpecial }: RunDaysInput): RunDay[] => {
+    const labelled = readDayLabel(dayLabel);
+    const days = labelled.length > 0 ? labelled : [...RUN_DAYS];
     if (!isSpecial) return days;
 
     const excluded = excludedByStar(provider);

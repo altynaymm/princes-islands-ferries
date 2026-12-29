@@ -1,59 +1,22 @@
-
-import { NormalizedSchedule, Trip } from "../../../types/normalize-schedule";
-import parseSehirHatlariPage from "../parsers/parse-schedule";
-
-type ParsedSehirHatlari = ReturnType<typeof parseSehirHatlariPage>
+import type { NormalizedSchedule, Trip } from '../../../types/normalize-schedule';
+import type { ParsedTrip } from '../parsers/build-trips';
+import type parseSehirHatlariPage from '../parsers/parse-page';
 
 type NormalizeSehirHatlariInput = {
-  routeId: string;
-  parsed: ParsedSehirHatlari;
+    routeId: string;
+    parsed: ReturnType<typeof parseSehirHatlariPage>;
 };
 
-interface InputStop {
-  station: string;
-  time: string | null;
-}
+// The site writes the star into the time cell, "06:45 *": the trip doesn't run on Sundays and holidays.
+const STAR = / \*$/;
 
-interface InputTrip {
-  stops: InputStop[];
-  isSpecial?: boolean;
-}
-
-
-const mapDayType = (
-  label: string
-): 'everyday' | 'weekday' | 'weekend' | 'custom' => {
-  const l = label.toLocaleLowerCase('tr');
-
-  if (l.includes('hafta içi')) return 'weekday';
-  if (l.includes('pazar')) return 'weekend';
-  if (l.includes('her gün')) return 'everyday';
-
-  return 'custom';
-};
-
-
-const normalizeStops = (stops: InputStop[]): Trip['stops'] =>
-  stops.map(({ station, time }) => ({
-    station,
-    time: time ?? null,
-  }));
-
-const normalizeTrips = (trips: InputTrip[]): Trip[] =>
-  trips.map(trip => ({
-    stops: normalizeStops(trip.stops),
-    isSpecial: trip.isSpecial ?? false, // undefined yerine false
-  }));
-
-export const normalizeSehirHatlari = (
-  input: NormalizeSehirHatlariInput
-): NormalizedSchedule => ({
-  provider: 'sehirhatlari',
-  routeId: input.routeId,
-  days: input.parsed.map(dayBlock => ({
-    type: mapDayType(dayBlock.days),
-    label: dayBlock.days,
-    trips: normalizeTrips(dayBlock.trips),
-  })),
+const normalizeTrip = ({ stops }: ParsedTrip): Trip => ({
+    isSpecial: stops.some(({ time }) => time !== null && STAR.test(time)),
+    stops: stops.map(({ station, time }) => ({ station, time: time === null ? null : time.replace(STAR, '') })),
 });
 
+export const normalizeSehirHatlari = ({ routeId, parsed }: NormalizeSehirHatlariInput): NormalizedSchedule => ({
+    provider: 'sehirhatlari',
+    routeId,
+    days: parsed.map(({ label, trips }) => ({ label, trips: trips.map(normalizeTrip) })),
+});

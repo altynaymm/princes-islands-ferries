@@ -9,7 +9,7 @@ const createSchedule = (routeId: string, stops: Trip['stops'] = [
 ]): NormalizedSchedule => ({
     provider: 'sehirhatlari',
     routeId,
-    days: [{ type: 'everyday', label: 'Her gün', trips: [{ stops }] }],
+    days: [{ label: 'Her gün', trips: [{ stops }] }],
 });
 
 test('bir kaynak açılmazsa diğerleri yine yenilenir', async () => {

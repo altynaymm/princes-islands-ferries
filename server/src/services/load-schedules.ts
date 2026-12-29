@@ -13,7 +13,7 @@ const loadSource = async ({ load }: ScheduleSource): Promise<NormalizedSchedule[
     return schedules;
 };
 
-// Bir kaynak açılmazsa diğerleri yine yenilenir.
+// If one source fails, the others are still refreshed.
 export const loadSchedules = async (sources: ScheduleSource[]) => {
     const results = await Promise.allSettled(sources.map(loadSource));
     const schedules: NormalizedSchedule[] = [];

@@ -6,15 +6,12 @@ import { getRunDays } from './run-days';
 
 type Stop = Trip['stops'][number];
 
-// "07:35 *" → "07:35". Başında yıldız olan eski "*22:05" kayıtları süresi dolmuş seferlerdi.
+// Old Mavi Marmara records starting with a star, like "*22:05", were expired trips.
 const cleanTime = (time?: string | null): string | undefined => time?.match(/^\d{2}:\d{2}/)?.[0];
 
 const isReadable = ({ time }: Stop): boolean => !time || cleanTime(time) !== undefined;
 
-const hasStar = ({ isSpecial, stops }: Trip): boolean =>
-    Boolean(isSpecial) || stops.some((stop) => stop.time?.includes('*'));
-
-// null: tarifede çizgi var, vapur bu iskeleye uğramıyor.
+// null: the timetable has a dash, the ferry doesn't call at this pier.
 const getServedStops = (stops: Stop[]): TimetableStop[] =>
     stops
         .filter((stop) => stop.station && stop.time !== null)
@@ -25,7 +22,7 @@ const toRoute = ({ provider, routeId, updatedAt, days }: LoadedSchedule): Timeta
         trips
             .filter((trip) => trip.stops.every(isReadable))
             .map((trip): TimetableTrip => ({
-                runDays: getRunDays({ provider, dayLabel: label, isSpecial: hasStar(trip) }),
+                runDays: getRunDays({ provider, dayLabel: label, isSpecial: Boolean(trip.isSpecial) }),
                 stops: getServedStops(trip.stops),
             })),
     );

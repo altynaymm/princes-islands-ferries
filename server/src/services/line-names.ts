@@ -2,7 +2,7 @@ import type { NormalizedSchedule } from '../types/normalize-schedule';
 
 type Provider = NormalizedSchedule['provider'];
 
-// Yolcunun iskelede gördüğü hat adları. Anahtar: taşıyıcı ve routeId.
+// Line names as passengers see them at the pier. Key: carrier and routeId.
 const LINE_NAMES: Record<Provider, Record<string, string>> = {
     sehirhatlari: {
         'kabatas-adalar': 'Kabataş – Adalar',

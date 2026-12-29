@@ -82,7 +82,6 @@ export const normalizeMaviMarmara = (
         routeId,
         days: [
             {
-                type: 'everyday',
                 label: 'Her gün',
                 trips: parsed.tables.map(row => ({
                     isSpecial: row.isSpecial,

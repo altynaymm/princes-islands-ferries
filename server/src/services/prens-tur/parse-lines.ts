@@ -15,7 +15,7 @@ const parseTrip = (line: string, stations: string[]): Trip => {
 const createSchedule = (lines: string[], stations: string[]): NormalizedSchedule => ({
     provider: 'prens-tur',
     routeId: `${stations[0]}-${stations[stations.length - 1]}`.toLowerCase(),
-    days: [{ type: 'everyday', label: 'Her gün', trips: lines.map((line) => parseTrip(line, stations)) }],
+    days: [{ label: 'Her gün', trips: lines.map((line) => parseTrip(line, stations)) }],
 });
 
 type Lines = { fromKartal: string[]; fromIslands: string[] };

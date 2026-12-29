@@ -6,11 +6,11 @@ import { assertValidSchedule } from '../services/validate-schedule';
 
 type Failure = { id: string; error: string };
 
-// Site reddettiyse ya da yanıt vermediyse üst üste istek göndermeyiz.
+// If the site refused or didn't answer, don't keep sending requests.
 const isRefusal = (error: unknown): boolean =>
     error instanceof HttpError || (error instanceof Error && error.name === 'TimeoutError');
 
-// Sayfaları sırayla okur. Sayfası bozuk hat atlanır, site reddederse okuma durur.
+// Reads the pages one by one. A line with a broken page is skipped; if the site refuses, reading stops.
 const loadPages = async (sources: ScheduleSource[]) => {
     const schedules: NormalizedSchedule[] = [];
     const failed: Failure[] = [];
@@ -37,8 +37,8 @@ const send = async (schedules: NormalizedSchedule[]): Promise<void> => {
     if (!response.ok) throw new Error(`Worker ${response.status} döndürdü: ${await response.text()}`);
 };
 
-// Şehir Hatları yurt dışından gelen istekleri reddediyor, Cloudflare'deki Worker okuyamıyor.
-// Bu betik evdeki Raspberry Pi'de günde bir kez çalışır, sayfaları okur ve tarifeyi Worker'a gönderir.
+// Şehir Hatları refuses requests from outside Turkey, so the Cloudflare Worker can't read it.
+// This script runs once a day on the Raspberry Pi at home, reads the pages and sends the timetable to the Worker.
 const main = async (): Promise<void> => {
     const { schedules, failed } = await loadPages(sehirHatlariSources);
     failed.forEach(({ id, error }) => console.error(`Okunamadı: ${id} (${error})`));

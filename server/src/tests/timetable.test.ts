@@ -12,7 +12,7 @@ const createSchedule = (
     provider,
     routeId,
     updatedAt: '2026-12-17T15:00:00.000Z',
-    days: [{ type: 'custom', label, trips }],
+    days: [{ label, trips }],
 });
 const sail = (time: string, ...stations: string[]): Trip => ({
     stops: stations.map((station, index) => (index === 0 ? { station, time } : { station })),

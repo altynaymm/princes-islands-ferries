@@ -1,18 +1,18 @@
 export type NormalizedSchedule = {
-  provider: 'mavimarmara' | 'sehirhatlari' | 'prens-tur';
-  routeId: string;
-  days: {
-    type: 'everyday' | 'weekday' | 'weekend' | 'custom';
-    label: string;
-    trips: Trip[];
-  }[];
+    provider: 'mavimarmara' | 'sehirhatlari' | 'prens-tur';
+    routeId: string;
+    days: {
+        label: string;
+        trips: Trip[];
+    }[];
 };
 
-// updatedAt: taşıyıcının sitesinden okunduğu an (ISO).
+// updatedAt: when the timetable was read from the carrier's site (ISO).
 export type LoadedSchedule = NormalizedSchedule & { updatedAt: string };
 
 export type Trip = {
-  isSpecial?: boolean;
-  // time: null — паром здесь не останавливается; нет time — останавливается, но время не опубликовано
-  stops: { station: string; time?: string | null }[]
+    // A starred trip doesn't run on some days, see run-days.ts.
+    isSpecial?: boolean;
+    // time: null means the ferry doesn't call here; no time means it calls but the time isn't published.
+    stops: { station: string; time?: string | null }[];
 };

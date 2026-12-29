@@ -10,8 +10,8 @@ const isSehirHatlariSchedule = (value: unknown): value is NormalizedSchedule => 
     return provider === 'sehirhatlari' && ROUTE_IDS.includes(String(routeId)) && Array.isArray(days);
 };
 
-// Dışarıdan gelen veri: yalnızca bilinen Şehir Hatları hatları ve geçerli tarifeler kabul edilir.
-// Bir hat bile hatalıysa hiçbiri yazılmaz.
+// Data from outside: only known Şehir Hatları lines with valid timetables are accepted.
+// If even one line is invalid, none is saved.
 export const parseIngest = (input: unknown): NormalizedSchedule[] => {
     const schedules = (input as { schedules?: unknown } | null)?.schedules;
     if (!Array.isArray(schedules) || schedules.length === 0) throw new Error('Tarife yok');

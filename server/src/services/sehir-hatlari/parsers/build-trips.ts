@@ -1,6 +1,10 @@
-const buildTrips = (timeRows: (string | null)[][], stations: string[]) =>
+export type ParsedTrip = {
+    stops: { station: string; time: string | null }[];
+};
+
+const buildTrips = (timeRows: (string | null)[][], stations: string[]): ParsedTrip[] =>
     timeRows.map((row) => {
-        // Hücre sayısı tutmuyorsa saatler yanlış iskelelere yazılır; hattı hatalı saymak daha güvenli.
+        // If the cell count doesn't match, times would land on the wrong piers; failing the line is safer.
         if (row.length !== stations.length) {
             throw new Error(`Expected ${stations.length} times, found ${row.length}: ${row.join(' ')}`);
         }

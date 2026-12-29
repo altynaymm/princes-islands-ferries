@@ -2,14 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import parseMaviMarmaraPage from '../services/mavi-marmara/parsers/parse-schedule';
 import { normalizeMaviMarmara } from '../services/mavi-marmara/services/normalize';
-import parseSehirHatlariPage from '../services/sehir-hatlari/parsers/parse-schedule';
+import parseSehirHatlariPage from '../services/sehir-hatlari/parsers/parse-page';
 import { normalizeSehirHatlari } from '../services/sehir-hatlari/services/normalize';
 import { buildTimetable } from '../services/timetable';
 import { assertValidSchedule } from '../services/validate-schedule';
 import type { NormalizedSchedule } from '../types/normalize-schedule';
 import { readFixture } from './read-fixture';
 
-// Fixture'lar 17 Aralık 2026'da taşıyıcıların sitelerinden alındı.
+// Fixtures were saved from the carriers' sites on 17 December 2026.
 const loadTrips = (schedule: NormalizedSchedule) => {
     assertValidSchedule(schedule);
     return buildTimetable([{ ...schedule, updatedAt: '2026-12-17T15:00:00.000Z' }])[0].trips;
