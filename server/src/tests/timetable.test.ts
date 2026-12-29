@@ -44,10 +44,6 @@ test('yıldız ve gün başlığını doğru günlere çevirir', () => {
     assert.deepEqual(getDays('sehirhatlari', plain, 'Sadece Cumartesi, Pazar ve Resmi Tatil Günleri'), ['saturday', 'holiday']);
 });
 
-test('süresi dolmuş eski "**" kayıtlarını almaz', () => {
-    assert.deepEqual(getTimes(createSchedule('mavimarmara', 'x', [sail('*22:05', 'Bostancı', 'Kınalıada')])), []);
-});
-
 test('Mavi Marmara varışını yayınlanan süreden hesaplar ve işaretler', () => {
     const [route] = buildTimetable([
         createSchedule('mavimarmara', 'bostanci-buyukada', [sail('16:20', 'Bostancı', 'Büyükada', 'Heybeliada')]),

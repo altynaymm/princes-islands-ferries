@@ -1,6 +1,6 @@
 export type Provider = "sehirhatlari" | "mavimarmara" | "prens-tur";
 
-// "holiday": pazar ve resmi tatiller. Taşıyıcılar ikisi için aynı tarifeyi kullanır.
+// "holiday": Sundays and official holidays. Carriers use the same timetable for both.
 export type RunDay = "weekday" | "saturday" | "holiday";
 
 export type TripStop = {

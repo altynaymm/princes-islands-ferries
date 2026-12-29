@@ -1,6 +1,6 @@
 import type { Issue, IssueDraft } from '../../../types/issue';
 
-// Kaydı açık olan sorun yeniden bildirilmez; düzelen sorunun kaydı kapatılır.
+// A problem with an open issue isn't reported again; the issue of a fixed problem is closed.
 export const compareIssues = (open: Issue[], current: IssueDraft[]) => {
     const openTitles = open.map(({ title }) => title);
     const currentTitles = current.map(({ title }) => title);

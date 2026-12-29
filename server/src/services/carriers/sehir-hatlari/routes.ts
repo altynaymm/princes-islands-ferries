@@ -1,4 +1,7 @@
-import type { RouteConfig } from '../../../../types/route-config';
+type RouteConfig = {
+    id: string;
+    slug: string;
+};
 
 export const FERRY_ROUTES: RouteConfig[] = [
     { id: 'kabatas-adalar', slug: 'kabatas-adalar-177' },

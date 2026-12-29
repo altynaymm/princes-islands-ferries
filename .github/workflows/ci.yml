@@ -2,7 +2,7 @@ name: Testler
 
 on:
   pull_request:
-  # Yayın görevi de aynı kontrolleri kullanır.
+  # The deploy job uses the same checks.
   workflow_call:
 
 permissions:

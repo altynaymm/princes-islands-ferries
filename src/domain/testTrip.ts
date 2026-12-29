@@ -1,6 +1,6 @@
 import type { Trip } from "./trip";
 
-// Testlerde yalnızca önemli alanları yazmak için.
+// Lets tests write only the fields that matter.
 export const createTrip = (overrides: Partial<Trip> = {}): Trip => ({
   id: overrides.departureTime ?? "trip",
   provider: "sehirhatlari",

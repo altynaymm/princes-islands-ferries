@@ -1,7 +1,7 @@
 import type { Report } from "@/domain/report";
 import type { TimetableRoute } from "@/domain/timetable";
 
-// Yayında Cloudflare Worker'dan (worker/index.ts), geliştirirken public klasöründen gelir.
+// Served by the Cloudflare Worker (worker/index.ts) in production, from the public folder in development.
 export const fetchTimetable = async (): Promise<TimetableRoute[]> => {
   const response = await fetch("/timetable.json", { cache: "no-cache" });
   if (!response.ok) throw new Error(`Timetable request failed: ${response.status}`);

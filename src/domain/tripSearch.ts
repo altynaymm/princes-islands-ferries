@@ -6,8 +6,8 @@ import type { RunDay, Trip, TripSearch, TripStop } from "./trip";
 
 const DAY_ORDER: readonly RunDay[] = ["weekday", "saturday", "holiday"];
 
-// Ring hattında aynı iskele iki kez geçer (Bostancı → … → Bostancı);
-// bu yüzden iniş durağını yalnızca biniş durağından sonra ararız.
+// On the ring line the same pier appears twice (Bostancı → … → Bostancı),
+// so the stop to get off at is searched for only after the boarding stop.
 const findLeg = (stops: TripStop[], { from, to }: Journey) => {
   for (const [fromIndex, stop] of stops.entries()) {
     if (stop.station !== from || !stop.time) continue;
@@ -40,7 +40,7 @@ const createTrip = (
   };
 };
 
-// Aynı sefer birden çok günün ya da hattın tarifesinde yer alabilir: bir kez, bütün günleriyle gösteririz.
+// The same trip can appear in several days' or lines' timetables: show it once, with all its days.
 const mergeDuplicates = (trips: Trip[]): Trip[] => {
   const unique = new Map<string, Trip>();
 
@@ -70,7 +70,7 @@ export const searchTrips = (routes: TimetableRoute[], journey: Journey): TripSea
 
   return {
     trips: trips.sort(byDeparture),
-    // Sonuçtaki en eski tarifenin tarihi: listenin tamamı en az bu kadar günceldir.
+    // Date of the oldest timetable in the result: the whole list is at least this fresh.
     updatedAt: updateDates[0] ?? null,
   };
 };

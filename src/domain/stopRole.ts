@@ -1,6 +1,6 @@
 import type { Trip } from "./trip";
 
-// Bir durağın yolcunun yolculuğundaki yeri.
+// Where a stop sits in the passenger's journey.
 export type StopRole = "before" | "boarding" | "onboard" | "alighting" | "after";
 
 type TripLeg = Pick<Trip, "fromIndex" | "toIndex">;

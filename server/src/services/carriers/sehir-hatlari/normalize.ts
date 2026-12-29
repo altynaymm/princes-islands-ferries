@@ -1,6 +1,6 @@
-import type { NormalizedSchedule, Trip } from '../../../../types/normalize-schedule';
-import type { ParsedTrip } from '../parsers/build-trips';
-import type parseSehirHatlariPage from '../parsers/parse-page';
+import type { NormalizedSchedule, Trip } from '../../../types/normalize-schedule';
+import type { ParsedTrip } from './parsers/build-trips';
+import type parseSehirHatlariPage from './parsers/parse-page';
 
 type NormalizeSehirHatlariInput = {
     routeId: string;

@@ -1,5 +1,5 @@
-// Mavi Marmara'nın yayınladığı sefer süreleri (dakika), Aralık 2026.
-// Anahtar, vapurun uğradığı iskeleler: "Bostancı|Heybeliada|Büyükada" = Heybeliada uğraklı Büyükada.
+// Trip durations published by Mavi Marmara (minutes), December 2026.
+// Key: the piers the ferry calls at. "Bostancı|Heybeliada|Büyükada" = to Büyükada via Heybeliada.
 const PUBLISHED: Record<string, number> = {
     'Bostancı|Büyükada': 35,
     'Bostancı|Heybeliada': 30,
@@ -9,8 +9,8 @@ const PUBLISHED: Record<string, number> = {
     'Bostancı|Kınalıada|Burgazada': 40,
 };
 
-// Taşıyıcı dönüş sürelerini yayınlamıyor: direkt seferi gidişle aynı sayıyor,
-// uğraklı seferde ara süreyi ekliyoruz (Büyükada–Heybeliada 15 + Heybeliada–Bostancı 30).
+// The carrier doesn't publish return durations: a direct trip counts the same as the outbound one,
+// a trip with a stop adds the leg in between (Büyükada–Heybeliada 15 + Heybeliada–Bostancı 30).
 const RETURNS: Record<string, number> = {
     'Büyükada|Bostancı': 35,
     'Heybeliada|Bostancı': 30,
@@ -20,7 +20,7 @@ const RETURNS: Record<string, number> = {
     'Burgazada|Kınalıada|Bostancı': 40,
 };
 
-// Adalar arası: iskelelerin yayınlanan kalkış saatleri arasındaki fark.
+// Between islands: the gap between the piers' published departure times.
 const BETWEEN_ISLANDS: Record<string, number> = {
     'Büyükada|Heybeliada': 15,
     'Heybeliada|Büyükada': 15,

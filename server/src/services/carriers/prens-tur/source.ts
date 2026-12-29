@@ -20,7 +20,7 @@ const getSha256 = async (file: ArrayBuffer): Promise<string> => {
 const findTranscript = async (image: ArrayBuffer): Promise<Transcript> => {
     const sha256 = await getSha256(image);
     const transcript = TRANSCRIPTS.find((item) => item.sha256 === sha256);
-    if (!transcript) throw new Error(`Tarife görseli değişmiş (${sha256}). Saatleri prens-tur/transcripts.ts dosyasına ekle.`);
+    if (!transcript) throw new Error(`Timetable image changed (${sha256}). Add its times to prens-tur/transcripts.ts.`);
     return transcript;
 };
 

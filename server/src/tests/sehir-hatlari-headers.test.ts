@@ -5,7 +5,7 @@ import buildTrips from '../services/carriers/sehir-hatlari/parsers/build-trips';
 import extractDays from '../services/carriers/sehir-hatlari/parsers/extract-days';
 import extractScheduleRows from '../services/carriers/sehir-hatlari/parsers/extract-schedule-rows';
 import extractStationNames from '../services/carriers/sehir-hatlari/parsers/extract-station-names';
-import { normalizeSehirHatlari } from '../services/carriers/sehir-hatlari/services/normalize';
+import { normalizeSehirHatlari } from '../services/carriers/sehir-hatlari/normalize';
 
 test('farklı biçimde yazılmış iskele başlıklarını da okur', () => {
     const $ = cheerio.load(`<table><tbody><tr class="table-head-text">

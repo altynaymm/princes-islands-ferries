@@ -12,15 +12,15 @@ const parseTrip = (line: string, stations: string[]): Trip => {
     };
 };
 
-const createSchedule = (lines: string[], stations: string[]): NormalizedSchedule => ({
+const createSchedule = (routeId: string, stations: string[], lines: string[]): NormalizedSchedule => ({
     provider: 'prens-tur',
-    routeId: `${stations[0]}-${stations[stations.length - 1]}`.toLowerCase(),
+    routeId,
     days: [{ label: 'Her gün', trips: lines.map((line) => parseTrip(line, stations)) }],
 });
 
 type Lines = { fromKartal: string[]; fromIslands: string[] };
 
 export const parsePrensTurLines = ({ fromKartal, fromIslands }: Lines): NormalizedSchedule[] => [
-    createSchedule(fromKartal, ['Kartal', 'Büyükada', 'Heybeliada']),
-    createSchedule(fromIslands, ['Heybeliada', 'Büyükada', 'Kartal']),
+    createSchedule('kartal-heybeliada', ['Kartal', 'Büyükada', 'Heybeliada'], fromKartal),
+    createSchedule('heybeliada-kartal', ['Heybeliada', 'Büyükada', 'Kartal'], fromIslands),
 ];

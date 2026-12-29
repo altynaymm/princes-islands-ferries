@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import parseMaviMarmaraPage from '../services/carriers/mavi-marmara/parsers/parse-schedule';
-import { normalizeMaviMarmara } from '../services/carriers/mavi-marmara/services/normalize';
+import parseMaviMarmaraPage from '../services/carriers/mavi-marmara/parse-page';
+import { normalizeMaviMarmara } from '../services/carriers/mavi-marmara/normalize';
 import parseSehirHatlariPage from '../services/carriers/sehir-hatlari/parsers/parse-page';
-import { normalizeSehirHatlari } from '../services/carriers/sehir-hatlari/services/normalize';
+import { normalizeSehirHatlari } from '../services/carriers/sehir-hatlari/normalize';
 import { buildTimetable } from '../services/schedule/timetable';
 import { assertValidSchedule } from '../services/schedule/validate-schedule';
 import type { NormalizedSchedule } from '../types/normalize-schedule';
@@ -18,6 +18,11 @@ const loadMavi = (routeId: string) =>
     loadTrips(normalizeMaviMarmara({ routeId, parsed: parseMaviMarmaraPage(readFixture(`mavi-marmara-${routeId}.html`)) }));
 const loadSehir = (routeId: string) =>
     loadTrips(normalizeSehirHatlari({ routeId, parsed: parseSehirHatlariPage(readFixture(`sehir-hatlari-${routeId}.html`)) }));
+
+test('Mavi Marmara: tanımadığı iskelede hattı hatalı sayar', () => {
+    const parsed = { from: 'Bostancı', trips: [{ time: '10:00', isSpecial: false, route: 'SEDEF' }] };
+    assert.throws(() => normalizeMaviMarmara({ routeId: 'x', parsed }), /Unknown pier: "SEDEF"/);
+});
 
 test('Mavi Marmara: yeni siteyi okur', () => {
     const trips = loadMavi('bostanci-buyukada');

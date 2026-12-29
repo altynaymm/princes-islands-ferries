@@ -1,8 +1,8 @@
 import type { ScheduleSource } from '../../../types/schedule-source';
 import { fetchPage } from '../../http/fetch-page';
-import { FERRY_ROUTES } from './config/routes-config';
+import { FERRY_ROUTES } from './routes';
 import parseSehirHatlariPage from './parsers/parse-page';
-import { normalizeSehirHatlari } from './services/normalize';
+import { normalizeSehirHatlari } from './normalize';
 
 const BASE_URL = 'https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari';
 

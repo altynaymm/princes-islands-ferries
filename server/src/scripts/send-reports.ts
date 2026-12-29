@@ -5,7 +5,7 @@ import type { StoredReport } from '../types/report';
 
 const LABEL = 'tarife-bildirimi';
 
-// Yolcuların yeni bildirimlerini tek bir GitHub kaydında toplar.
+// Collects new passenger reports into a single GitHub issue.
 const main = async (): Promise<void> => {
     const [lastIssue] = await fetchIssues(LABEL, 'all');
     const lastId = readLastReportId(lastIssue?.body);
@@ -15,6 +15,6 @@ const main = async (): Promise<void> => {
 };
 
 main().catch((error) => {
-    console.error(`::error::Bildirimler gönderilemedi: ${error.message}`);
+    console.error(`::error::Could not send reports: ${error.message}`);
     process.exitCode = 1;
 });

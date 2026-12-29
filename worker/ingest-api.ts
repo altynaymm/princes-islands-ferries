@@ -7,7 +7,7 @@ const MAX_BODY_BYTES = 512 * 1024;
 
 const respondWithText = (status: number, text: string): Response => new Response(text, { status });
 
-// Anahtarı karşılaştırırken süreden ipucu verilmesin.
+// Compare the key in constant time so timing leaks nothing.
 const isAuthorized = (request: Request, token: string | undefined): boolean => {
   if (!token) return false;
   const encoder = new TextEncoder();
@@ -16,16 +16,16 @@ const isAuthorized = (request: Request, token: string | undefined): boolean => {
   return given.byteLength === expected.byteLength && crypto.subtle.timingSafeEqual(given, expected);
 };
 
-// Türkiye'deki bilgisayardan gelen Şehir Hatları tarifesi.
+// The Şehir Hatları timetable sent from the computer in Turkey.
 export const handleIngest = async (request: Request, env: Env): Promise<Response> => {
-  if (request.method !== 'POST') return respondWithText(405, 'POST gerekli');
-  if (!isAuthorized(request, env.INGEST_TOKEN)) return respondWithText(401, 'Yetkisiz');
-  if (Number(request.headers.get('content-length') ?? Infinity) > MAX_BODY_BYTES) return respondWithText(413, 'Çok büyük');
+  if (request.method !== 'POST') return respondWithText(405, 'POST required');
+  if (!isAuthorized(request, env.INGEST_TOKEN)) return respondWithText(401, 'Unauthorized');
+  if (Number(request.headers.get('content-length') ?? Infinity) > MAX_BODY_BYTES) return respondWithText(413, 'Too large');
 
   try {
     const schedules = parseIngest(await request.json());
     return respondWithJson(JSON.stringify(await getTimetableStore(env).ingest(schedules)));
   } catch (error) {
-    return respondWithText(400, error instanceof Error ? error.message : 'Geçersiz veri');
+    return respondWithText(400, error instanceof Error ? error.message : 'Invalid data');
   }
 };

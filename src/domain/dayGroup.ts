@@ -1,6 +1,6 @@
 import type { RunDay, Trip } from "./trip";
 
-// Tarifenin iki günü: "hafta içi + cumartesi" ve "pazar + tatil".
+// The timetable's two day groups: "weekday + Saturday" and "Sunday + holiday".
 export type DayGroup = "weekdays" | "holidays";
 
 export const DAY_GROUPS: readonly DayGroup[] = ["weekdays", "holidays"];

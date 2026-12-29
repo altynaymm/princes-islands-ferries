@@ -5,7 +5,7 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const isOptionalTime = (value: unknown): value is string | undefined =>
     value === undefined || (typeof value === 'string' && TIME.test(value));
 
-// Dışarıdan gelen veri: yalnızca bilinen türler, bilinen iskeleler ve gerçek saatler geçer.
+// Data from outside: only known types, known piers and real times are accepted.
 export const parseReport = (input: unknown, stations: string[]): Report | null => {
     if (typeof input !== 'object' || input === null) return null;
 

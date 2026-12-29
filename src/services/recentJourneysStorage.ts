@@ -15,6 +15,6 @@ export const saveRecentJourneys = (journeys: Journey[]): void => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(journeys));
   } catch {
-    // Kaydedilemezse ana sayfada son bakılanlar görünmez, arama yine çalışır.
+    // If it can't be saved, recent journeys don't show on the home page; search still works.
   }
 };

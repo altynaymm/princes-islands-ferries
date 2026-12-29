@@ -3,19 +3,19 @@ import type { TimetableRoute } from "@/domain/timetable";
 import { fetchTimetable } from "@/services/api";
 import { loadTimetable, saveTimetable } from "@/services/timetableStorage";
 
-// Uygulamaya her dönüşte değil, en fazla bu aralıkla yeniden indirilir.
+// Downloaded again at most this often, not every time the app is reopened.
 const MIN_SYNC_INTERVAL_MS = 10 * 60 * 1000;
 
 type SyncStatus = "syncing" | "synced" | "failed";
 
 export type TimetableState = {
-  // Telefonda kayıt yoksa ve henüz inmediyse null.
+  // null when nothing is stored on the phone and the download hasn't finished.
   routes: TimetableRoute[] | null;
   hasSyncFailed: boolean;
   retry: () => void;
 };
 
-// Kayıtlı tarifeyi hemen gösterir, yenisini arka planda indirir.
+// Shows the stored timetable at once and downloads the new one in the background.
 export const useTimetable = (): TimetableState => {
   const [routes, setRoutes] = useState(loadTimetable);
   const [status, setStatus] = useState<SyncStatus>("syncing");

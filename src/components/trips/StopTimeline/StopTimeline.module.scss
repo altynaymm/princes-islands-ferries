@@ -61,7 +61,7 @@ $stop-height: 42px;
   text-align: right;
 }
 
-// Çizginin üst ve alt yarısı ayrı renk alabilir: yolculuk burada başlar ya da biter.
+// The top and bottom halves of the line can differ in colour: the journey starts or ends here.
 .marker {
   display: flex;
   align-items: center;

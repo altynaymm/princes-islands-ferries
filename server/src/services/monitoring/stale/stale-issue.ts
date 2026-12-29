@@ -34,7 +34,7 @@ const createStaleIssue = (provider: Provider, routes: TimetableRoute[], failed: 
     };
 };
 
-// Her taşıyıcı için tek kayıt: bir site kapanınca bütün hatları birlikte eskir.
+// One issue per carrier: when a site goes down, all its lines go stale together.
 export const createStaleIssues = (routes: TimetableRoute[], failed: FailedSource[]): IssueDraft[] =>
     [...new Set(routes.map(({ provider }) => provider))].map((provider) =>
         createStaleIssue(

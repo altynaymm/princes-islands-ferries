@@ -12,6 +12,6 @@ export const dismissInstallHint = (): void => {
   try {
     localStorage.setItem(STORAGE_KEY, "1");
   } catch {
-    // Kaydedilemezse ipucu bir sonraki açılışta yeniden görünür.
+    // If it can't be saved, the hint shows again on the next launch.
   }
 };

@@ -1,5 +1,5 @@
-import type { TimetableRoute, TimetableStop, TimetableTrip } from '../../../../types/timetable';
-import { DURATIONS } from '../config/durations';
+import type { TimetableRoute, TimetableStop, TimetableTrip } from '../../../types/timetable';
+import { DURATIONS } from './durations';
 
 const MINUTES_IN_DAY = 24 * 60;
 const MAX_CORRECTION = 10;
@@ -26,9 +26,9 @@ const collectDepartures = (routes: TimetableRoute[]): Departures => {
     return departures;
 };
 
-// Uğraklı seferlerde yayınlanan süre bazen vapurun oradan bir sonraki kalkışından geç kalıyor:
-// 17:30 + 50 dk = 18:20, oysa Büyükada'dan 18:15'te kalkış var. Böyleyse erken olanı alırız.
-// Bostancı'dan birkaç hat kalktığı için oradaki yakın kalkış başka vapurun olabilir; orada düzeltmeyiz.
+// On trips with stops the published duration is sometimes later than the ferry's next departure from there:
+// 17:30 + 50 min = 18:20, but it leaves Büyükada at 18:15. In that case we take the earlier one.
+// Several lines leave Bostancı, so a close departure there may be another ferry's; we don't correct there.
 const correctByDeparture = (estimate: number, station: string, departures: Departures): number =>
     departures.get(station)?.find((time) => time < estimate && time >= estimate - MAX_CORRECTION) ?? estimate;
 
@@ -50,7 +50,7 @@ const estimateTrip = (trip: TimetableTrip, departures: Departures): TimetableTri
     return { ...trip, stops };
 };
 
-// Mavi Marmara yalnızca kalkış saatini yayınlıyor; varışları süre tablosundan hesaplarız.
+// Mavi Marmara publishes only departure times; arrivals are calculated from the duration table.
 export const estimateArrivals = (routes: TimetableRoute[]): TimetableRoute[] => {
     const isMaviMarmara = ({ provider }: TimetableRoute) => provider === 'mavimarmara';
     const departures = collectDepartures(routes.filter(isMaviMarmara));

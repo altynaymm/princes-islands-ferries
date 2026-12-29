@@ -1,4 +1,4 @@
-// Yazı tipleri internetsizken de gelsin diye uygulamanın içinde. latin-ext: ğ, ı, ş, İ.
+// Fonts are bundled so they load offline too. latin-ext: ğ, ı, ş, İ.
 import "@fontsource/plus-jakarta-sans/latin-800.css";
 import "@fontsource/plus-jakarta-sans/latin-ext-800.css";
 import "@fontsource/inter/latin-400.css";

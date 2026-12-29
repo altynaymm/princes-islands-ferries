@@ -1,11 +1,11 @@
 import type { TimetableRoute } from '../../types/timetable';
 import type { FailedSource } from './load-schedules';
 
-// Kaynak kimliği ya tek bir hattı ("mavimarmara-bostanci-buyukada") ya da bütün taşıyıcıyı ("prens-tur") gösterir.
+// A source id is either a single line ("mavimarmara-bostanci-buyukada") or a whole carrier ("prens-tur").
 const isFrom = ({ provider, routeId }: TimetableRoute, { id }: FailedSource): boolean =>
     id === provider || id === `${provider}-${routeId}`;
 
-// Okunamayan kaynağın hatları, eski saatleri ve eski updatedAt değeriyle yayında kalır.
+// Lines of a source that couldn't be read stay live with their old times and old updatedAt.
 export const mergeTimetable = (
     fresh: TimetableRoute[],
     previous: TimetableRoute[],
@@ -15,7 +15,7 @@ export const mergeTimetable = (
     ...previous.filter((route) => failed.some((source) => isFrom(route, source))),
 ];
 
-// Aynı hattın iki kaydından daha yeni okunanı seçer.
+// Of two records of the same line, picks the one read more recently.
 export const pickNewest = (first: TimetableRoute[], second: TimetableRoute[]): TimetableRoute[] => {
     const newest = new Map<string, TimetableRoute>();
     [...first, ...second].forEach((route) => {

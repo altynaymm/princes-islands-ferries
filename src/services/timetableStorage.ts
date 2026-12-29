@@ -1,9 +1,9 @@
 import type { TimetableRoute } from "@/domain/timetable";
 
-// Tarifenin biçimi değişirse sürümü artır: eski kayıt okunmaz, yenisi iner.
+// Bump the version if the timetable format changes: the old copy isn't read and a new one is downloaded.
 const STORAGE_KEY = "timetable-v1";
 
-// Gizli sekmede ya da alan dolduğunda depolama hata verebilir; uygulama kayıtsız da çalışır.
+// Storage can fail in a private tab or when full; the app works without it too.
 export const loadTimetable = (): TimetableRoute[] | null => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -17,6 +17,6 @@ export const saveTimetable = (routes: TimetableRoute[]): void => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(routes));
   } catch {
-    // Kaydedilemezse bir sonraki açılışta yeniden indirilir.
+    // If it can't be saved, it's downloaded again on the next launch.
   }
 };

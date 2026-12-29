@@ -24,10 +24,10 @@ const REGIONS: Record<string, Region> = {
   Kabataş: "europe",
 };
 
-// Tarifeye yeni bir iskele eklenirse kaybolmaz, "other" grubunda görünür.
+// A pier newly added to the timetable isn't lost; it shows in the "other" group.
 const getRegion = (station: string): Region => REGIONS[station] ?? "other";
 
-// "kadikoy" yazan da "Kadıköy"ü bulsun: harflerin işaretleri atılır, ı ile i aynı sayılır.
+// Typing "kadikoy" should find "Kadıköy": accents are dropped and ı counts as i.
 const normalize = (text: string): string =>
   text
     .trim()

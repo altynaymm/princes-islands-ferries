@@ -6,7 +6,7 @@ export type ReportOption = {
   timeQuestion?: TimeQuestion & { label: string };
 };
 
-// Sefer detayından bildirirken: hangi sefer olduğu bellidir.
+// Reporting from trip details: the trip is already known.
 export const TRIP_REPORT_OPTIONS: ReportOption[] = [
   {
     kind: "wrong-time",
@@ -17,7 +17,7 @@ export const TRIP_REPORT_OPTIONS: ReportOption[] = [
   { kind: "wrong-stops", label: "Duraklar yanlış" },
 ];
 
-// Listenin sonundan bildirirken: sefer saatiyle sorulur.
+// Reporting from the end of the list: the trip time is asked for.
 export const LIST_REPORT_OPTIONS: ReportOption[] = [
   {
     kind: "missing-trip",

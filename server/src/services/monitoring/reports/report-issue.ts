@@ -4,14 +4,14 @@ import { describeReport } from './describe-report';
 
 const LAST_REPORT = /<!-- son-bildirim: (\d+) -->/;
 
-// Aynı yanlışı bildirenler tek satırda toplanır.
+// Reports of the same mistake are grouped into one line.
 const summarize = (reports: StoredReport[]): string[] => {
     const counts = new Map<string, number>();
     reports.map(describeReport).forEach((text) => counts.set(text, (counts.get(text) ?? 0) + 1));
     return [...counts].map(([text, count]) => (count > 1 ? `${text} (${count} bildirim)` : text));
 };
 
-// Son bildirimin numarası kaydın içinde görünmeden durur; sonraki çalışma kaldığı yeri oradan bulur.
+// The last report's number is kept hidden in the issue; the next run continues from there.
 export const createReportIssue = (reports: StoredReport[]): IssueDraft => {
     const problems = summarize(reports);
     const lastId = Math.max(...reports.map(({ id }) => id));

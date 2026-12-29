@@ -1,7 +1,7 @@
 import type { DayGroup } from "@/domain/dayGroup";
 import type { Trip } from "@/domain/trip";
 
-// "Hafta içi + Cumartesi" sekmesinde iki günden yalnızca birinde yapılan seferleri belirtir.
+// On the "Hafta içi + Cumartesi" tab, marks trips that run on only one of the two days.
 export const formatRunDayNote = ({ runDays }: Trip, group: DayGroup): string | null => {
   if (group === "holidays") return null;
   if (!runDays.includes("saturday")) return "Cumartesi yapılmaz";

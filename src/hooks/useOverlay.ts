@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 const readValue = (key: string): string | null => window.history.state?.[key] ?? null;
 
-// Açılan panel tarayıcı geçmişine bir adım ekler; böylece geri tuşu sayfadan çıkmaz, paneli kapatır.
+// An opened sheet adds a step to browser history, so the back button closes the sheet instead of leaving the page.
 export const useOverlay = (key: string) => {
   const [value, setValue] = useState(() => readValue(key));
 

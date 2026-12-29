@@ -3,19 +3,19 @@ import type { Trip } from "./trip";
 
 export type ReportKind = "wrong-time" | "not-running" | "wrong-stops" | "missing-trip";
 
-// Biçimi sunucudaki server/src/types/report.ts ile aynıdır.
+// Same format as server/src/types/report.ts on the server.
 export type Report = Journey & {
   kind: ReportKind;
-  // Uygulamadaki seferin saati.
+  // The trip time shown in the app.
   departureTime?: string;
-  // İskelede yazan saat.
+  // The time posted at the pier.
   actualTime?: string;
 };
 
-// Bildirimin konusu: tek bir sefer ya da departureTime yoksa bütün liste.
+// What the report is about: one trip, or the whole list when there's no departureTime.
 export type ReportSubject = Journey & Pick<Report, "departureTime">;
 
-// Sorulan saatin bildirimde yazılacağı yer.
+// Where the asked time goes in the report.
 export type TimeQuestion = {
   field: "departureTime" | "actualTime";
   isRequired: boolean;
