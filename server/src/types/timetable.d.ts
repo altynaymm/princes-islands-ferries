@@ -1,4 +1,4 @@
-import type { RunDay } from '../services/run-days';
+import type { RunDay } from '../services/schedule/run-days';
 import type { NormalizedSchedule } from './normalize-schedule';
 
 // Uygulamanın indirdiği biçim: kaynakların yıldız, dipnot ve çizgileri burada anlamını bulmuş olur.

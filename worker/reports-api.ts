@@ -1,4 +1,4 @@
-import { parseReport } from '../server/src/services/reports/parse-report';
+import { parseReport } from '../server/src/services/monitoring/reports/parse-report';
 import type { Env } from './env';
 import { respondWithJson } from './respond-with-json';
 import { getReportStore, getTimetableStore } from './stores';

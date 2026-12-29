@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTimetable } from '../services/timetable';
+import { buildTimetable } from '../services/schedule/timetable';
 import type { NormalizedSchedule, LoadedSchedule, Trip } from '../types/normalize-schedule';
 
 const createSchedule = (

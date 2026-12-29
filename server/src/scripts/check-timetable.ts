@@ -1,9 +1,9 @@
-import { fetchSiteJson } from '../services/fetch-site-json';
-import { findStaleRoutes } from '../services/find-stale-routes';
-import { closeIssue, fetchIssues, openIssue } from '../services/github/issues';
-import type { RefreshReport } from '../services/refresh-timetable';
-import { compareIssues } from '../services/stale/compare-issues';
-import { createStaleIssues } from '../services/stale/stale-issue';
+import { fetchSiteJson } from '../services/monitoring/fetch-site-json';
+import { findStaleRoutes } from '../services/monitoring/find-stale-routes';
+import { closeIssue, fetchIssues, openIssue } from '../services/monitoring/github/issues';
+import type { RefreshReport } from '../services/refresh/refresh-timetable';
+import { compareIssues } from '../services/monitoring/stale/compare-issues';
+import { createStaleIssues } from '../services/monitoring/stale/stale-issue';
 import type { TimetableRoute } from '../types/timetable';
 
 const LABEL = 'tarife-sorunu';

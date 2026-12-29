@@ -1,6 +1,6 @@
 import type { NormalizedSchedule } from '../../types/normalize-schedule';
-import { FERRY_ROUTES } from '../sehir-hatlari/config/routes-config';
-import { assertValidSchedule } from '../validate-schedule';
+import { FERRY_ROUTES } from '../carriers/sehir-hatlari/config/routes-config';
+import { assertValidSchedule } from '../schedule/validate-schedule';
 
 const ROUTE_IDS = FERRY_ROUTES.map(({ id }) => id);
 

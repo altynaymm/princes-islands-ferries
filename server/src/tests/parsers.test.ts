@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import parseMaviMarmaraPage from '../services/mavi-marmara/parsers/parse-schedule';
-import { normalizeMaviMarmara } from '../services/mavi-marmara/services/normalize';
-import parseSehirHatlariPage from '../services/sehir-hatlari/parsers/parse-page';
-import { normalizeSehirHatlari } from '../services/sehir-hatlari/services/normalize';
-import { buildTimetable } from '../services/timetable';
-import { assertValidSchedule } from '../services/validate-schedule';
+import parseMaviMarmaraPage from '../services/carriers/mavi-marmara/parsers/parse-schedule';
+import { normalizeMaviMarmara } from '../services/carriers/mavi-marmara/services/normalize';
+import parseSehirHatlariPage from '../services/carriers/sehir-hatlari/parsers/parse-page';
+import { normalizeSehirHatlari } from '../services/carriers/sehir-hatlari/services/normalize';
+import { buildTimetable } from '../services/schedule/timetable';
+import { assertValidSchedule } from '../services/schedule/validate-schedule';
 import type { NormalizedSchedule } from '../types/normalize-schedule';
 import { readFixture } from './read-fixture';
 

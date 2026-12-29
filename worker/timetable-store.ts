@@ -1,10 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
-import { pickNewest } from '../server/src/services/merge-timetable';
-import { refreshTimetable, type RefreshReport } from '../server/src/services/refresh-timetable';
-import { buildTimetable } from '../server/src/services/timetable';
-import { findChangedRoutes } from '../server/src/services/timetable-changes';
+import { pickNewest } from '../server/src/services/refresh/merge-timetable';
+import { refreshTimetable, type RefreshReport } from '../server/src/services/refresh/refresh-timetable';
+import { buildTimetable } from '../server/src/services/schedule/timetable';
+import { findChangedRoutes } from '../server/src/services/refresh/timetable-changes';
 import type { NormalizedSchedule } from '../server/src/types/normalize-schedule';
-import { CLOUD_SOURCES } from '../server/src/services/schedule-sources';
+import { CLOUD_SOURCES } from '../server/src/services/carriers/schedule-sources';
 import type { TimetableRoute } from '../server/src/types/timetable';
 import type { Env } from './env';
 

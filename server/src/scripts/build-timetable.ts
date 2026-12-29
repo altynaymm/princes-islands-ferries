@@ -1,6 +1,6 @@
-import { refreshTimetable } from '../services/refresh-timetable';
-import { SCHEDULE_SOURCES } from '../services/schedule-sources';
-import { readTimetable, writeTimetable } from '../services/timetable-file';
+import { refreshTimetable } from '../services/refresh/refresh-timetable';
+import { SCHEDULE_SOURCES } from '../services/carriers/schedule-sources';
+import { readTimetable, writeTimetable } from '../services/refresh/timetable-file';
 
 const main = async (): Promise<void> => {
     const { routes, report } = await refreshTimetable(SCHEDULE_SOURCES, readTimetable());

@@ -1,8 +1,8 @@
 import type { ScheduleSource } from '../types/schedule-source';
 import type { NormalizedSchedule } from '../types/normalize-schedule';
 import { HttpError } from '../services/http/fetch-page';
-import { sehirHatlariSources } from '../services/sehir-hatlari/source';
-import { assertValidSchedule } from '../services/validate-schedule';
+import { sehirHatlariSources } from '../services/carriers/sehir-hatlari/source';
+import { assertValidSchedule } from '../services/schedule/validate-schedule';
 
 type Failure = { id: string; error: string };
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadSchedules } from '../services/load-schedules';
+import { loadSchedules } from '../services/refresh/load-schedules';
 import type { NormalizedSchedule, Trip } from '../types/normalize-schedule';
 
 const createSchedule = (routeId: string, stops: Trip['stops'] = [

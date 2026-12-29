@@ -1,6 +1,6 @@
-import { fetchSiteJson } from '../services/fetch-site-json';
-import { fetchIssues, openIssue } from '../services/github/issues';
-import { createReportIssue, readLastReportId } from '../services/reports/report-issue';
+import { fetchSiteJson } from '../services/monitoring/fetch-site-json';
+import { fetchIssues, openIssue } from '../services/monitoring/github/issues';
+import { createReportIssue, readLastReportId } from '../services/monitoring/reports/report-issue';
 import type { StoredReport } from '../types/report';
 
 const LABEL = 'tarife-bildirimi';

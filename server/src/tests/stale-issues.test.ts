@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareIssues } from '../services/stale/compare-issues';
-import { createStaleIssues } from '../services/stale/stale-issue';
+import { compareIssues } from '../services/monitoring/stale/compare-issues';
+import { createStaleIssues } from '../services/monitoring/stale/stale-issue';
 import type { TimetableRoute } from '../types/timetable';
 
 const createRoute = (provider: TimetableRoute['provider'], lineName: string): TimetableRoute => ({
