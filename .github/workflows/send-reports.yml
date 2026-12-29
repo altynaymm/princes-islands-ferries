@@ -1,9 +1,9 @@
 name: Yolcu bildirimleri
 
-# "Saat yanlış mı?" bildirimlerini GitHub kaydına çevirir. Kayıt depo sahibine atanır, GitHub ona e-posta gönderir.
+# Turns "Saat yanlış mı?" reports into a GitHub issue. The issue is assigned to the repo owner, so GitHub emails her.
 on:
   schedule:
-    # Her saat.
+    # Every hour.
     - cron: '23 * * * *'
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
   contents: read
   issues: write
 
-# Aynı bildirim için iki kayıt açılmasın.
+# Don't open two issues for the same report.
 concurrency:
   group: send-reports
 

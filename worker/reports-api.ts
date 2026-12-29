@@ -1,4 +1,4 @@
-import { parseReport } from '../server/src/services/reports/parse-report';
+import { parseReport } from '../server/src/services/monitoring/reports/parse-report';
 import type { Env } from './env';
 import { respondWithJson } from './respond-with-json';
 import { getReportStore, getTimetableStore } from './stores';
@@ -31,6 +31,6 @@ const listReports = async (request: Request, env: Env): Promise<Response> => {
   return respondWithJson(JSON.stringify(await getReportStore(env).listAfter(after)));
 };
 
-// POST: uygulamadan gelen bildirim. GET: bildirimleri GitHub'daki görev okur.
+// POST: a report from the app. GET: the GitHub workflow reads the reports.
 export const handleReports = (request: Request, env: Env): Promise<Response> =>
   request.method === 'POST' ? addReport(request, env) : listReports(request, env);

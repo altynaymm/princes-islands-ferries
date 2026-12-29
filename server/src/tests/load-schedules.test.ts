@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadSchedules } from '../services/load-schedules';
+import { loadSchedules } from '../services/refresh/load-schedules';
 import type { NormalizedSchedule, Trip } from '../types/normalize-schedule';
 
 const createSchedule = (routeId: string, stops: Trip['stops'] = [
@@ -9,7 +9,7 @@ const createSchedule = (routeId: string, stops: Trip['stops'] = [
 ]): NormalizedSchedule => ({
     provider: 'sehirhatlari',
     routeId,
-    days: [{ type: 'everyday', label: 'Her gün', trips: [{ stops }] }],
+    days: [{ label: 'Her gün', trips: [{ stops }] }],
 });
 
 test('bir kaynak açılmazsa diğerleri yine yenilenir', async () => {

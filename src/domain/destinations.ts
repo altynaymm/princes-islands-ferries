@@ -1,7 +1,7 @@
 import { isComplete, type JourneyDraft, type JourneyField } from "./journey";
 import { getStations, type TimetableRoute } from "./timetable";
 
-// Aktarmasız gidilebilen iskeleler: vapurun, biniş iskelesinden sonra uğradıkları.
+// Piers reachable without changing: the ones the ferry calls at after the boarding pier.
 export const getDestinations = (routes: TimetableRoute[], from: string): string[] => {
   const stations = routes
     .flatMap((route) => route.trips)
@@ -14,7 +14,7 @@ export const getDestinations = (routes: TimetableRoute[], from: string): string[
   return [...new Set(stations)].filter((station) => station !== from);
 };
 
-// Kalkış iskelesi hep serbesttir; varış, seçilmiş kalkışa göre daralır.
+// Any departure pier can be picked; arrivals narrow down to the chosen departure.
 export const getSelectableStations = (
   routes: TimetableRoute[],
   draft: JourneyDraft,
@@ -22,7 +22,7 @@ export const getSelectableStations = (
 ): string[] =>
   field === "to" && draft.from ? getDestinations(routes, draft.from) : getStations(routes);
 
-// Kalkış değişince eski varışa vapur kalmadıysa varış yeniden seçilir.
+// If no ferry goes to the old arrival after the departure changes, the arrival is picked again.
 export const clearUnreachable = (draft: JourneyDraft, routes: TimetableRoute[]): JourneyDraft => {
   const isUnreachable =
     isComplete(draft) && !getDestinations(routes, draft.from).includes(draft.to);

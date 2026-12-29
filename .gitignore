@@ -27,5 +27,5 @@ server/service-account-key.json
 
 .wrangler
 
-# Worker için yerel gizli değerler
+# Local secrets for the Worker
 .dev.vars

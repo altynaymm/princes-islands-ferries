@@ -5,7 +5,7 @@ export type TimetableTrip = {
   stops: TripStop[];
 };
 
-// Sunucudan inen ve telefonda saklanan tarife.
+// The timetable downloaded from the server and stored on the phone.
 export type TimetableRoute = {
   provider: Provider;
   routeId: string;

@@ -29,7 +29,7 @@
   height: 116px;
 }
 
-// Vapurun kıçı ekranın dışında kalır, %70'i görünür: iskeleyle arasında deniz kalsın.
+// The ferry's stern stays off screen and 70% is visible, leaving sea between it and the pier.
 .ferry {
   position: absolute;
   top: calc(var(--horizon) - 0.46 * var(--ferry-width));
@@ -54,7 +54,7 @@
   background-size: 601px 44px;
 }
 
-// Geniş ekranda vapur ve iskele ortadaki sütunun iki yanında durur.
+// On wide screens the ferry and the pier sit on either side of the middle column.
 @media (min-width: 768px) {
   .ferry {
     left: calc(50% - 120px - var(--ferry-width));

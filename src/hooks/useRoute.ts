@@ -15,7 +15,7 @@ const readRoute = (): Journey | null => {
 const toUrl = (route: Journey | null): string =>
   route ? `?${new URLSearchParams(route)}` : window.location.pathname;
 
-// Seçilen yolculuk adreste durur: geri tuşu çalışır, bağlantı paylaşılabilir.
+// The chosen journey is kept in the URL: the back button works and the link can be shared.
 export const useRoute = () => {
   const [route, setRoute] = useState(readRoute);
 

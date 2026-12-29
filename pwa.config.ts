@@ -1,12 +1,12 @@
 import type { VitePWAOptions } from 'vite-plugin-pwa'
 
-// Uygulama dosyaları telefona kaydedilir; tarifeyi ise src/hooks/useTimetable.ts saklar.
+// App files are cached on the phone; the timetable itself is stored by src/hooks/useTimetable.ts.
 export const pwaOptions: Partial<VitePWAOptions> = {
   registerType: 'autoUpdate',
   includeAssets: ['apple-touch-icon.png'],
   workbox: {
     globPatterns: ['**/*.{js,css,html,svg,webp,png,woff2}'],
-    // /status.json tarayıcıda açılınca uygulama değil, dosyanın kendisi gelsin.
+    // When /status.json is opened in a browser, serve the file itself, not the app.
     navigateFallbackDenylist: [/\.json$/],
   },
   manifest: {

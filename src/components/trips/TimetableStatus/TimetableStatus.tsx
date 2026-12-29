@@ -5,7 +5,7 @@ type TimetableStatusProps = {
   onRetry: () => void;
 };
 
-// Telefonda kayıtlı tarife yokken gösterilir: ilk açılış ya da ilk açılışta internetsizlik.
+// Shown when no timetable is stored on the phone: the first launch, or no internet on the first launch.
 const TimetableStatus = ({ hasSyncFailed, onRetry }: TimetableStatusProps) =>
   hasSyncFailed ? (
     <StatusMessage

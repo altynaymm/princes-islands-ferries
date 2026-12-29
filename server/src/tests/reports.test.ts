@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseReport } from '../services/reports/parse-report';
-import { createReportIssue, readLastReportId } from '../services/reports/report-issue';
+import { parseReport } from '../services/monitoring/reports/parse-report';
+import { createReportIssue, readLastReportId } from '../services/monitoring/reports/report-issue';
 import type { StoredReport } from '../types/report';
 
 const STATIONS = ['Burgazada', 'Beşiktaş'];

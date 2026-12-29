@@ -3,7 +3,7 @@ import { dismissInstallHint, isInstallHintDismissed } from "@/services/installHi
 import { canPromptInstall, promptInstall, subscribeToInstallPrompt } from "@/services/installPrompt";
 import { isIos, isStandalone } from "@/services/platform";
 
-// "button": kurulum penceresi açılabilir. "manual": iPhone'da kullanıcı kendisi ekler.
+// "button": the install prompt can be opened. "manual": on iPhone the user adds it themselves.
 export type InstallMode = "button" | "manual" | null;
 
 export const useInstall = () => {

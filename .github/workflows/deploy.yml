@@ -3,13 +3,13 @@ name: Yayınla
 on:
   push:
     branches: [main]
-  # GitHub'daki "Run workflow" düğmesi.
+  # The "Run workflow" button on GitHub.
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# İki yayın üst üste binmesin.
+# Don't let two deploys overlap.
 concurrency:
   group: deploy
 

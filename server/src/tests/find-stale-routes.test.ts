@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findStaleRoutes } from '../services/find-stale-routes';
+import { findStaleRoutes } from '../services/monitoring/find-stale-routes';
 import type { TimetableRoute } from '../types/timetable';
 
 const createRoute = (routeId: string, updatedAt: string): TimetableRoute => ({

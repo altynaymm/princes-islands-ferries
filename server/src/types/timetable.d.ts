@@ -1,8 +1,8 @@
-import type { RunDay } from '../services/run-days';
+import type { RunDay } from '../services/schedule/run-days';
 import type { NormalizedSchedule } from './normalize-schedule';
 
-// Uygulamanın indirdiği biçim: kaynakların yıldız, dipnot ve çizgileri burada anlamını bulmuş olur.
-// time yoksa vapur uğrar ama saati bilinmez; hiç uğramadığı duraklar listede yer almaz.
+// The format the app downloads: the sources' stars, footnotes and dashes are already resolved here.
+// No time: the ferry calls but the time is unknown. Piers it doesn't call at aren't listed.
 export type TimetableStop = {
     station: string;
     time?: string;

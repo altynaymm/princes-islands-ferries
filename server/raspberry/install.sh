@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Raspberry Pi'de Şehir Hatları tarifesini her gece okuyup Worker'a gönderen cron görevini kurar.
-# Kaldırmak için: server/raspberry/uninstall.sh
+# Installs the cron job that reads the Şehir Hatları timetable every night on the Raspberry Pi and sends it to the Worker.
+# To remove it: server/raspberry/uninstall.sh
 set -euo pipefail
 
 SERVER_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,8 +16,8 @@ fi
 NPM="$(command -v npm)"
 NODE_DIR="$(dirname "$(command -v node)")"
 
-# Gece, sitede az kişi varken. Saat Pi'nin saat dilimine göre: Europe/London'da 01:30,
-# yani İstanbul'da kışın 04:30, yazın 05:30. Tam saat önemli değil, sabahki kontrolden (08:41) önce olsun yeter.
+# At night, when few people use the site. The time is in the Pi's time zone: 01:30 in Europe/London,
+# i.e. 04:30 in Istanbul in winter, 05:30 in summer. The exact time doesn't matter as long as it's before the morning check (08:41).
 JOB="30 1 * * * cd '$SERVER_DIR' && PATH='$NODE_DIR:/usr/bin:/bin' '$NPM' run --silent push:sehir-hatlari >> '$LOG' 2>&1 $TAG"
 
 { crontab -l 2>/dev/null | grep -v "$TAG" || true; echo "$JOB"; } | crontab -

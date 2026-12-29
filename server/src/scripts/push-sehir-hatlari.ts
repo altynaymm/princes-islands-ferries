@@ -1,16 +1,16 @@
 import type { ScheduleSource } from '../types/schedule-source';
 import type { NormalizedSchedule } from '../types/normalize-schedule';
 import { HttpError } from '../services/http/fetch-page';
-import { sehirHatlariSources } from '../services/sehir-hatlari/source';
-import { assertValidSchedule } from '../services/validate-schedule';
+import { sehirHatlariSources } from '../services/carriers/sehir-hatlari/source';
+import { assertValidSchedule } from '../services/schedule/validate-schedule';
 
 type Failure = { id: string; error: string };
 
-// Site reddettiyse ya da yanıt vermediyse üst üste istek göndermeyiz.
+// If the site refused or didn't answer, don't keep sending requests.
 const isRefusal = (error: unknown): boolean =>
     error instanceof HttpError || (error instanceof Error && error.name === 'TimeoutError');
 
-// Sayfaları sırayla okur. Sayfası bozuk hat atlanır, site reddederse okuma durur.
+// Reads the pages one by one. A line with a broken page is skipped; if the site refuses, reading stops.
 const loadPages = async (sources: ScheduleSource[]) => {
     const schedules: NormalizedSchedule[] = [];
     const failed: Failure[] = [];
@@ -34,18 +34,18 @@ const send = async (schedules: NormalizedSchedule[]): Promise<void> => {
         headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.INGEST_TOKEN}` },
         body: JSON.stringify({ schedules }),
     });
-    if (!response.ok) throw new Error(`Worker ${response.status} döndürdü: ${await response.text()}`);
+    if (!response.ok) throw new Error(`Worker responded with ${response.status}: ${await response.text()}`);
 };
 
-// Şehir Hatları yurt dışından gelen istekleri reddediyor, Cloudflare'deki Worker okuyamıyor.
-// Bu betik evdeki Raspberry Pi'de günde bir kez çalışır, sayfaları okur ve tarifeyi Worker'a gönderir.
+// Şehir Hatları refuses requests from outside Turkey, so the Cloudflare Worker can't read it.
+// This script runs once a day on the Raspberry Pi at home, reads the pages and sends the timetable to the Worker.
 const main = async (): Promise<void> => {
     const { schedules, failed } = await loadPages(sehirHatlariSources);
-    failed.forEach(({ id, error }) => console.error(`Okunamadı: ${id} (${error})`));
+    failed.forEach(({ id, error }) => console.error(`Could not read: ${id} (${error})`));
     if (schedules.length > 0) await send(schedules);
 
-    const sent = schedules.map(({ routeId }) => routeId).join(', ') || 'yok';
-    console.log(`${new Date().toISOString()} gönderilen: ${sent}`);
+    const sent = schedules.map(({ routeId }) => routeId).join(', ') || 'none';
+    console.log(`${new Date().toISOString()} sent: ${sent}`);
     if (failed.length > 0) process.exitCode = 1;
 };
 

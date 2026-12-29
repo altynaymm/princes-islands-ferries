@@ -12,7 +12,7 @@ type ReportRow = {
   report: string;
 };
 
-// Yolcu bildirimlerini saklar. Gönderenin adresi ya da başka bir bilgisi yazılmaz.
+// Stores passenger reports. The sender's address or any other data isn't saved.
 export class ReportStore extends DurableObject<Env> {
   private readonly sql = this.ctx.storage.sql;
 
@@ -23,7 +23,7 @@ export class ReportStore extends DurableObject<Env> {
     );
   }
 
-  // Günlük sınır dolduysa kaydetmez ve false döner.
+  // Doesn't save and returns false once the daily limit is reached.
   add(report: Report): boolean {
     const now = new Date();
     if (this.countSince(new Date(now.getTime() - DAY_MS)) >= MAX_PER_DAY) return false;

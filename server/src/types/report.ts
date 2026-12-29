@@ -2,14 +2,14 @@ export const REPORT_KINDS = ['wrong-time', 'not-running', 'wrong-stops', 'missin
 
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
-// Yolcunun bildirdiği yanlış. Serbest yazı alanı yoktur: kişisel bilgi ya da reklam gönderilemez.
+// A mistake reported by a passenger. There's no free-text field, so no personal data or spam can be sent.
 export type Report = {
     kind: ReportKind;
     from: string;
     to: string;
-    // Uygulamadaki seferin saati.
+    // The trip time shown in the app.
     departureTime?: string;
-    // İskelede yazan saat.
+    // The time posted at the pier.
     actualTime?: string;
 };
 

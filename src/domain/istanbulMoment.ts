@@ -3,13 +3,13 @@ export type IstanbulMoment = {
   month: number; // 1–12
   day: number;
   weekday: number; // 0 = pazar
-  minutes: number; // gece yarısından bu yana
+  minutes: number; // since midnight
 };
 
-// Türkiye 2016'dan beri yıl boyunca UTC+3 kullanıyor.
+// Turkey has used UTC+3 all year since 2016.
 const ISTANBUL_OFFSET_MS = 3 * 60 * 60 * 1000;
 
-// Vapur saatleri İstanbul saatidir; kullanıcının telefonu başka bir saat diliminde olabilir.
+// Ferry times are Istanbul time; the user's phone may be in another time zone.
 export const getIstanbulMoment = (date: Date): IstanbulMoment => {
   const local = new Date(date.getTime() + ISTANBUL_OFFSET_MS);
 

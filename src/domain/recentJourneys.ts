@@ -12,7 +12,7 @@ const MAX_RECENT = 3;
 export const addRecentJourney = (recent: Journey[], journey: Journey): Journey[] =>
   [journey, ...recent.filter((other) => !isSameJourney(other, journey))].slice(0, MAX_RECENT);
 
-// Tarifeden kalkmış bir yolculuğun sıradaki seferi yoktur; listede gösterilmez.
+// A journey removed from the timetable has no next trip, so it isn't listed.
 export const getRecentJourneys = (
   journeys: Journey[],
   routes: TimetableRoute[],

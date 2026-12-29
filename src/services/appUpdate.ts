@@ -1,12 +1,12 @@
 import { registerSW } from "virtual:pwa-register";
 
-// Telefon ana ekrandaki uygulamayı günlerce bellekte tutar ve tarayıcı yeni sürümü yalnızca açılışta arar.
-// Bu yüzden uygulamaya her dönüşte de aranır; yeni sürüm inince sayfa kendiliğinden yenilenir.
+// Phones keep a home-screen app in memory for days, and the browser looks for a new version only at launch.
+// So we also check whenever the app is reopened; once a new version downloads, the page reloads itself.
 const checkOnReturn = (registration: ServiceWorkerRegistration) => {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible") return;
     registration.update().catch(() => {
-      // İnternet yoksa eldeki sürümle devam edilir, sonraki dönüşte yine denenir.
+      // Without internet the current version keeps running; it's tried again next time.
     });
   });
 };

@@ -79,8 +79,8 @@ npm test --prefix server
 ## Elle güncellenenler
 
 - **Dini bayramlar:** `src/domain/holidays.ts`, her yıl.
-- **Prens Tur tarifesi:** görsel olarak yayınlanıyor. Görsel değişince saatler `server/src/services/prens-tur/transcripts.ts` dosyasına eklenir.
-- **Mavi Marmara sefer süreleri:** `server/src/services/mavi-marmara/config/durations.ts`.
+- **Prens Tur tarifesi:** görsel olarak yayınlanıyor. Görsel değişince saatler `server/src/services/carriers/prens-tur/transcripts.ts` dosyasına eklenir.
+- **Mavi Marmara sefer süreleri:** `server/src/services/carriers/mavi-marmara/durations.ts`.
 
 ## Yayın ayarları
 

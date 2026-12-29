@@ -1,9 +1,9 @@
 name: Tarife kontrolü
 
-# Yayındaki tarifeye bakar. Yenilenemeyen taşıyıcı için GitHub'da kayıt açar, düzelince kapatır.
+# Checks the live timetable. Opens a GitHub issue for a carrier that can't be refreshed and closes it once fixed.
 on:
   schedule:
-    # UTC. İstanbul saatiyle her gün 08:41.
+    # UTC. Every day at 08:41 Istanbul time.
     - cron: '41 5 * * *'
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
   contents: read
   issues: write
 
-# Aynı sorun için iki kayıt açılmasın.
+# Don't open two issues for the same problem.
 concurrency:
   group: check-timetable
 

@@ -1,11 +1,11 @@
-import { fetchSiteJson } from '../services/fetch-site-json';
-import { fetchIssues, openIssue } from '../services/github/issues';
-import { createReportIssue, readLastReportId } from '../services/reports/report-issue';
+import { fetchSiteJson } from '../services/monitoring/fetch-site-json';
+import { fetchIssues, openIssue } from '../services/monitoring/github/issues';
+import { createReportIssue, readLastReportId } from '../services/monitoring/reports/report-issue';
 import type { StoredReport } from '../types/report';
 
 const LABEL = 'tarife-bildirimi';
 
-// Yolcuların yeni bildirimlerini tek bir GitHub kaydında toplar.
+// Collects new passenger reports into a single GitHub issue.
 const main = async (): Promise<void> => {
     const [lastIssue] = await fetchIssues(LABEL, 'all');
     const lastId = readLastReportId(lastIssue?.body);
@@ -15,6 +15,6 @@ const main = async (): Promise<void> => {
 };
 
 main().catch((error) => {
-    console.error(`::error::Bildirimler gönderilemedi: ${error.message}`);
+    console.error(`::error::Could not send reports: ${error.message}`);
     process.exitCode = 1;
 });

@@ -10,7 +10,7 @@ const App = () => {
   const { route, navigate } = useRoute();
   const [draft, setDraft] = useState<JourneyDraft>(route ?? EMPTY_JOURNEY);
 
-  // Aramaya dönünce alanlarda en son bakılan yolculuk durur.
+  // When going back to search, the fields keep the last viewed journey.
   const openJourney = (journey: Journey, options?: { replace: boolean }) => {
     setDraft(journey);
     navigate(journey, options);

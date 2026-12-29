@@ -11,7 +11,7 @@ type FullTimetableProps = TripSearch & {
   onReport: () => void;
 };
 
-// Saatten bağımsız, günün bütün seferleri. İçinde bulunduğumuz günün tarifesiyle açılır.
+// All of the day's trips, regardless of the time. Opens on today's timetable.
 const FullTimetable = ({ trips, updatedAt, onSelect, onReport }: FullTimetableProps) => {
   const [dayGroup, setDayGroup] = useState(() => getDayGroup(getServiceTime(new Date()).runDay));
 

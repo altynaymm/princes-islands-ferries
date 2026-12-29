@@ -7,10 +7,10 @@ export type UpcomingTrip = {
   waitMinutes: number;
 };
 
-// Bazı hatlar her gün çalışmaz; bayram tatiliyle birlikte ara bir haftayı geçebilir.
+// Some lines don't run every day; with a holiday the gap can be over a week.
 const DAYS_TO_SEARCH = 14;
 
-// Seferler kalkış saatine göre sıralı gelir.
+// Trips come sorted by departure time.
 const getTripsOfDay = (trips: Trip[], date: Date, daysAhead: number): UpcomingTrip[] => {
   const { runDay, minutes } = getServiceTime(date, daysAhead);
 
@@ -20,8 +20,8 @@ const getTripsOfDay = (trips: Trip[], date: Date, daysAhead: number): UpcomingTr
     .filter(({ waitMinutes }) => waitMinutes >= 0);
 };
 
-// Sıradaki seferden başlayıp ertesi gün aynı saate kadar bir tur döner.
-// Her gün kendi tarifesiyle eklenir: cumartesi gecesinden sonra pazar seferleri gelir.
+// Goes round once, from the next trip until the same time the next day.
+// Each day is added with its own timetable: Sunday trips follow Saturday night.
 export const getUpcomingTrips = (trips: Trip[], date: Date): UpcomingTrip[] => {
   const upcoming = Array.from({ length: DAYS_TO_SEARCH }, (_, day) =>
     getTripsOfDay(trips, date, day),

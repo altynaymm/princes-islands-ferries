@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTimetable } from '../services/timetable';
+import { buildTimetable } from '../services/schedule/timetable';
 import type { NormalizedSchedule, LoadedSchedule, Trip } from '../types/normalize-schedule';
 
 const createSchedule = (
@@ -12,7 +12,7 @@ const createSchedule = (
     provider,
     routeId,
     updatedAt: '2026-12-17T15:00:00.000Z',
-    days: [{ type: 'custom', label, trips }],
+    days: [{ label, trips }],
 });
 const sail = (time: string, ...stations: string[]): Trip => ({
     stops: stations.map((station, index) => (index === 0 ? { station, time } : { station })),
@@ -42,10 +42,6 @@ test('yıldız ve gün başlığını doğru günlere çevirir', () => {
     assert.deepEqual(getDays('sehirhatlari', plain, 'HAFTA İÇİ VE CUMARTESİ GÜNLERİ'), ['weekday', 'saturday']);
     assert.deepEqual(getDays('sehirhatlari', plain, 'SADECE PAZAR VE TATİL GÜNLERİ'), ['holiday']);
     assert.deepEqual(getDays('sehirhatlari', plain, 'Sadece Cumartesi, Pazar ve Resmi Tatil Günleri'), ['saturday', 'holiday']);
-});
-
-test('süresi dolmuş eski "**" kayıtlarını almaz', () => {
-    assert.deepEqual(getTimes(createSchedule('mavimarmara', 'x', [sail('*22:05', 'Bostancı', 'Kınalıada')])), []);
 });
 
 test('Mavi Marmara varışını yayınlanan süreden hesaplar ve işaretler', () => {

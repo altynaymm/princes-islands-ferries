@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePrensTurLines } from '../services/prens-tur/parse-lines';
-import { findImageUrl } from '../services/prens-tur/source';
-import { TRANSCRIPTS } from '../services/prens-tur/transcripts';
+import { parsePrensTurLines } from '../services/carriers/prens-tur/parse-lines';
+import { findImageUrl } from '../services/carriers/prens-tur/source';
+import { TRANSCRIPTS } from '../services/carriers/prens-tur/transcripts';
 
 test('2026-2027 kış tarifesi eksiksiz', () => {
     const trips = parsePrensTurLines(TRANSCRIPTS[0]).map(({ days }) => days[0].trips);

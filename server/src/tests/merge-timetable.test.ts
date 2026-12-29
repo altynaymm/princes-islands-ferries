@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeTimetable, pickNewest } from '../services/merge-timetable';
+import { mergeTimetable, pickNewest } from '../services/refresh/merge-timetable';
 import type { TimetableRoute } from '../types/timetable';
 
 const createRoute = (provider: TimetableRoute['provider'], routeId: string, updatedAt: string): TimetableRoute => ({

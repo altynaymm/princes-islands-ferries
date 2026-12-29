@@ -1,10 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
-import { pickNewest } from '../server/src/services/merge-timetable';
-import { refreshTimetable, type RefreshReport } from '../server/src/services/refresh-timetable';
-import { buildTimetable } from '../server/src/services/timetable';
-import { findChangedRoutes } from '../server/src/services/timetable-changes';
+import { pickNewest } from '../server/src/services/refresh/merge-timetable';
+import { refreshTimetable, type RefreshReport } from '../server/src/services/refresh/refresh-timetable';
+import { buildTimetable } from '../server/src/services/schedule/timetable';
+import { findChangedRoutes } from '../server/src/services/refresh/timetable-changes';
 import type { NormalizedSchedule } from '../server/src/types/normalize-schedule';
-import { CLOUD_SOURCES } from '../server/src/services/schedule-sources';
+import { CLOUD_SOURCES } from '../server/src/services/carriers/schedule-sources';
 import type { TimetableRoute } from '../server/src/types/timetable';
 import type { Env } from './env';
 
@@ -14,12 +14,12 @@ export type IngestReport = {
   changed: string[];
 };
 
-// Okuyucudaki bir hata düzeltilince sayı artırılır: eski hatayla okunmuş saatler bırakılır,
-// uygulamayla yayınlanan düzeltilmiş tarifeden başlanır.
+// Bump this when a parser bug is fixed: times read with the old bug are dropped
+// and it starts from the fixed timetable shipped with the app.
 const TIMETABLE_KEY = 'timetable-2';
 
-// Tarifeyi yeniler ve saklar. Durable Object olmasının nedeni: ücretsiz planda sıradan bir Worker'ın
-// 10 ms işlemci süresi 11 sayfayı okumaya yetmez, burada 30 saniye var.
+// Refreshes and stores the timetable. It's a Durable Object because on the free plan a plain Worker's
+// 10 ms of CPU time isn't enough to read 11 pages; here there are 30 seconds.
 export class TimetableStore extends DurableObject<Env> {
   private running: Promise<RefreshReport> | null = null;
 
@@ -35,7 +35,7 @@ export class TimetableStore extends DurableObject<Env> {
     return (await this.ctx.storage.get<IngestReport>('ingest')) ?? null;
   }
 
-  // Türkiye'deki bilgisayarın okuduğu hatlar, eski kayıtlarının yerine geçer.
+  // Lines read by the computer in Turkey replace their old records.
   async ingest(schedules: NormalizedSchedule[]): Promise<IngestReport> {
     const receivedAt = new Date().toISOString();
     const fresh = buildTimetable(schedules.map((schedule) => ({ ...schedule, updatedAt: receivedAt })));
@@ -52,7 +52,7 @@ export class TimetableStore extends DurableObject<Env> {
     return [...new Set(stops.map(({ station }) => station))];
   }
 
-  // Aynı anda iki istek gelirse siteler iki kez okunmaz.
+  // If two requests arrive at once, the sites aren't read twice.
   refresh(): Promise<RefreshReport> {
     this.running ??= this.runRefresh().finally(() => {
       this.running = null;
@@ -62,14 +62,14 @@ export class TimetableStore extends DurableObject<Env> {
 
   private async runRefresh(): Promise<RefreshReport> {
     const { routes, report } = await refreshTimetable(CLOUD_SOURCES, await this.loadLatest());
-    // Şehir Hatları hatları burada okunmaz, Raspberry Pi'nin son gönderdiği haliyle kalır.
-    // Okuma sürerken Pi'den daha yeni bir tarife de gelmiş olabilir: onu da ezmeyelim.
+    // Şehir Hatları lines aren't read here; they stay as the Raspberry Pi last sent them.
+    // A newer timetable may arrive from the Pi while reading; don't overwrite it.
     const newest = pickNewest(routes, await this.loadLatest());
     await this.ctx.storage.put({ [TIMETABLE_KEY]: JSON.stringify(newest), report });
     return report;
   }
 
-  // Son okunan tarife ile uygulamayla yayınlanan tarifeden hangisi yeniyse.
+  // Whichever is newer: the last read timetable or the one shipped with the app.
   private async loadLatest(): Promise<TimetableRoute[]> {
     const stored = await this.getTimetable();
     const bundled = await this.env.ASSETS.fetch('https://assets.local/timetable.json');

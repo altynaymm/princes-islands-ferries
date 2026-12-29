@@ -9,13 +9,13 @@ type BottomSheetProps = {
   children: ReactNode;
 };
 
-// <dialog> odağı panelde tutar, Esc ile kapanır ve odağı açan düğmeye geri verir.
+// <dialog> keeps focus in the sheet, closes on Esc and returns focus to the button that opened it.
 const BottomSheet = ({ label, onClose, children }: BottomSheetProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    // StrictMode efekti iki kez çalıştırır; açık paneli yeniden açmaya çalışmayız.
+    // StrictMode runs effects twice; don't try to reopen a sheet that's already open.
     if (dialog && !dialog.open) dialog.showModal();
   }, []);
 

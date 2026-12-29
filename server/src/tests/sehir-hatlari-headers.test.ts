@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as cheerio from 'cheerio';
-import buildTrips from '../services/sehir-hatlari/parsers/buildTrips';
-import extractDays from '../services/sehir-hatlari/parsers/extract-days';
-import extractScheduleRows from '../services/sehir-hatlari/parsers/extract-schedule-rows';
-import extractStationNames from '../services/sehir-hatlari/parsers/extract-station-names';
+import buildTrips from '../services/carriers/sehir-hatlari/parsers/build-trips';
+import extractDays from '../services/carriers/sehir-hatlari/parsers/extract-days';
+import extractScheduleRows from '../services/carriers/sehir-hatlari/parsers/extract-schedule-rows';
+import extractStationNames from '../services/carriers/sehir-hatlari/parsers/extract-station-names';
+import { normalizeSehirHatlari } from '../services/carriers/sehir-hatlari/normalize';
 
 test('farklı biçimde yazılmış iskele başlıklarını da okur', () => {
     const $ = cheerio.load(`<table><tbody><tr class="table-head-text">
@@ -32,4 +33,13 @@ test('sefer satırını sınıfına ve etiketine bakmadan okur', () => {
     </tbody></table>`);
 
     assert.deepEqual(extractScheduleRows($, $('tbody')), [[null, '16:10'], ['17:25', '17:40']]);
+});
+
+test('yıldızı saatten ayırıp seferi işaretler', () => {
+    const [day] = normalizeSehirHatlari({
+        routeId: 'maltepe-adalar',
+        parsed: [{ label: 'Hafta içi', trips: [{ stops: [{ station: 'Maltepe', time: '06:45 *' }, { station: 'Büyükada', time: null }] }] }],
+    }).days;
+
+    assert.deepEqual(day.trips, [{ isSpecial: true, stops: [{ station: 'Maltepe', time: '06:45' }, { station: 'Büyükada', time: null }] }]);
 });

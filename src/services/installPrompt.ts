@@ -1,4 +1,4 @@
-// Chrome'un kurulum penceresini istediğimiz anda açmamızı sağlayan olay; TypeScript'te tanımlı değil.
+// Chrome's event that lets us open the install prompt when we choose; TypeScript doesn't define it.
 type InstallPromptEvent = Event & { prompt: () => Promise<unknown> };
 
 let promptEvent: InstallPromptEvent | null = null;
@@ -9,7 +9,7 @@ const setPromptEvent = (event: InstallPromptEvent | null): void => {
   listeners.forEach((notify) => notify());
 };
 
-// Chrome bu olayı bir kez, herhangi bir ekranda gönderebilir. Kaçırmamak için uygulama açılırken dinleriz.
+// Chrome may send this event once, on any screen. We listen from app start so we don't miss it.
 export const listenForInstallPrompt = (): void => {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
@@ -27,7 +27,7 @@ export const subscribeToInstallPrompt = (listener: () => void) => {
 
 export const canPromptInstall = (): boolean => promptEvent !== null;
 
-// Olay yalnızca bir kez kullanılabilir.
+// The event can be used only once.
 export const promptInstall = async (): Promise<void> => {
   const event = promptEvent;
   setPromptEvent(null);

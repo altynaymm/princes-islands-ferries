@@ -12,16 +12,16 @@ const getTimetable = async (request: Request, env: Env, ctx: ExecutionContext): 
   const timetable = await store.getTimetable();
   if (timetable) return respondWithJson(timetable);
 
-  // İlk yayından sonraki ilk istek: uygulamayla gelen tarifeyi verir, zamanlanmış görevi beklemeden yeniler.
+  // First request after the first deploy: serves the timetable shipped with the app and refreshes without waiting for the cron.
   ctx.waitUntil(store.refresh());
   return env.ASSETS.fetch(request);
 };
 
-// Son yenilemenin sonucu: hangi hatlar değişti, hangi siteler okunamadı; ingest: Türkiye'den son gönderim.
+// Result of the last refresh: which lines changed, which sites couldn't be read; ingest: the last push from Turkey.
 const getStatus = async (env: Env): Promise<Response> => {
   const store = getTimetableStore(env);
   const [report, ingest] = await Promise.all([store.getReport(), store.getIngestReport()]);
-  return respondWithJson(JSON.stringify({ ...(report ?? { status: 'Henüz yenilenmedi.' }), ingest }, null, 2));
+  return respondWithJson(JSON.stringify({ ...(report ?? { status: 'Not refreshed yet.' }), ingest }, null, 2));
 };
 
 export default {
@@ -36,7 +36,7 @@ export default {
 
   async scheduled(_controller, env) {
     const { updatedCount, changed, failed } = await getTimetableStore(env).refresh();
-    console.log(`${updatedCount} hat okundu, değişen: ${changed.join(', ') || 'yok'}`);
-    failed.forEach(({ id, error }) => console.error(`Okunamadı: ${id} (${error})`));
+    console.log(`${updatedCount} lines read, changed: ${changed.join(', ') || 'none'}`);
+    failed.forEach(({ id, error }) => console.error(`Could not read: ${id} (${error})`));
   },
 } satisfies ExportedHandler<Env>;

@@ -1,6 +1,6 @@
 import type { Env } from './env';
 
-// Her deponun tek bir örneği vardır.
+// Each store has a single instance.
 export const getTimetableStore = ({ TIMETABLE_STORE }: Env) =>
   TIMETABLE_STORE.get(TIMETABLE_STORE.idFromName('main'));
 

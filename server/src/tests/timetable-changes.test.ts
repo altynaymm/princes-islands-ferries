@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findChangedRoutes } from '../services/timetable-changes';
+import { findChangedRoutes } from '../services/refresh/timetable-changes';
 import type { TimetableRoute } from '../types/timetable';
 
 const createRoute = (routeId: string, time: string, updatedAt: string): TimetableRoute => ({

@@ -6,7 +6,7 @@
   scrollbar-width: none;
 }
 
-// Vapurun üstünde kalan boşlukta ortalanır; kısa ekranda sığmazsa kayar.
+// Centred in the space above the ferry; scrolls if it doesn't fit on a short screen.
 .content {
   display: flex;
   flex-direction: column;

@@ -5,7 +5,7 @@ export type Journey = {
 
 export type JourneyField = keyof Journey;
 
-// Kullanıcı seçimini bitirene kadar uçlardan biri ya da ikisi boş olabilir.
+// Until the user finishes choosing, one or both ends may be empty.
 export type JourneyDraft = Record<JourneyField, string | null>;
 
 export const EMPTY_JOURNEY: JourneyDraft = { from: null, to: null };
@@ -21,7 +21,7 @@ export const swapJourney = <T extends JourneyDraft>({
   to,
 }: T): Record<JourneyField, T[JourneyField]> => ({ from: to, to: from });
 
-// Diğer uçtaki iskele seçilirse yön değişir; kalkış ve varış hiçbir zaman aynı olmaz.
+// Picking the pier at the other end swaps the direction; departure and arrival are never the same.
 export const selectStation = (
   draft: JourneyDraft,
   field: JourneyField,
